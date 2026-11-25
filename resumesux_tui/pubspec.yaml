@@ -7,20 +7,20 @@ environment:
   sdk: ">=3.11.0 <4.0.0"
 
 dependencies:
-  resumesux_application:
+  resumesux_application:  # Apache-2.0
     path: ../
-  resumesux_domain:
+  resumesux_domain:       # Proprietary
     git:
       url: https://github.com/staylorx/resumesux_domain
-  dart_console: ^4.1.4
-  fpdart: ^1.2.0
-  args: ^2.5.0
+  dart_console: ^4.1.4    # BSD-3-Clause
+  fpdart: ^1.2.0          # MIT
+  args: ^2.5.0            # BSD-3-Clause
 
 dev_dependencies:
-  test: ^1.28.0
-  lints: ^6.0.0
+  test: ^1.28.0  # BSD-3-Clause
+  lints: ^6.0.0  # BSD-3-Clause
   # Scripts contract (bible §2.1): CI/agents invoke `dart run melos run <task>`.
-  melos: ^8.8.0
+  melos: ^8.8.0  # Apache-2.0
 
 melos:
   useRootAsPackage: true
