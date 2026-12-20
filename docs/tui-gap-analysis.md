@@ -14,7 +14,7 @@ one-shot, batch, text-to-stdout CLI. Concretely:
 | Styling / theme | None — zero ANSI color, no borders, no focus or selection highlighting |
 | Input handling | `ArgParser` parses args **once** at startup; no live keyboard, no focus model, no keymaps |
 | State management | None — plain `Future<void> main()`; no view state, no controller, no navigation stack |
-| Async UI | `GenerateApplicationUsecase` exposes a bare `void Function(String) progress` callback — a UI-effect channel threaded through the core (already flagged in `BACKLOG.md`); nothing renders it |
+| Async UI | `GenerateApplicationUsecase` exposes a bare `void Function(String) progress` callback — a UI-effect channel threaded through the core (already flagged on the repo's `backlog/` board); nothing renders it |
 | Mouse | None |
 
 The dependency surface confirms it: `pubspec.yaml` has **no** terminal/UI
@@ -69,7 +69,8 @@ use-case layer is already a clean seam to build a TUI on.
     `void Function(String) progress` in `GenerateApplicationUsecase` — is a
     bare string callback; there is no spinner, per-step status, or error modal.
 11. **Poor async-UI seam.** That progress callback is a UI-effect channel
-    threaded *through the application core*, which `BACKLOG.md` already flags
+    threaded *through the application core*, which the repo's `backlog/` board
+    already flags
     as a doctrine deviation. A TUI needs the core to expose a stream of
     states, not a void callback into the middle of it.
 
@@ -80,7 +81,7 @@ inward on `resumesux_application` (the existing use cases) and thus on
 `resumesux_domain`. No domain/application code changes except (a) replacing
 the `void Function(String)` progress callback with a `Stream<TuiProgress>`
 or a small state object returned by a use case, and (b) adding the missing
-adapter ring `BACKLOG.md` calls out.
+adapter ring the `backlog/` board calls out.
 
 ### 4.1 Libraries
 

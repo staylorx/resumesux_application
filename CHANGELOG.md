@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **The work list moved to a Backlog.md board (`backlog/`, ids `RSUX-<n>`).**
+  The root `BACKLOG.md` is deleted, not stubbed: its 35 open items were carried
+  over verbatim — 7 build/analysis findings and 28 tasks labelled `deviation` —
+  and the deviations-section context became `backlog/docs/deviations/doc-1`.
+  Docs that named the old file now point at the board. Open/pending work lives
+  on the board; settled decisions and shipped changes live in this file. There
+  is no root `BACKLOG.md` and none should be created.
 - `lib/src/usecases/get_job_req_usecase.dart` — reformatted with
   `dart format` (the file was the only one in `lib/` failing
   `dart format --output=none --set-exit-if-changed`).
@@ -35,20 +42,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Decisions
 
-- **Build and analysis findings live in `BACKLOG.md`; decisions live here.**
-  Problems stay open in the backlog; anything acted on or settled is recorded in
-  this changelog instead.
+- **Open build and analysis findings live on the `backlog/` board; settled
+  decisions live here.** Problems stay open on the board; anything acted on or
+  settled is recorded in this changelog instead.
 - **Doctrine divergences are recorded, not fixed.** Every difference from
-  `staylorx/dart-flutter-bible` (13 sections, `docs/`) is written up in
-  `BACKLOG.md` as a `Deviation:` item, because the bible itself may be the side
-  that is wrong. None were changed in this pass.
+  `staylorx/dart-flutter-bible` (13 sections, `docs/`) is written up on the
+  `backlog/` board as a task labelled `deviation`, because the bible itself may
+  be the side that is wrong. None were changed in this pass.
 - **Only two code changes were made, both non-semantic:** one `dart format` pass
   over a single mis-formatted file, and the removal of one redundant import.
   No behaviour, API, or type changed.
 - **Push target is `main`.** The repository has no release or long-lived branch;
   the audit commit belongs on `main`.
 - `pubspec.yaml` is intentionally left at `publish_to: none`; `dart pub publish
-  --dry-run` still runs and is used as a packaging check (see `BACKLOG.md`).
+  --dry-run` still runs and is used as a packaging check (see the `backlog/`
+  board).
 
 ### Notes
 
