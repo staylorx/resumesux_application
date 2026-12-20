@@ -6,6 +6,12 @@ This package is built to the **taybiz/dart-flutter-bible** (private clone:
 repo. This file carries only this repo's local wiring — it never restates
 bible rules (D.R.Y.: a second copy is a second truth).
 
+Backlog, bugs and open questions: the repo's **`backlog/`** board (Backlog.md
+task files, IDs `RSUX-<n>`) — `backlog task list`, `backlog task view RSUX-<n>`.
+Read it first; it is the running list, not this file. There is no `BACKLOG.md`
+at the root and none should be created — see `CHANGELOG.md` 2026-12-20 for why
+the hand-written file went.
+
 ## Layer & wiring
 
 - Application-layer package: contracts + usecases, layered **over** the
