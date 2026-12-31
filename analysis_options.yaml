@@ -1,14 +1,8 @@
 include: package:lints/recommended.yaml
-analyzer:
-  strong-mode:
-    implicit-casts: false
-    implicit-dynamic: false
 
+analyzer:
   exclude:
     - build/**
-    # - bin/**
-    # - test/**
-    # - tools/**
 
   language:
     strict-casts: true
@@ -17,28 +11,13 @@ analyzer:
 
   errors:
     todo: error
-    invalid_assignment: warning
-    missing_return: error
-    dead_code: info
-    prefer_const_constructors: ignore
-
-# custom_lint:
-#   rules:
-#     - named_parameters_analysis_plugin:require_named_parameters
-#   named_parameters_analysis_plugin:
-#     require_named_parameters:
-#       allow_single_param_public: false
-#       allow_single_param_private: false
-#       exempted_methods:
-#         - 'ref'
-#         # - 'print' // shouldn't be necessary if avoid_print is enabled
 
 linter:
   rules:
     always_declare_return_types: true
     annotate_overrides: true
+    avoid_print: true
     cancel_subscriptions: true
     close_sinks: true
-    avoid_print: true
     prefer_const_constructors: true
     public_member_api_docs: true

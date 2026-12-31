@@ -68,7 +68,7 @@ class ExtractJobReqFromFileUsecase {
     } else {
       if ((title?.isEmpty ?? true) || (content?.isEmpty ?? true)) {
         return TaskEither.left(
-          ValidationFailure(
+          const ValidationFailure(
             'title and content are required when path is not provided',
           ),
         );
@@ -104,7 +104,7 @@ class ExtractJobReqFromFileUsecase {
         final extractedData = _parseAiResponse(aiResponse);
         if (extractedData == null) {
           return TaskEither.left(
-            ParsingFailure('Failed to parse AI response as JSON'),
+            const ParsingFailure('Failed to parse AI response as JSON'),
           );
         }
         return TaskEither.right(extractedData);
