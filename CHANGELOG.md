@@ -20,6 +20,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- SDK floor raised to the current bible baseline: `pubspec.yaml` and
+  `resumesux_tui/pubspec.yaml` now declare `sdk: ">=3.12.0 <4.0.0"` (was
+  `>=3.11.0 <4.0.0`) (RSUX-8). The item quoted the bible's old `>=3.10.0`
+  floor; the current doctrine (§2 Toolchain) sets the baseline at
+  `>=3.12.0 <4.0.0` and makes an SDK constraint a **floor, never a pin** — a
+  raised floor is not a deviation (§1.3, §10.15a), and lowering one to match a
+  doc is forbidden, so the fix is to align to today's baseline rather than drop
+  to 3.10. Both packages resolve and gate green on Dart 3.13.1: root
+  `dart analyze --fatal-infos --fatal-warnings` clean, `dart test` 30 passed,
+  format 0 changed on `lib test bin`; `resumesux_tui` analyze clean, `dart test`
+  67 passed (its 19-file format drift is the pre-existing RSUX-38).
 - `README.md` → Testing now describes the suite that actually runs — the
   architecture boundary gate, config repository implementation, HTTP AI service,
   fitness/grade scorers and dependency-licence gate — instead of claiming
