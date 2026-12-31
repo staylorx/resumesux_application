@@ -38,6 +38,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `analysis_options.yaml` — the `public_member_api_docs` / `todo: error` gate the
+  item asked for was already in place (RSUX-7). Both mappings arrived in commit
+  `339f9b4` ("chore: tighten analysis_options strict block; document public API;
+  move stray TODOs to BACKLOG", 2026-10-08) — `todo: error` at
+  `analysis_options.yaml:19`, `public_member_api_docs: true` at
+  `analysis_options.yaml:44` — after the audit snapshot the retired BACKLOG item
+  came from (`d4c1026`, 2026-02-23, where `todo` was commented out and the doc
+  lint absent). Verified they bite on `main`: a probe file carrying `// TODO:`
+  and an undocumented public function fails the gate with `error - TODO ... -
+  todo` and `info - Missing documentation for a public member ... -
+  public_member_api_docs` (rc=3; probe deleted). Gate: `dart analyze --fatal-infos
+  --fatal-warnings` -> No issues found!; `dart test` -> 30 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 0 changed
+  (`tool/clean_deep.dart` format drift is the pre-existing RSUX-38). The nested
+  `resumesux_tui/` package (added 2026-10-11) has its own `analysis_options.yaml`
+  without the two rules — filed as RSUX-40. No code changed in this close.
 - `lib/` — no `TODO` comments remain, so the `todo: error` mapping in
   `analysis_options.yaml` no longer fires (RSUX-5). The two comments the item named
   were already rewritten out by commit `339f9b4` ("chore: tighten analysis_options
