@@ -49,6 +49,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `analysis_options.yaml` — aligned with the bible analyzer gate (RSUX-9). Dropped
+  the severity downgrades/overrides (`invalid_assignment: warning`,
+  `missing_return: error`, `dead_code: info`), the `prefer_const_constructors:
+  ignore` that cancelled the same-named rule enabled under `linter.rules`, the
+  obsolete `strong-mode` block and the commented-out `custom_lint` block. The file
+  now keeps the `package:lints/recommended.yaml` include — the same base the
+  bible's own `example/analysis_options.yaml` uses, so that clause of the item was
+  stale — plus the `strict-casts`/`strict-inference`/`strict-raw-types` block,
+  `todo: error` and `public_member_api_docs: true`. Removing the ignore surfaced
+  two `prefer_const_constructors` infos in
+  `lib/src/usecases/extract_jobreq_from_file_usecase.dart`; both fixed with
+  `const` (`ValidationFailure`, `ParsingFailure`). Gate: `dart analyze
+  --fatal-infos --fatal-warnings` -> No issues found!; `dart test` -> 30 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 62 files,
+  0 changed.
 - `analysis_options.yaml` — the `public_member_api_docs` / `todo: error` gate the
   item asked for was already in place (RSUX-7). Both mappings arrived in commit
   `339f9b4` ("chore: tighten analysis_options strict block; document public API;
