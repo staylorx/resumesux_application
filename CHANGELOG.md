@@ -38,6 +38,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `pubspec.yaml` — declared `repository: https://github.com/staylorx/resumesux_application`
+  (RSUX-3), matching the estate convention (`bpmn_application`,
+  `circuit_planner_core`, `id_*`). `dart pub publish --dry-run` no longer warns
+  "It's strongly recommended to include a homepage or repository field"; the two
+  remaining warnings are the first-party `resumesux_domain` git dependency
+  (private package, `publish_to: none`) and the plural `docs/` directory (filed
+  as RSUX-39).
 - `lib/src/usecases/yaml_digest/extract_applicant_from_digest_usecase.dart` —
   removed the redundant `package:resumesux_domain/resumesux_domain.dart` import
   (everything used was already provided by the package barrel). This was the last
