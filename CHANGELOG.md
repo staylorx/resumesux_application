@@ -20,6 +20,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `README.md` → Testing now describes the suite that actually runs — the
+  architecture boundary gate, config repository implementation, HTTP AI service,
+  fitness/grade scorers and dependency-licence gate — instead of claiming
+  use-case and repository-contract tests that do not exist (RSUX-2). `dart test`
+  reports 30 passing tests across the six `test/*.dart` files.
 - **The work list moved to a Backlog.md board (`backlog/`, ids `RSUX-<n>`).**
   The root `BACKLOG.md` is deleted, not stubbed: its 35 open items were carried
   over verbatim — 7 build/analysis findings and 28 tasks labelled `deviation` —

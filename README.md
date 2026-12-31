@@ -51,7 +51,11 @@ result.fold(
 
 ## Testing
 
-Run tests with `dart test`. The test suite includes unit tests for use cases and repository contracts.
+Run tests with `dart test`. The suite covers the architecture boundary gate
+(`test/architecture_test.dart`), the config repository implementation, the HTTP AI
+service, the fitness and grade scorers, and the dependency-licence gate
+(`test/dependency_license_test.dart`). There are no use-case or
+repository-contract tests yet.
 
 `test/fixtures/` holds the sample data the use cases read — `digest/<persona>/gigs|assets`,
 `jobreqs/<employer>/<role>`, and `output/` example resumes. It is synthetic test data; the real
