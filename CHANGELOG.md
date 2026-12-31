@@ -38,6 +38,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/` — no `TODO` comments remain, so the `todo: error` mapping in
+  `analysis_options.yaml` no longer fires (RSUX-5). The two comments the item named
+  were already rewritten out by commit `339f9b4` ("chore: tighten analysis_options
+  strict block; document public API; move stray TODOs to BACKLOG"):
+  `lib/src/repositories/business/job_req_repository.dart:24` and
+  `lib/src/services/database_service.dart:2` became comments citing BACKLOG.
+  Measured on `main`: `git grep -c TODO HEAD -- lib/` -> 0 files; `todo: error`
+  still mapped at `analysis_options.yaml:19`; `dart analyze --fatal-infos
+  --fatal-warnings` -> No issues found!; `dart test` -> 30 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 0 changed.
+  No code changed in this close.
 - `pubspec.yaml` (root and `resumesux_tui/`) — pinned the `resumesux_domain` git
   dependency to commit SHA `02ddf1549d6c90b0fc73991c4fad3e0d4f8f9084` (RSUX-4).
   `pubspec.lock` is gitignored, so the `ref:` is the only reproducible record: a
