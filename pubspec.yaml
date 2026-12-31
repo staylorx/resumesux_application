@@ -1,6 +1,7 @@
 name: resumesux_application
 description: Contracts and usecases for ResumesUX clean architecture
 version: 1.0.0
+repository: https://github.com/staylorx/resumesux_application
 publish_to: none
 
 environment:
