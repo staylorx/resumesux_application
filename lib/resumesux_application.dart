@@ -1,3 +1,14 @@
+/// ResumesUX Application — contracts and use cases for the ResumesUX clean architecture.
+///
+/// Re-exports the whole `resumesux_domain` barrel alongside the application
+/// layer's failures, repository and service contracts and use cases, so a
+/// consumer imports this one package for both layers.
+///
+/// ## Error style
+///
+/// This package presents **FP-style tuples**: every repository, service and
+/// use-case call returns `TaskEither<Failure, T>`; `.run()` it for
+/// `Future<Either<Failure, T>>`.
 library;
 
 // re-export the domain layer
