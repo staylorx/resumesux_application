@@ -49,6 +49,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `README.md` + `DEVIATIONS.md` — the error style is now declared in every home
+  the bible names (RSUX-12; bible §4.9/§10.20). The README carries an
+  `## Error style` section near the top quoting the barrel's declaration
+  verbatim — FP-style tuples, unrun `TaskEither<Failure, T>`, `.run()` for
+  `Future<Either<Failure, T>>` — the barrel doc itself landed in `ac91823`
+  (RSUX-11). New `DEVIATIONS.md` entry 1 records the unrun-TaskEither seam as a
+  stated and accepted departure from the `Future<Either<...>>` default (§4.6):
+  every repository contract and use case presents the unrun `TaskEither`, and
+  the CLI/TUI consumers `.run()` at their own boundary. No code changed.
+  Pending human paste: `AGENTS.md` (protected instruction file) still needs the
+  one-line pointer to `DEVIATIONS.md`; the exact block is in the RSUX-12 card
+  comment. Gate: `dart analyze --fatal-infos --fatal-warnings` -> No issues
+  found!; `dart test` -> 30 passed; `dart format --output=none
+  --set-exit-if-changed lib test bin` -> 62 files, 0 changed.
 - `lib/resumesux_application.dart` — the barrel's bare `library;` now carries a
   library doc comment declaring the package's error style (RSUX-11): FP-style
   tuples, every repository, service and use-case call returns
