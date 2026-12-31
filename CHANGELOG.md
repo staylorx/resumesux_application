@@ -38,6 +38,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `pubspec.yaml` (root and `resumesux_tui/`) — pinned the `resumesux_domain` git
+  dependency to commit SHA `02ddf1549d6c90b0fc73991c4fad3e0d4f8f9084` (RSUX-4).
+  `pubspec.lock` is gitignored, so the `ref:` is the only reproducible record: a
+  clone now resolves the same domain tree (`ref` and `resolved-ref` both equal the
+  pin) instead of whatever the domain repo's default-branch HEAD happens to be.
+  `dart pub publish --dry-run` still warns against the git source itself — that
+  half of the item's premise only clears if `resumesux_domain` is published to a
+  hosted registry, not by a `ref:`. Gate: `dart analyze --fatal-infos
+  --fatal-warnings` -> No issues found!; `dart test` -> 30 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 0 changed.
 - `pubspec.yaml` — declared `repository: https://github.com/staylorx/resumesux_application`
   (RSUX-3), matching the estate convention (`bpmn_application`,
   `circuit_planner_core`, `id_*`). `dart pub publish --dry-run` no longer warns

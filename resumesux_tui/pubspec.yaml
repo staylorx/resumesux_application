@@ -12,6 +12,7 @@ dependencies:
   resumesux_domain:       # Proprietary
     git:
       url: https://github.com/staylorx/resumesux_domain
+      ref: 02ddf1549d6c90b0fc73991c4fad3e0d4f8f9084
   dart_console: ^4.1.4    # BSD-3-Clause
   fpdart: ^1.2.0          # MIT
   args: ^2.5.0            # BSD-3-Clause
