@@ -2,6 +2,15 @@
 
 Contracts and use cases for ResumesUX clean architecture. This package provides the application layer with functional error handling using `fpdart`'s `TaskEither` type, repository abstractions, and use case implementations.
 
+## Error style
+
+This package presents **FP-style tuples**: every repository, service and
+use-case call returns `TaskEither<Failure, T>`; `.run()` it for
+`Future<Either<Failure, T>>`. The barrel's doc comment
+(`lib/resumesux_application.dart`) is the authority, and the departure from the
+`Future<Either<Failure, T>>` default is recorded in
+[`DEVIATIONS.md`](DEVIATIONS.md).
+
 ## Overview
 
 The application layer orchestrates domain logic using functional programming patterns. All asynchronous operations return `TaskEither<Failure, T>` to ensure errors are explicitly handled and flow through the pipeline.
