@@ -21,7 +21,7 @@ abstract class JobReqRepository
     String? content,
   });
 
-  // Coupled to the file-system path per BACKLOG; refactor to accept a stream.
+  // Coupled to the file-system path; refactor to accept a stream (see the backlog/ board).
   /// Creates a job requirement from content and path.
   TaskEither<Failure, JobReqWithHandle> createJobReqFromContent({
     required String content,

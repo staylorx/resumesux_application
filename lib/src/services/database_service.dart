@@ -1,5 +1,5 @@
 /// Abstract interface for database operations to allow swapping implementations (e.g., Sembast, Hive, SQLite).
-/// Tied to the application layer here — moving it out is tracked in BACKLOG.
+/// Tied to the application layer here — moving it out is tracked on the backlog/ board.
 abstract class DatabaseService {
   /// Initializes the database.
   Future<void> initialize();

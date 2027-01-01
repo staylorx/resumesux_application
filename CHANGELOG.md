@@ -107,6 +107,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Two `lib/` comments that cited the retired `BACKLOG.md` now point at the `backlog/` board:
+  `lib/src/repositories/business/job_req_repository.dart` (`createJobReqFromContent`, the
+  file-system-path coupling note) and `lib/src/services/database_service.dart` (`DatabaseService`,
+  the note about moving the port out of the application layer). Comment-only change, no behaviour
+  change (RSUX-36).
 - `lib/src/usecases/get_job_req_usecase.dart` — `GetJobReqUseCase.call()` no longer discards the
   `JobReqWithHandle` returned by its parsing-failure fallback (`ExtractJobReqFromFileUseCase`) and
   re-reads the file to call `createJobReqFromContent` a second time. The fallback's value is
