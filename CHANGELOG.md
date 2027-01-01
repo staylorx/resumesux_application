@@ -82,6 +82,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/` — the three get use cases no longer take a single positional
+  bare `handle` (bible §2.5 named params, §1.5 entity-qualified handles):
+  `GetApplicantUsecase.call` now takes `{required String applicantHandle}`,
+  `GetApplicationUseCase.execute` `{required String applicationHandle}` and
+  `GetJobReqUsecase.call` (`get_jobreq_usercase.dart`) `{required String jobReqHandle}`.
+  No call sites existed in the repo or `resumesux_tui`, and the repository contracts
+  keep their generic `{required TH handle}` per `DEVIATIONS.md` entry 3; the two
+  remaining named bare-`handle` use cases (`remove_applicant_usecase.dart`,
+  `remove_jobreq_usecase.dart`) are filed as RSUX-42. Fixable defect per bible
+  §1.3/§10.15a, so no `DEVIATIONS.md` entry. Gate: `dart run melos run analyze` ->
+  No issues found!; `dart run melos run test` -> 50 passed; `dart format --output=none
+  --set-exit-if-changed lib test bin` -> 69 files, 0 changed (RSUX-24).
 - `lib/src/usecases/yaml_digest/` — removed the last `TaskEither.tryCatch`
   calls from use cases (bible §4.5/§4.8). `dart:io` directory traversal and
   file reads (`Directory`, `listSync`, `readAsString`, `Platform.pathSeparator`)

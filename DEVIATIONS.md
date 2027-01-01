@@ -96,8 +96,9 @@ transaction-free.
 entity (`Applicant` alone declares 10 fields) — and one generic base serves five repositories
 without five copies of the same six signatures, its type arguments keeping each entity and
 handle statically checked. The bare `handle` is what lets one base satisfy all five;
-entity-qualified handles arrive with the per-entity contract redeclaration the use-case
-parameter items (RSUX-24, RSUX-28, RSUX-29) own, not as a drive-by. `deleteAll()` has no use
+entity-qualified handles arrive with a per-entity contract redeclaration the open
+use-case parameter items (RSUX-28, RSUX-29) may bring, not as a drive-by (RSUX-24 closed
+the positional use-case handle params without touching the contracts). `deleteAll()` has no use
 case caller and no implementation in this package.
 
 *Revisit trigger:* redeclaring the five repository contracts with entity-qualified handles and
