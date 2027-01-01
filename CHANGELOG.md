@@ -62,6 +62,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/services/transaction.dart` — deleted the dead duplicate
+  `abstract class Transaction` (empty body, imported nowhere, never exported
+  from the barrel). The live contract is `lib/src/repositories/transaction.dart`
+  (barrel-exported; used by `UnitOfWork` and `BasicCrudContract`), so the
+  package now declares one `Transaction` type. Bible §1.3/§10.15a triage: a
+  fixable defect (dead code), not a must-live-with divergence, so no
+  `DEVIATIONS.md` entry. Gate: `dart run melos run analyze` -> No issues
+  found!; `dart run melos run test` -> 35 passed; `dart format --output=none
+  --set-exit-if-changed lib test bin` -> 62 files, 0 changed (RSUX-16).
 - `lib/src/failure.dart` — the failure hierarchy now follows the bible's shape
   (§4.2): `Failure` is the open `abstract base` root carrying `message` and
   value equality (`with Equatable`, `props => [message]`), and the application
