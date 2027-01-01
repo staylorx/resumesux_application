@@ -114,6 +114,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/` — the two remove use cases no longer take a bare `handle`
+  (bible §1.5 entity-qualified handles): `RemoveApplicantUseCase.call` now takes
+  `{required String applicantHandle}` and `RemoveJobReqUseCase.call`
+  `{required String jobReqHandle}`, each forwarding it to the repository
+  contract's generic `deleteByHandle(handle:)` (DEVIATIONS.md entry 3 keeps the
+  generic base untouched). No call sites existed in the repo or `resumesux_tui`.
+  Added `test/handle_param_naming_test.dart`, which scans `lib/src/usecases/`
+  for a bare `String handle` / `String id` parameter (red on the old signature,
+  verified by revert probe). Fixable defect per bible §1.3/§10.15a, so no
+  `DEVIATIONS.md` entry. Gate: `dart run melos run analyze` -> No issues found!;
+  `dart run melos run test` -> resumesux_application 97 passed, resumesux_tui
+  67 passed; `dart format --output=none --set-exit-if-changed lib test bin` ->
+  76 files, 0 changed (RSUX-42).
 - `resumesux_tui/analysis_options.yaml` now carries the analyzer gate the root package has:
   `todo: error` plus the `public_member_api_docs` lint. The 365 public members that lint then
   flagged across `resumesux_tui/lib/src/` (`store`, `theme`, `key_model`, `terminal`, `mouse`,
