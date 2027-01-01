@@ -89,6 +89,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/get_job_req_usecase.dart` — `GetJobReqUseCase.call()` no longer discards the
+  `JobReqWithHandle` returned by its parsing-failure fallback (`ExtractJobReqFromFileUseCase`) and
+  re-reads the file to call `createJobReqFromContent` a second time. The fallback's value is
+  returned directly: this use case reads the file once, asks the repository to create the job
+  requirement once, and returns the extractor's `JobReqWithHandle`. Added
+  `test/get_job_req_usecase_test.dart` (5 tests: a parse success returns the parsed
+  `JobReqWithHandle` with the extractor untouched, a `ParsingFailure` returns the extractor's
+  value with one `readFile` and one `createJobReqFromContent` call, a non-parsing failure
+  propagates as `Left` with the extractor untouched, a read failure propagates with nothing else
+  run, and composing `call()` leaves the repository untouched until `run()`). Fixable defect per
+  bible §1.3/§10.15a, so no new `DEVIATIONS.md` entry. Gate: `dart run melos run analyze` -> No
+  issues found!; `dart run melos run test` -> 96 passed; `dart format --output=none
+  --set-exit-if-changed lib test bin` -> 75 files, 0 changed (RSUX-33).
 - The AI-generation use cases — `GenerateResumeUseCase`, `GenerateCoverLetterUseCase`,
   `GenerateFeedbackUseCase` and `GenerateApplicationUseCase` — now run their side effects inside
   `flatMap` effect steps instead of `.map()` callbacks: the three document generators' optional
