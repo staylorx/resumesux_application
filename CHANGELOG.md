@@ -62,6 +62,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/repositories/transaction.dart` and `lib/src/services/database_service.dart`
+  — the opaque driver handles are no longer `dynamic`: `Transaction.db` is now
+  `Object get db` (doc says opaque, driver-specific handle) and the `transaction`
+  parameter on all five `DatabaseService` methods (`put`, `get`, `find`, `drop`,
+  `delete`) is `Object?`. The application layer never inspects these handles, so
+  the contract keeps static checking and implementers cast to their concrete
+  driver type at their own boundary. Measured: `dynamic transaction` occurred 5
+  times (one per method) and no `dynamic` remains in either file outside the
+  `Map<String, dynamic>` document values; no implementation or call site of
+  `Transaction`/`DatabaseService` exists in this package, `resumesux_domain`, or
+  `resumesux_tui`. Bible §1.3/§10.15a triage: a fixable type-safety defect, not
+  a must-live-with divergence, so no `DEVIATIONS.md` entry. Gate: `dart run
+  melos run analyze` -> No issues found!; `dart run melos run test` -> 35
+  passed; `dart format --output=none --set-exit-if-changed lib test bin` -> 62
+  files, 0 changed (RSUX-17).
 - `lib/src/services/transaction.dart` — deleted the dead duplicate
   `abstract class Transaction` (empty body, imported nowhere, never exported
   from the barrel). The live contract is `lib/src/repositories/transaction.dart`
