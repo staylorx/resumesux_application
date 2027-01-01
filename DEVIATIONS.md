@@ -38,3 +38,37 @@ would change every public signature and every call site for no behavior gain.
 published consumer — terminating the chain inside the implementation would become the
 cheaper seam. That is a breaking API change and starts with a queue item, not a drive-by
 rewrite.
+
+## 2. Repository contracts live in the application package, not the domain package (§5.1, §3.1)
+
+**The rule.** Bible §5.1 makes the domain package the home of the repository contract:
+"`thing_domain` defines `IAccountRepository` and `IAccountDatasource` … The domain package owns
+the *contract*; it owns no implementation." The §3.1/§3.2 topologies list repository &
+datasource contracts in `thing_domain` beside the entities and failures.
+
+**The divergence.** Measured on the tree, every repository contract lives in this application
+package under `lib/src/repositories/` — `BasicCrudContract`, `Transaction`, `UnitOfWork`,
+`FileRepository`, `ConfigRepository`, the five business repositories (`Applicant`, `Application`,
+`Asset`, `Gig`, `JobReq`) and the four document repositories (`Document`, `CoverLetter`,
+`Feedback`, `Resume`) — and the service ports live under `lib/src/services/` (`AiService`,
+`AiServiceFactory`, `DatabaseService`, `HandleGenerator`). The sibling `resumesux_domain`
+package (pinned git dependency) holds entities, value objects, handles, enums, document types,
+AI config types and `Config` only: it declares no `Failure` types and its `AGENTS.md` states
+that error handling lives in the application layer. The contracts return
+`TaskEither<Failure, T>` over this package's sealed `Failure` hierarchy (`lib/src/failure.dart`),
+so their return type is application-layer too.
+
+**Why it stands.** The split is declared on both sides — `AGENTS.md` here states "Domain inner →
+application outer", and `resumesux_domain`'s declares a pure-data package with no error
+handling, consumed as a pinned git dependency. Moving the contracts into the domain repo would
+drag the `Failure` hierarchy and the `Transaction`/`UnitOfWork` seam across a repo boundary,
+contradict the domain's declared no-error-types shape, and bump the pin and every consumer for a
+package-layout rule with no behavior gain. What the boundary gate
+(`test/architecture_test.dart`) pins is the direction that matters: `repositories/` and
+`services/` never depend on `usecases/`, production code is cycle-free, and no `src/` library
+re-enters through the barrel.
+
+*Revisit trigger:* a split of this package (contracts and usecases separated) or the domain
+package starting to carry failures would make the domain the cheaper home for the contracts;
+that is a breaking API change across two repos and starts with a queue item, not a drive-by
+move.
