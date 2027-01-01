@@ -46,9 +46,9 @@ class GenerateResumeUseCase {
       applicant: applicant,
     );
 
-    return aiService.generateContent(prompt: fullPrompt).map((content) {
+    return aiService.generateContent(prompt: fullPrompt).flatMap((content) {
       resumeRepository?.setLastAiResponse({'content': content});
-      return Resume(content: content);
+      return TaskEither<Failure, Resume>.right(Resume(content: content));
     });
   }
 

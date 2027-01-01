@@ -199,7 +199,19 @@ void main() {
             () => saveFeedbackAiResponseUseCase.call(jobReqId: _jobReqHandle),
           ).called(1);
 
-          progressMessages.should.contain('Application generated successfully');
+          progressMessages
+              .join('|')
+              .should
+              .be(
+                'Starting application generation for job: Engineer|'
+                'Generating resume|'
+                'Resume generated successfully|'
+                'Generating cover letter|'
+                'Cover letter generated successfully|'
+                'Generating feedback|'
+                'Feedback generated successfully|'
+                'Application generated successfully',
+              );
         },
       );
     });
@@ -296,6 +308,44 @@ void main() {
             jobReqId: any(named: 'jobReqId'),
           ),
         );
+      });
+    });
+
+    group('When call() is composed but not run', () {
+      test('Then no progress is reported until the chain runs', () async {
+        when(
+          () => generateResumeUseCase(
+            jobReq: any(named: 'jobReq'),
+            applicant: any(named: 'applicant'),
+            prompt: any(named: 'prompt'),
+          ),
+        ).thenAnswer((_) => TaskEither<Failure, Resume>.right(resume));
+        stubSaves();
+
+        final task = useCase.call(
+          jobReqHandle: _jobReqHandle,
+          jobReq: jobReq,
+          applicant: applicant,
+          config: config,
+          prompt: 'base prompt',
+          includeCover: false,
+          includeFeedback: false,
+          progress: progressMessages.add,
+        );
+
+        progressMessages.should.beEmpty();
+
+        await task.run();
+
+        progressMessages
+            .join('|')
+            .should
+            .be(
+              'Starting application generation for job: Engineer|'
+              'Generating resume|'
+              'Resume generated successfully|'
+              'Application generated successfully',
+            );
       });
     });
   });

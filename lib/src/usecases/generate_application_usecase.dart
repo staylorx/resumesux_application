@@ -84,12 +84,8 @@ class GenerateApplicationUseCase {
     required void Function(String) progress,
   }) {
     return TaskEither<Failure, Unit>.right(unit)
-        .map(
-          (_) => progress(
-            'Starting application generation for job: ${jobReq.title}',
-          ),
-        )
         .flatMap((_) {
+          progress('Starting application generation for job: ${jobReq.title}');
           progress('Generating resume');
           return generateResumeUseCase(
             jobReq: jobReq,
@@ -102,18 +98,20 @@ class GenerateApplicationUseCase {
 
           final coverLetterTask = includeCover
               ? TaskEither<Failure, Unit>.right(unit)
-                    .map((_) => progress('Generating cover letter'))
-                    .flatMap(
-                      (_) => generateCoverLetterUseCase(
+                    .flatMap((_) {
+                      progress('Generating cover letter');
+                      return generateCoverLetterUseCase(
                         jobReq: jobReq,
                         resume: resume,
                         applicant: applicant,
                         prompt: prompt,
-                      ),
-                    )
-                    .map((coverLetter) {
+                      );
+                    })
+                    .flatMap((coverLetter) {
                       progress('Cover letter generated successfully');
-                      return coverLetter;
+                      return TaskEither<Failure, CoverLetter>.right(
+                        coverLetter,
+                      );
                     })
               : TaskEither<Failure, CoverLetter>.right(
                   CoverLetter(content: ''),
@@ -122,9 +120,9 @@ class GenerateApplicationUseCase {
           return coverLetterTask.flatMap((coverLetter) {
             final feedbackTask = includeFeedback
                 ? TaskEither<Failure, Unit>.right(unit)
-                      .map((_) => progress('Generating feedback'))
-                      .flatMap(
-                        (_) => generateFeedbackUseCase(
+                      .flatMap((_) {
+                        progress('Generating feedback');
+                        return generateFeedbackUseCase(
                           jobReq: jobReq,
                           resume: resume,
                           coverLetter: coverLetter,
@@ -132,11 +130,11 @@ class GenerateApplicationUseCase {
                           applicant: applicant,
                           tone: tone,
                           length: length,
-                        ),
-                      )
-                      .map((feedback) {
+                        );
+                      })
+                      .flatMap((feedback) {
                         progress('Feedback generated successfully');
-                        return feedback;
+                        return TaskEither<Failure, Feedback>.right(feedback);
                       })
                 : TaskEither<Failure, Feedback>.right(Feedback(content: ''));
 
@@ -174,9 +172,9 @@ class GenerateApplicationUseCase {
                       jobReqId: jobReqHandle,
                     ),
                   )
-                  .map((_) {
+                  .flatMap((_) {
                     progress('Application generated successfully');
-                    return application;
+                    return TaskEither<Failure, Application>.right(application);
                   });
             });
           });

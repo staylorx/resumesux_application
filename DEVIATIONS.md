@@ -153,8 +153,9 @@ for per-step progress. Zero call sites exist today in `lib/`, `bin/`, `test/` or
 loading/data/failure around a single call cannot express which step of a multi-stage generation is
 running; the callback is how this pure-Dart application package lets a CLI/TUI composition root
 render step progress without the core knowing about any presentation type. The callback calls'
-placement inside the lazy `.map`/`.flatMap` chain is a separate queued defect (RSUX-32), not part
-of this accepted divergence.
+placement inside the lazy `.map`/`.flatMap` chain was a separate queued defect (RSUX-32);
+those calls now sit in `flatMap` effect steps, never inside a `.map()` callback, and are not
+part of this accepted divergence.
 
 *Revisit trigger:* the TUI adapter ring (`docs/tui-design-spec.md` §6.2) binding a long-running
 generation to this use case and adopting its `Stream<TuiProgress>` state-stream seam — replace

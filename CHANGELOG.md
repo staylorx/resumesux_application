@@ -89,6 +89,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The AI-generation use cases — `GenerateResumeUseCase`, `GenerateCoverLetterUseCase`,
+  `GenerateFeedbackUseCase` and `GenerateApplicationUseCase` — now run their side effects inside
+  `flatMap` effect steps instead of `.map()` callbacks: the three document generators' optional
+  `setLastAiResponse` repository writes, and `GenerateApplicationUseCase`'s `progress` calls, which
+  were wrapped in `.map((_) => progress(...))` / `.map((content) { ...; return content; })`.
+  `.map` is for pure value transforms; lazy chain behaviour is unchanged (nothing runs until
+  `.run()`). Added `test/generate_document_usecases_test.dart` (7 tests: Right returns the document
+  and records the last AI response, Left propagates with the repository untouched, `call()` composes
+  without touching the repository until `run()`), and `test/generate_application_usecase_test.dart`
+  now asserts the exact ordered progress sequence and that no progress fires before `run()`.
+  `DEVIATIONS.md` entry 5 no longer lists the placement as a queued defect; the progress callback
+  itself stands as the accepted deviation. Fixable defect per bible §1.3/§10.15a, so no new
+  `DEVIATIONS.md` entry. Gate: `dart run melos run analyze` -> No issues found!;
+  `dart run melos run test` -> 91 passed; `dart format --output=none --set-exit-if-changed
+  lib test bin` -> 74 files, 0 changed (RSUX-32).
 - `lib/src/usecases/generate_application_usecase.dart` — `GenerateApplicationUseCase.call()` no
   longer derives its saved AI-response key from `jobReq.hashCode.toString()`; it takes the
   job requirement's business handle as `required String jobReqHandle` (bible §1.5: an id is the

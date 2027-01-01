@@ -77,10 +77,10 @@ class GenerateFeedbackUseCase {
       length: length,
     );
 
-    return aiService.generateContent(prompt: fullPrompt).map((content) {
+    return aiService.generateContent(prompt: fullPrompt).flatMap((content) {
       final feedback = Feedback(content: content);
       feedbackRepository?.setLastAiResponse({'content': feedback.content});
-      return feedback;
+      return TaskEither<Failure, Feedback>.right(feedback);
     });
   }
 

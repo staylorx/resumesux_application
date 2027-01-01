@@ -52,9 +52,11 @@ class GenerateCoverLetterUseCase {
       applicant: applicant,
     );
 
-    return aiService.generateContent(prompt: fullPrompt).map((content) {
+    return aiService.generateContent(prompt: fullPrompt).flatMap((content) {
       coverLetterRepository?.setLastAiResponse({'content': content});
-      return CoverLetter(content: content);
+      return TaskEither<Failure, CoverLetter>.right(
+        CoverLetter(content: content),
+      );
     });
   }
 
