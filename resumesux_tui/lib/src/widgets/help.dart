@@ -44,10 +44,7 @@ const List<HelpSection> kHelpSections = [
     'wheel': 'scroll pane',
     'click pane': 'focus pane',
   }),
-  HelpSection('Help', {
-    '?': 'toggle this help',
-    'q / Ctrl+C': 'quit',
-  }),
+  HelpSection('Help', {'?': 'toggle this help', 'q / Ctrl+C': 'quit'}),
 ];
 
 class Help {
@@ -75,7 +72,12 @@ class Help {
         if (y >= rect.bottom - 1) break;
         final key = truncate(e.key, 22);
         buf.write(y, xKey, padRight(key, 22), keyFg);
-        buf.write(y, xAction, truncate(e.value, rect.right - xAction - 1), actionFg);
+        buf.write(
+          y,
+          xAction,
+          truncate(e.value, rect.right - xAction - 1),
+          actionFg,
+        );
         y++;
       }
       y++;

@@ -68,25 +68,37 @@ class Detail {
         final wrapped = _wrap(e.value, contentW);
         final valueStyleId = theme.id(e.valueColor ?? ColorSlot.fg);
         if (wrapped.isEmpty) {
-          lines.add(_Line(keyStyle, e.label, labelWidth: labelW, value: '', valueStyle: valueStyleId));
+          lines.add(
+            _Line(
+              keyStyle,
+              e.label,
+              labelWidth: labelW,
+              value: '',
+              valueStyle: valueStyleId,
+            ),
+          );
           continue;
         }
-        lines.add(_Line(
-          keyStyle,
-          e.label,
-          labelWidth: labelW,
-          value: wrapped[0],
-          valueStyle: valueStyleId,
-        ));
-        for (var i = 1; i < wrapped.length; i++) {
-          lines.add(_Line(
+        lines.add(
+          _Line(
             keyStyle,
-            '',
-            labelWidth: 0,
-            value: wrapped[i],
+            e.label,
+            labelWidth: labelW,
+            value: wrapped[0],
             valueStyle: valueStyleId,
-            continuation: true,
-          ));
+          ),
+        );
+        for (var i = 1; i < wrapped.length; i++) {
+          lines.add(
+            _Line(
+              keyStyle,
+              '',
+              labelWidth: 0,
+              value: wrapped[i],
+              valueStyle: valueStyleId,
+              continuation: true,
+            ),
+          );
         }
       }
     }
@@ -98,7 +110,16 @@ class Detail {
     for (final l in lines) {
       if (line >= bottom) break;
       if (line >= top) {
-        _drawLine(buf, theme, line, l, rect.x + 1 + 1, valueX, contentW, labelW);
+        _drawLine(
+          buf,
+          theme,
+          line,
+          l,
+          rect.x + 1 + 1,
+          valueX,
+          contentW,
+          labelW,
+        );
       }
       line++;
     }
@@ -109,7 +130,16 @@ class Detail {
     }
   }
 
-  void _drawLine(buf, theme, row, _Line l, int panelX, int valueX, int contentW, int labelW) {
+  void _drawLine(
+    buf,
+    theme,
+    row,
+    _Line l,
+    int panelX,
+    int valueX,
+    int contentW,
+    int labelW,
+  ) {
     if (l.isHeader) {
       buf.write(row, panelX, l.label, l.style);
       return;
@@ -166,5 +196,14 @@ class _Line {
   final bool isHeader;
   final bool isSpacer;
   final bool continuation;
-  _Line(this.style, this.label, {this.labelWidth = 0, this.value, this.valueStyle, this.isHeader = false, this.isSpacer = false, this.continuation = false});
+  _Line(
+    this.style,
+    this.label, {
+    this.labelWidth = 0,
+    this.value,
+    this.valueStyle,
+    this.isHeader = false,
+    this.isSpacer = false,
+    this.continuation = false,
+  });
 }

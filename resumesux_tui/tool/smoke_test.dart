@@ -56,7 +56,9 @@ void main() {
       if (out.isEmpty) {
         throw StateError('no render output for state=$state theme=$theme');
       }
-      stdout.writeln('ok: state=$state theme=$theme emitted ${out.length} chars');
+      stdout.writeln(
+        'ok: state=$state theme=$theme emitted ${out.length} chars',
+      );
     }
   }
   // Drive navigation keys on every screen.
@@ -73,7 +75,9 @@ void main() {
   final term = _FakeTerm(navKeys);
   final shell = AppShell(term: term, demo: true);
   shell.run();
-  stdout.writeln('ok: navigation path emitted ${term._out.toString().length} chars');
+  stdout.writeln(
+    'ok: navigation path emitted ${term._out.toString().length} chars',
+  );
 
   // Command palette: open `:`, type, run a command (switch view), then quit.
   final term2 = _FakeTerm(<InputKey>[
@@ -86,7 +90,9 @@ void main() {
     const InputKey.control(Ctrl.ctrlC),
   ]);
   AppShell(term: term2, demo: true).run();
-  stdout.writeln('ok: command palette emitted ${term2._out.toString().length} chars');
+  stdout.writeln(
+    'ok: command palette emitted ${term2._out.toString().length} chars',
+  );
 
   // Help + confirm modal + esc.
   final term3 = _FakeTerm(<InputKey>[
@@ -97,7 +103,9 @@ void main() {
     const InputKey.control(Ctrl.ctrlC),
   ]);
   AppShell(term: term3, demo: true).run();
-  stdout.writeln('ok: help+modal emitted ${term3._out.toString().length} chars');
+  stdout.writeln(
+    'ok: help+modal emitted ${term3._out.toString().length} chars',
+  );
 
   // Rapid input stress: a fast blast of navigation keys + arbitrary printable
   // keys must not crash and must keep emitting frames (no exceptions unwound).
@@ -111,13 +119,16 @@ void main() {
     if (i % 11 == 0) stressKeys.add(InputKey.printable('?'));
     if (i % 13 == 0) stressKeys.add(InputKey.printable('s'));
     if (i % 17 == 0) stressKeys.add(InputKey.printable('/'));
-    if (i % 23 == 0) stressKeys.add(InputKey.printable('x')); // printable, unhandled in pane
+    if (i % 23 == 0) {
+      stressKeys.add(InputKey.printable('x')); // printable, unhandled in pane
+    }
   }
   stressKeys.add(const InputKey.control(Ctrl.ctrlC));
   final term4 = _FakeTerm(stressKeys);
   AppShell(term: term4, demo: true).run();
   stdout.writeln(
-      'ok: rapid-input stress emitted ${term4._out.toString().length} chars');
+    'ok: rapid-input stress emitted ${term4._out.toString().length} chars',
+  );
 
   stdout.writeln('ALL SMOKE CHECKS PASSED');
 }

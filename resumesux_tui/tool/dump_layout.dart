@@ -15,7 +15,14 @@ void main() {
     state,
     DataLoadedAction(ScreenId.applicants, demoRows(ScreenId.applicants, null)),
   );
-  state = state.copyWith(views: {...state.views, ScreenId.applicants: state.view(ScreenId.applicants).copyWith(load: LoadState.loaded)});
+  state = state.copyWith(
+    views: {
+      ...state.views,
+      ScreenId.applicants: state
+          .view(ScreenId.applicants)
+          .copyWith(load: LoadState.loaded),
+    },
+  );
 
   final buf = ScreenBuffer(w, h);
   final appBg = theme.id(ColorSlot.fg, bg: ColorSlot.appBg);

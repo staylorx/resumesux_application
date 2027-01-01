@@ -54,19 +54,24 @@ void main(List<String> args) {
     final arg = args.first;
     if (arg == '-h' || arg == '--help') {
       stdout.writeln(
-          'Removes .dart_tool/, build/, .logs/ at the package root.');
+        'Removes .dart_tool/, build/, .logs/ at the package root.',
+      );
       return;
     }
   }
   if (!File('${root.path}${Platform.pathSeparator}pubspec.yaml').existsSync()) {
-    stderr.writeln('clean_deep: ${root.path} is not a Dart package root '
-        '(no pubspec.yaml). Run this from the package root.');
+    stderr.writeln(
+      'clean_deep: ${root.path} is not a Dart package root '
+      '(no pubspec.yaml). Run this from the package root.',
+    );
     exitCode = 1;
     return;
   }
 
   stdout.writeln('Deep clean: ${root.path}');
   _cleanTreeAt(root.path);
-  stdout.writeln('Removed $_removed artifact director'
-      '${_removed == 1 ? 'y' : 'ies'}.');
+  stdout.writeln(
+    'Removed $_removed artifact director'
+    '${_removed == 1 ? 'y' : 'ies'}.',
+  );
 }

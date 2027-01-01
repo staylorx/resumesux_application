@@ -57,7 +57,8 @@ class StatusBar {
     x += 2 + _statusWord().length + 2;
 
     // right cluster (count + sort), only if wide enough
-    final right = '${state.currentView.filteredRows.length} · sort:${_sortWord()}';
+    final right =
+        '${state.currentView.filteredRows.length} · sort:${_sortWord()}';
     if (width - x > right.length + 4) {
       buf.write(row, width - right.length - 1, right, dimStyle);
     }

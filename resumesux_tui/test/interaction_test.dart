@@ -22,8 +22,8 @@ AppState _state({FocusMode mode = FocusMode.pane, List<TableViewRow>? rows}) {
 }
 
 List<TableViewRow> _rows(int n) => [
-      for (var i = 0; i < n; i++) TableViewRow([ViewCell('r$i')]),
-    ];
+  for (var i = 0; i < n; i++) TableViewRow([ViewCell('r$i')]),
+];
 
 void main() {
   group('SGR mouse parser', () {
@@ -65,7 +65,8 @@ void main() {
 
     test('arrow down moves cursor', () {
       var s = _state(rows: _rows(3));
-      var a = interact(s, const InputKey.control(Ctrl.down)) as MoveCursorAction;
+      var a =
+          interact(s, const InputKey.control(Ctrl.down)) as MoveCursorAction;
       expect(a.delta, 1);
     });
 
@@ -77,7 +78,10 @@ void main() {
     });
 
     test('colon opens palette', () {
-      expect(interact(_state(), InputKey.printable(':')), isA<OpenCommandAction>());
+      expect(
+        interact(_state(), InputKey.printable(':')),
+        isA<OpenCommandAction>(),
+      );
     });
 
     test('q quits', () {
@@ -85,37 +89,52 @@ void main() {
     });
 
     test('? opens help', () {
-      expect(interact(_state(), InputKey.printable('?')), isA<OpenHelpAction>());
+      expect(
+        interact(_state(), InputKey.printable('?')),
+        isA<OpenHelpAction>(),
+      );
     });
 
     test('d opens delete modal', () {
-      expect(interact(_state(rows: _rows(2)), InputKey.printable('d')),
-          isA<ShowDeleteModalAction>());
+      expect(
+        interact(_state(rows: _rows(2)), InputKey.printable('d')),
+        isA<ShowDeleteModalAction>(),
+      );
     });
 
     test('tab toggles pane focus', () {
-      expect(interact(_state(), const InputKey.control(Ctrl.tab)),
-          isA<ToggleFocusAction>());
+      expect(
+        interact(_state(), const InputKey.control(Ctrl.tab)),
+        isA<ToggleFocusAction>(),
+      );
     });
 
     test('shift-tab toggles pane focus', () {
-      expect(interact(_state(), const InputKey.control(Ctrl.shiftTab)),
-          isA<ToggleFocusAction>());
+      expect(
+        interact(_state(), const InputKey.control(Ctrl.shiftTab)),
+        isA<ToggleFocusAction>(),
+      );
     });
 
     test('s cycles sort', () {
-      expect(interact(_state(rows: _rows(2)), InputKey.printable('s')),
-          isA<CycleSortAction>());
+      expect(
+        interact(_state(rows: _rows(2)), InputKey.printable('s')),
+        isA<CycleSortAction>(),
+      );
     });
 
     test('r refreshes', () {
-      expect(interact(_state(rows: _rows(2)), InputKey.printable('r')),
-          isA<RefreshViewAction>());
+      expect(
+        interact(_state(rows: _rows(2)), InputKey.printable('r')),
+        isA<RefreshViewAction>(),
+      );
     });
 
     test('/ begins filter', () {
-      expect(interact(_state(), InputKey.printable('/')),
-          isA<BeginFilterAction>());
+      expect(
+        interact(_state(), InputKey.printable('/')),
+        isA<BeginFilterAction>(),
+      );
     });
   });
 
@@ -128,43 +147,74 @@ void main() {
 
     test('up/down move highlight', () {
       var s = _state(mode: FocusMode.command);
-      expect(interact(s, const InputKey.control(Ctrl.down)),
-          isA<MovePaletteHighlightAction>());
-      expect(interact(s, InputKey.printable('j')),
-          isA<MovePaletteHighlightAction>());
+      expect(
+        interact(s, const InputKey.control(Ctrl.down)),
+        isA<MovePaletteHighlightAction>(),
+      );
+      expect(
+        interact(s, InputKey.printable('j')),
+        isA<MovePaletteHighlightAction>(),
+      );
     });
 
     test('esc closes', () {
-      expect(interact(_state(mode: FocusMode.command), const InputKey.control(Ctrl.esc)),
-          isA<CloseCommandAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.command),
+          const InputKey.control(Ctrl.esc),
+        ),
+        isA<CloseCommandAction>(),
+      );
     });
   });
 
   group('interact modal', () {
     test('esc dismisses', () {
-      expect(interact(_state(mode: FocusMode.modal), const InputKey.control(Ctrl.esc)),
-          isA<DismissModalAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.modal),
+          const InputKey.control(Ctrl.esc),
+        ),
+        isA<DismissModalAction>(),
+      );
     });
 
     test('tab moves button', () {
-      expect(interact(_state(mode: FocusMode.modal), const InputKey.control(Ctrl.tab)),
-          isA<MoveModalButtonAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.modal),
+          const InputKey.control(Ctrl.tab),
+        ),
+        isA<MoveModalButtonAction>(),
+      );
     });
 
     test('enter runs focused button', () {
-      expect(interact(_state(mode: FocusMode.modal), const InputKey.control(Ctrl.enter)),
-          isA<RunModalButtonAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.modal),
+          const InputKey.control(Ctrl.enter),
+        ),
+        isA<RunModalButtonAction>(),
+      );
     });
   });
 
   group('interact help', () {
     test('esc closes help', () {
-      expect(interact(_state(mode: FocusMode.help), const InputKey.control(Ctrl.esc)),
-          isA<CloseHelpAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.help),
+          const InputKey.control(Ctrl.esc),
+        ),
+        isA<CloseHelpAction>(),
+      );
     });
     test('q closes help', () {
-      expect(interact(_state(mode: FocusMode.help), InputKey.printable('q')),
-          isA<CloseHelpAction>());
+      expect(
+        interact(_state(mode: FocusMode.help), InputKey.printable('q')),
+        isA<CloseHelpAction>(),
+      );
     });
   });
 
@@ -176,21 +226,39 @@ void main() {
     });
 
     test('enter exits filter', () {
-      expect(interact(_state(mode: FocusMode.filter), const InputKey.control(Ctrl.enter)),
-          isA<ExitFilterAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.filter),
+          const InputKey.control(Ctrl.enter),
+        ),
+        isA<ExitFilterAction>(),
+      );
     });
 
     test('esc clears filter', () {
-      expect(interact(_state(mode: FocusMode.filter), const InputKey.control(Ctrl.esc)),
-          isA<ClearFilterAction>());
+      expect(
+        interact(
+          _state(mode: FocusMode.filter),
+          const InputKey.control(Ctrl.esc),
+        ),
+        isA<ClearFilterAction>(),
+      );
     });
   });
 
   group('interactMouse', () {
     test('wheel up over table scrolls table', () {
       var s = _state(rows: _rows(20));
-      final a = interactMouse(s, parseSgrMouse('\x1b[<64;10;5M')!,
-          tableTop: 2, tableLeft: 0, tableWidth: 40, tableHeight: 20) as ScrollPaneAction;
+      final a =
+          interactMouse(
+                s,
+                parseSgrMouse('\x1b[<64;10;5M')!,
+                tableTop: 2,
+                tableLeft: 0,
+                tableWidth: 40,
+                tableHeight: 20,
+              )
+              as ScrollPaneAction;
       expect(a.delta, -1);
       expect(a.pane, PaneFocus.table);
     });
@@ -199,8 +267,16 @@ void main() {
       var s = _state(rows: _rows(10));
       // SGR: <0;10;5M -> col=9,row=4. tableTop=2, tableLeft=0.
       // bodyRow = 4 - 2 - 1 = 1.
-      final a = interactMouse(s, parseSgrMouse('\x1b[<0;10;5M')!,
-          tableTop: 2, tableLeft: 0, tableWidth: 40, tableHeight: 20) as ClickRowAction;
+      final a =
+          interactMouse(
+                s,
+                parseSgrMouse('\x1b[<0;10;5M')!,
+                tableTop: 2,
+                tableLeft: 0,
+                tableWidth: 40,
+                tableHeight: 20,
+              )
+              as ClickRowAction;
       expect(a.index, 1);
     });
 
@@ -208,8 +284,16 @@ void main() {
       var s = _state(rows: _rows(10));
       // col 79 is beyond tableWidth 40, so it must hit the detail pane,
       // not the row logic.
-      final a = interactMouse(s, parseSgrMouse('\x1b[<0;80;10M')!,
-          tableTop: 2, tableLeft: 0, tableWidth: 40, tableHeight: 20) as ClickPaneAction;
+      final a =
+          interactMouse(
+                s,
+                parseSgrMouse('\x1b[<0;80;10M')!,
+                tableTop: 2,
+                tableLeft: 0,
+                tableWidth: 40,
+                tableHeight: 20,
+              )
+              as ClickPaneAction;
       expect(a.pane, PaneFocus.detail);
     });
   });
@@ -227,11 +311,13 @@ void main() {
     });
 
     test('sort actually reorders rows by first cell', () {
-      var s = _state(rows: [
-        const TableViewRow([ViewCell('beta')]),
-        const TableViewRow([ViewCell('alpha')]),
-        const TableViewRow([ViewCell('gamma')]),
-      ]);
+      var s = _state(
+        rows: [
+          const TableViewRow([ViewCell('beta')]),
+          const TableViewRow([ViewCell('alpha')]),
+          const TableViewRow([ViewCell('gamma')]),
+        ],
+      );
       s = reduce(s, CycleSortAction()); // asc
       expect(s.currentView.rows[0].cells.first.text, 'alpha');
       expect(s.currentView.rows[1].cells.first.text, 'beta');
@@ -241,10 +327,12 @@ void main() {
     });
 
     test('sort none restores source order', () {
-      var s = _state(rows: [
-        const TableViewRow([ViewCell('b')]),
-        const TableViewRow([ViewCell('a')]),
-      ]);
+      var s = _state(
+        rows: [
+          const TableViewRow([ViewCell('b')]),
+          const TableViewRow([ViewCell('a')]),
+        ],
+      );
       s = reduce(s, CycleSortAction()); // asc -> a,b
       s = reduce(s, CycleSortAction()); // desc -> b,a
       s = reduce(s, CycleSortAction()); // none -> source order b,a
@@ -253,11 +341,13 @@ void main() {
     });
 
     test('filter filters the displayed rows', () {
-      var s = _state(rows: [
-        const TableViewRow([ViewCell('Jane Doe')]),
-        const TableViewRow([ViewCell('John Roe')]),
-        const TableViewRow([ViewCell('Al Smith')]),
-      ]);
+      var s = _state(
+        rows: [
+          const TableViewRow([ViewCell('Jane Doe')]),
+          const TableViewRow([ViewCell('John Roe')]),
+          const TableViewRow([ViewCell('Al Smith')]),
+        ],
+      );
       s = reduce(s, SetFilterAction('john'));
       expect(s.currentView.filteredRows.length, 1);
       expect(s.currentView.filteredRows[0].cells.first.text, 'John Roe');
@@ -266,10 +356,13 @@ void main() {
     });
 
     test('clear filter restores all rows and returns to pane focus', () {
-      var s = _state(mode: FocusMode.filter, rows: [
-        const TableViewRow([ViewCell('Jane')]),
-        const TableViewRow([ViewCell('John')]),
-      ]);
+      var s = _state(
+        mode: FocusMode.filter,
+        rows: [
+          const TableViewRow([ViewCell('Jane')]),
+          const TableViewRow([ViewCell('John')]),
+        ],
+      );
       s = reduce(s, SetFilterAction('jane'));
       expect(s.currentView.filteredRows.length, 1);
       s = reduce(s, ClearFilterAction());
@@ -286,7 +379,11 @@ void main() {
     });
 
     test('generate command reports working state', () {
-      final s = _state(rows: [const TableViewRow([ViewCell('Jane')])]);
+      final s = _state(
+        rows: [
+          const TableViewRow([ViewCell('Jane')]),
+        ],
+      );
       final st = reduce(s, RunCommandAction('gen'));
       expect(st.status, StatusLevel.working);
       expect(st.statusMessage, contains('Jane'));
@@ -308,7 +405,10 @@ void main() {
       s = reduce(s, ApplyCommandQueryAction('g'));
       final mg = paletteMatches(s);
       expect(mg, isNotEmpty);
-      expect(mg.every((c) => c.name.contains('g') || c.aliases.contains('g')), isTrue);
+      expect(
+        mg.every((c) => c.name.contains('g') || c.aliases.contains('g')),
+        isTrue,
+      );
     });
 
     test('modal button clamps', () {

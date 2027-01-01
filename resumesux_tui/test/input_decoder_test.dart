@@ -37,7 +37,10 @@ void main() {
         commands: kCommands,
       );
       // Open palette.
-      final opened = base.copyWith(focusMode: FocusMode.command, commandQuery: '');
+      final opened = base.copyWith(
+        focusMode: FocusMode.command,
+        commandQuery: '',
+      );
       expect(opened.focusMode, FocusMode.command);
       expect(opened.commandQuery, isEmpty);
     });

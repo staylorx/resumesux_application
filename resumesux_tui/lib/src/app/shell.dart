@@ -54,10 +54,7 @@ List<ColumnDef> _columns(ScreenId s) {
         ColumnDef('dates'),
       ];
     case ScreenId.assets:
-      return const [
-        ColumnDef('content', width: 30),
-        ColumnDef('tags'),
-      ];
+      return const [ColumnDef('content', width: 30), ColumnDef('tags')];
   }
 }
 
@@ -113,7 +110,11 @@ class AppShell {
   AppState _initialState() {
     final cap = term.capability;
     final theme = buildTheme(initialThemeName ?? k9sThemeName, cap);
-    return AppState(theme: theme, commands: kCommands, themeName: initialThemeName ?? k9sThemeName);
+    return AppState(
+      theme: theme,
+      commands: kCommands,
+      themeName: initialThemeName ?? k9sThemeName,
+    );
   }
 
   void _seed() {

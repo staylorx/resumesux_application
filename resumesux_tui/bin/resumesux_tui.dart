@@ -19,9 +19,21 @@ import 'package:resumesux_tui/resumesux_tui.dart';
 
 Future<void> main(List<String> args) async {
   final parser = ArgParser()
-    ..addFlag('demo', negatable: false, help: 'Run with seed data (no network).')
-    ..addOption('state', allowed: ['loaded', 'empty', 'error'], help: 'Demo data state.')
-    ..addOption('theme', defaultsTo: k9sThemeName, help: 'Initial theme (k9s|light).')
+    ..addFlag(
+      'demo',
+      negatable: false,
+      help: 'Run with seed data (no network).',
+    )
+    ..addOption(
+      'state',
+      allowed: ['loaded', 'empty', 'error'],
+      help: 'Demo data state.',
+    )
+    ..addOption(
+      'theme',
+      defaultsTo: k9sThemeName,
+      help: 'Initial theme (k9s|light).',
+    )
     ..addFlag('help', abbr: 'h', negatable: false, help: 'Show usage.');
   final parsed = parser.parse(args);
   if (parsed['help'] as bool) {

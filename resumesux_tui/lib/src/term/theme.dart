@@ -94,8 +94,8 @@ class TokenColorPair {
   final TokenColor bg;
   const TokenColorPair(this.fg, this.bg);
   const TokenColorPair.mono(TokenColor c)
-      : fg = c,
-        bg = const TokenColor(0, '#000000');
+    : fg = c,
+      bg = const TokenColor(0, '#000000');
 }
 
 /// Style id encoding: low 2 bits = attrs, next 5 = bg index (+1, 0=none),
@@ -144,71 +144,115 @@ class Theme {
   String seqFor(int id) => _seqCache[id] ?? sgrReset;
 }
 
-const int _c1 = 1, _c2 = 2, _c3 = 3, _c6 = 6, _c7 = 7, _c8 = 8, _c12 = 12,
-    _c14 = 14, _c15 = 15;
+const int _c1 = 1,
+    _c2 = 2,
+    _c3 = 3,
+    _c6 = 6,
+    _c7 = 7,
+    _c8 = 8,
+    _c12 = 12,
+    _c14 = 14,
+    _c15 = 15;
 
 List<TokenColorPair> _k9s() => [
-      const TokenColorPair.mono(TokenColor(_c7, '#d8d8d8')), // fg
-      const TokenColorPair.mono(TokenColor(_c8, '#8f96a0')), // fgDim
-      const TokenColorPair.mono(TokenColor(_c8, '#5f6670')), // fgFaint
-      const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // fgAccent
-      const TokenColorPair.mono(TokenColor(_c15, '#eeeeee')), // fgTitle
-      const TokenColorPair(TokenColor(_c15, '#f0f1f3'), TokenColor(4, '#3e4a61')), // headerBg
-      const TokenColorPair.mono(TokenColor(_c7, '#f0f1f3')), // headerFg
-      const TokenColorPair.mono(TokenColor(_c8, '#6b7280')), // border
-      const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // borderFocus
-      const TokenColorPair.mono(TokenColor(_c15, '#dfe3e8')), // borderTitle
-      const TokenColorPair(TokenColor(_c15, '#ffffff'), TokenColor(6, '#264f5c')), // select
-      const TokenColorPair.mono(TokenColor(_c15, '#ffffff')), // selectFg
-      const TokenColorPair.mono(TokenColor(_c14, '#7fdbca')), // cursor
-      const TokenColorPair.mono(TokenColor(_c2, '#89ca78')), // statusOk
-      const TokenColorPair.mono(TokenColor(_c3, '#e5c07b')), // statusWarn
-      const TokenColorPair.mono(TokenColor(_c1, '#e06c75')), // statusErr
-      const TokenColorPair.mono(TokenColor(_c12, '#61afef')), // statusInfo
-      const TokenColorPair(TokenColor(_c15, '#e6e6e6'), TokenColor(0, '#1e2730')), // cmdBg
-      const TokenColorPair.mono(TokenColor(_c15, '#e6e6e6')), // cmdFg
-      const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // cmdPrompt
-      const TokenColorPair(TokenColor(_c15, '#cfd4da'), TokenColor(0, '#1b242e')), // modalBg
-      const TokenColorPair.mono(TokenColor(_c15, '#cfd4da')), // modalBorder
-      const TokenColorPair(TokenColor(_c15, '#ffffff'), TokenColor(8, '#3a4450')), // helpKbd
-      const TokenColorPair.mono(TokenColor(_c15, '#ffffff')), // helpKbdFg
-      const TokenColorPair(TokenColor(_c7, '#e8eaed'), TokenColor(4, '#3e4a61')), // tagBg
-      const TokenColorPair.mono(TokenColor(_c7, '#e8eaed')), // tagFg
-      const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // progressBar
-      const TokenColorPair.mono(TokenColor(_c8, '#3a4450')), // progressTrack
-      const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // spin
-      const TokenColorPair.mono(TokenColor(_c8, '#4b5563')), // scrollbar
-      const TokenColorPair.mono(TokenColor(0, '#10151c')), // appBg
-    ];
+  const TokenColorPair.mono(TokenColor(_c7, '#d8d8d8')), // fg
+  const TokenColorPair.mono(TokenColor(_c8, '#8f96a0')), // fgDim
+  const TokenColorPair.mono(TokenColor(_c8, '#5f6670')), // fgFaint
+  const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // fgAccent
+  const TokenColorPair.mono(TokenColor(_c15, '#eeeeee')), // fgTitle
+  const TokenColorPair(
+    TokenColor(_c15, '#f0f1f3'),
+    TokenColor(4, '#3e4a61'),
+  ), // headerBg
+  const TokenColorPair.mono(TokenColor(_c7, '#f0f1f3')), // headerFg
+  const TokenColorPair.mono(TokenColor(_c8, '#6b7280')), // border
+  const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // borderFocus
+  const TokenColorPair.mono(TokenColor(_c15, '#dfe3e8')), // borderTitle
+  const TokenColorPair(
+    TokenColor(_c15, '#ffffff'),
+    TokenColor(6, '#264f5c'),
+  ), // select
+  const TokenColorPair.mono(TokenColor(_c15, '#ffffff')), // selectFg
+  const TokenColorPair.mono(TokenColor(_c14, '#7fdbca')), // cursor
+  const TokenColorPair.mono(TokenColor(_c2, '#89ca78')), // statusOk
+  const TokenColorPair.mono(TokenColor(_c3, '#e5c07b')), // statusWarn
+  const TokenColorPair.mono(TokenColor(_c1, '#e06c75')), // statusErr
+  const TokenColorPair.mono(TokenColor(_c12, '#61afef')), // statusInfo
+  const TokenColorPair(
+    TokenColor(_c15, '#e6e6e6'),
+    TokenColor(0, '#1e2730'),
+  ), // cmdBg
+  const TokenColorPair.mono(TokenColor(_c15, '#e6e6e6')), // cmdFg
+  const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // cmdPrompt
+  const TokenColorPair(
+    TokenColor(_c15, '#cfd4da'),
+    TokenColor(0, '#1b242e'),
+  ), // modalBg
+  const TokenColorPair.mono(TokenColor(_c15, '#cfd4da')), // modalBorder
+  const TokenColorPair(
+    TokenColor(_c15, '#ffffff'),
+    TokenColor(8, '#3a4450'),
+  ), // helpKbd
+  const TokenColorPair.mono(TokenColor(_c15, '#ffffff')), // helpKbdFg
+  const TokenColorPair(
+    TokenColor(_c7, '#e8eaed'),
+    TokenColor(4, '#3e4a61'),
+  ), // tagBg
+  const TokenColorPair.mono(TokenColor(_c7, '#e8eaed')), // tagFg
+  const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // progressBar
+  const TokenColorPair.mono(TokenColor(_c8, '#3a4450')), // progressTrack
+  const TokenColorPair.mono(TokenColor(_c6, '#56b6c2')), // spin
+  const TokenColorPair.mono(TokenColor(_c8, '#4b5563')), // scrollbar
+  const TokenColorPair.mono(TokenColor(0, '#10151c')), // appBg
+];
 
 List<TokenColorPair> _light() {
   final map = List<TokenColorPair>.of(_k9s());
-  TokenColorPair mono(int i, String rgb) => TokenColorPair.mono(TokenColor(i, rgb));
+  TokenColorPair mono(int i, String rgb) =>
+      TokenColorPair.mono(TokenColor(i, rgb));
   map[ColorSlot.fg.index] = mono(0, '#1f2328');
   map[ColorSlot.fgDim.index] = mono(0, '#57606a');
   map[ColorSlot.fgFaint.index] = mono(7, '#6e7781');
   map[ColorSlot.fgAccent.index] = mono(4, '#0969da');
   map[ColorSlot.fgTitle.index] = mono(0, '#111111');
-  map[ColorSlot.headerBg.index] = const TokenColorPair(TokenColor(0, '#1f2328'), TokenColor(7, '#eaeef2'));
+  map[ColorSlot.headerBg.index] = const TokenColorPair(
+    TokenColor(0, '#1f2328'),
+    TokenColor(7, '#eaeef2'),
+  );
   map[ColorSlot.headerFg.index] = mono(0, '#1f2328');
   map[ColorSlot.border.index] = mono(7, '#d0d7de');
   map[ColorSlot.borderFocus.index] = mono(4, '#0969da');
   map[ColorSlot.borderTitle.index] = mono(0, '#1f2328');
-  map[ColorSlot.select.index] = const TokenColorPair(TokenColor(0, '#ffffff'), TokenColor(4, '#b6d3ff'));
+  map[ColorSlot.select.index] = const TokenColorPair(
+    TokenColor(0, '#ffffff'),
+    TokenColor(4, '#b6d3ff'),
+  );
   map[ColorSlot.selectFg.index] = mono(0, '#0b3a82');
   map[ColorSlot.cursor.index] = mono(4, '#0969da');
   map[ColorSlot.statusOk.index] = mono(2, '#1a7f37');
   map[ColorSlot.statusWarn.index] = mono(3, '#9a6700');
   map[ColorSlot.statusErr.index] = mono(1, '#cf222e');
   map[ColorSlot.statusInfo.index] = mono(4, '#0969da');
-  map[ColorSlot.cmdBg.index] = const TokenColorPair(TokenColor(0, '#1f2328'), TokenColor(7, '#f6f8fa'));
+  map[ColorSlot.cmdBg.index] = const TokenColorPair(
+    TokenColor(0, '#1f2328'),
+    TokenColor(7, '#f6f8fa'),
+  );
   map[ColorSlot.cmdFg.index] = mono(0, '#1f2328');
   map[ColorSlot.cmdPrompt.index] = mono(4, '#0969da');
-  map[ColorSlot.modalBg.index] = const TokenColorPair(TokenColor(0, '#1f2328'), TokenColor(15, '#ffffff'));
+  map[ColorSlot.modalBg.index] = const TokenColorPair(
+    TokenColor(0, '#1f2328'),
+    TokenColor(15, '#ffffff'),
+  );
   map[ColorSlot.modalBorder.index] = mono(0, '#6e7781');
-  map[ColorSlot.helpKbd.index] = const TokenColorPair(TokenColor(0, '#1f2328'), TokenColor(7, '#eaeef2'));
+  map[ColorSlot.helpKbd.index] = const TokenColorPair(
+    TokenColor(0, '#1f2328'),
+    TokenColor(7, '#eaeef2'),
+  );
   map[ColorSlot.helpKbdFg.index] = mono(0, '#1f2328');
-  map[ColorSlot.tagBg.index] = const TokenColorPair(TokenColor(0, '#1f2328'), TokenColor(7, '#ddf4ff'));
+  map[ColorSlot.tagBg.index] = const TokenColorPair(
+    TokenColor(0, '#1f2328'),
+    TokenColor(7, '#ddf4ff'),
+  );
   map[ColorSlot.tagFg.index] = mono(4, '#0969da');
   map[ColorSlot.progressBar.index] = mono(4, '#0969da');
   map[ColorSlot.progressTrack.index] = mono(7, '#afb8c1');
@@ -222,7 +266,8 @@ List<TokenColorPair> _light() {
 Theme buildTheme(String name, Capability cap) {
   final pairs = name == 'light' ? _light() : _k9s();
   return Theme._(name, cap, {
-    for (var i = 0; i < ColorSlot.values.length; i++) ColorSlot.values[i]: pairs[i],
+    for (var i = 0; i < ColorSlot.values.length; i++)
+      ColorSlot.values[i]: pairs[i],
   });
 }
 

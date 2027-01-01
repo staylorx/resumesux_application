@@ -29,8 +29,8 @@ class ScreenBuffer {
   final List<String> _chars;
 
   ScreenBuffer(this.cols, this.rows)
-      : _styles = List.filled(cols * rows, 0),
-        _chars = List.filled(cols * rows, ' ');
+    : _styles = List.filled(cols * rows, 0),
+      _chars = List.filled(cols * rows, ' ');
 
   int get size => cols * rows;
 
@@ -73,7 +73,6 @@ class ScreenBuffer {
 
   Cell cellAt(int row, int col) =>
       Cell(_chars[_idx(row, col)], _styles[_idx(row, col)]);
-
 }
 
 /// Emits the minimal sequence to transform [prev] into [buf]. [theme] resolves

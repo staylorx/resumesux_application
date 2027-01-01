@@ -31,8 +31,12 @@ class Table {
   /// Draw the table frame + header + rows into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     // Frame
-    Frame(rect: rect, title: title, focused: focused, errorColor: errorColor)
-        .render(buf, theme);
+    Frame(
+      rect: rect,
+      title: title,
+      focused: focused,
+      errorColor: errorColor,
+    ).render(buf, theme);
 
     final inner = rect.inset(1);
     // Content area excludes the header row: header sits on the frame's top
@@ -121,7 +125,16 @@ class Table {
     }
   }
 
-  void _renderRow(buf, theme, row, x0, widths, colX, TableViewRow r, bool isSel) {
+  void _renderRow(
+    buf,
+    theme,
+    row,
+    x0,
+    widths,
+    colX,
+    TableViewRow r,
+    bool isSel,
+  ) {
     final bg = isSel ? ColorSlot.select : (r.rowColor ?? ColorSlot.appBg);
     final fill = theme.id(isSel ? ColorSlot.selectFg : ColorSlot.fg, bg: bg);
     buf.fillRect(row, x0, row, x0 + _rowWidth(widths) - 1, ' ', fill);

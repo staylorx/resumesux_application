@@ -18,17 +18,19 @@ void main() {
     test('data loaded moves view to loaded', () {
       final st = reduce(
         initial,
-        DataLoadedAction(
-          ScreenId.applicants,
-          [const TableViewRow([ViewCell('Jane Doe')])],
-        ),
+        DataLoadedAction(ScreenId.applicants, [
+          const TableViewRow([ViewCell('Jane Doe')]),
+        ]),
       );
       expect(st.view(ScreenId.applicants).load, LoadState.loaded);
       expect(st.view(ScreenId.applicants).rows.length, 1);
     });
 
     test('empty data moves view to empty', () {
-      final st = reduce(initial, DataLoadedAction(ScreenId.applicants, const []));
+      final st = reduce(
+        initial,
+        DataLoadedAction(ScreenId.applicants, const []),
+      );
       expect(st.view(ScreenId.applicants).load, LoadState.empty);
     });
 
@@ -127,41 +129,47 @@ void main() {
   });
 
   group('render states', () {
-    test('loading view renders a spinner + loading label, not an empty state', () {
-      final w = 100, h = 24;
-      final theme = buildTheme(k9sThemeName, Capability.ansi16);
-      final buf = ScreenBuffer(w, h);
-      final vs = ViewState(
-        screen: ScreenId.applicants,
-        load: LoadState.loading,
-      );
-      Table(
-        rect: const Rect(0, 1, 60, 20),
-        title: 'APPLICANTS',
-        focused: true,
-        view: vs,
-        columns: const [ColumnDef('name', width: 20), ColumnDef('status')],
-      ).render(buf, theme);
-      // The body must show the loading frame (spinner + "loading …").
-      var foundLoading = false;
-      for (var r = 0; r < h; r++) {
-        for (var c = 0; c < w; c++) {
-          if (buf.cellAt(r, c).char == '⠋') foundLoading = true;
+    test(
+      'loading view renders a spinner + loading label, not an empty state',
+      () {
+        final w = 100, h = 24;
+        final theme = buildTheme(k9sThemeName, Capability.ansi16);
+        final buf = ScreenBuffer(w, h);
+        final vs = ViewState(
+          screen: ScreenId.applicants,
+          load: LoadState.loading,
+        );
+        Table(
+          rect: const Rect(0, 1, 60, 20),
+          title: 'APPLICANTS',
+          focused: true,
+          view: vs,
+          columns: const [ColumnDef('name', width: 20), ColumnDef('status')],
+        ).render(buf, theme);
+        // The body must show the loading frame (spinner + "loading …").
+        var foundLoading = false;
+        for (var r = 0; r < h; r++) {
+          for (var c = 0; c < w; c++) {
+            if (buf.cellAt(r, c).char == '⠋') foundLoading = true;
+          }
         }
-      }
-      expect(foundLoading, isTrue);
-    });
+        expect(foundLoading, isTrue);
+      },
+    );
 
     test('table renders filtered rows and reflects count in header/status', () {
       final w = 120, h = 30;
       final theme = buildTheme(k9sThemeName, Capability.ansi16);
       final buf = ScreenBuffer(w, h);
       var st = AppState(theme: theme);
-      st = reduce(st, DataLoadedAction(ScreenId.applicants, [
-        const TableViewRow([ViewCell('Jane Doe')]),
-        const TableViewRow([ViewCell('John Roe')]),
-        const TableViewRow([ViewCell('Al Smith')]),
-      ]));
+      st = reduce(
+        st,
+        DataLoadedAction(ScreenId.applicants, [
+          const TableViewRow([ViewCell('Jane Doe')]),
+          const TableViewRow([ViewCell('John Roe')]),
+          const TableViewRow([ViewCell('Al Smith')]),
+        ]),
+      );
       st = reduce(st, SetFilterAction('j'));
       final vs = st.view(ScreenId.applicants);
       Table(
@@ -190,7 +198,10 @@ void main() {
       final w = 60, h = 20;
       final theme = buildTheme(k9sThemeName, Capability.ansi16);
       final buf = ScreenBuffer(w, h);
-      final modal = Modal('delete', 'Delete?', const ['confirm', 'cancel'], destructive: true);
+      final modal = Modal('delete', 'Delete?', const [
+        'confirm',
+        'cancel',
+      ], destructive: true);
       ModalWidget(
         Rect(0, 0, w, h),
         modal,

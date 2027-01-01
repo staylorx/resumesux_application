@@ -36,12 +36,8 @@ class InputKey {
   final bool isControl;
   final String char;
   final Ctrl code;
-  const InputKey.printable(this.char)
-      : isControl = false,
-        code = Ctrl.none;
-  const InputKey.control(this.code)
-      : isControl = true,
-        char = '';
+  const InputKey.printable(this.char) : isControl = false, code = Ctrl.none;
+  const InputKey.control(this.code) : isControl = true, char = '';
 
   bool get isEsc => isControl && code == Ctrl.esc;
   bool get isEnter => isControl && code == Ctrl.enter;

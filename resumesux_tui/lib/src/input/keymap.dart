@@ -170,7 +170,8 @@ Action? interactMouse(
   // else detail).
   if (e.button == MouseButton.wheelUp || e.button == MouseButton.wheelDown) {
     final dir = e.button == MouseButton.wheelUp ? -1 : 1;
-    final inTable = e.row >= tableTop &&
+    final inTable =
+        e.row >= tableTop &&
         e.row < tableTop + tableHeight &&
         e.col >= tableLeft &&
         e.col < tableLeft + tableWidth;
@@ -180,7 +181,8 @@ Action? interactMouse(
   if (e.button == MouseButton.release) return null;
 
   if (e.button == MouseButton.left) {
-    final inTableCell = e.row >= tableTop &&
+    final inTableCell =
+        e.row >= tableTop &&
         e.row < tableTop + tableHeight &&
         e.col >= tableLeft &&
         e.col < tableLeft + tableWidth;

@@ -11,15 +11,7 @@
 library;
 
 /// Mouse button / motion code from an SGR event.
-enum MouseButton {
-  left,
-  middle,
-  right,
-  release,
-  wheelUp,
-  wheelDown,
-  none,
-}
+enum MouseButton { left, middle, right, release, wheelUp, wheelDown, none }
 
 /// A parsed SGR mouse event: [col]/[row] are 0-based table coordinates.
 class MouseEvent {

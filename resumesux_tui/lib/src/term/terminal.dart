@@ -9,7 +9,8 @@ library;
 
 import 'dart:io';
 
-import 'package:dart_console/dart_console.dart' show Console, Key, ControlCharacter;
+import 'package:dart_console/dart_console.dart'
+    show Console, Key, ControlCharacter;
 
 import 'ansi.dart';
 import 'capabilities.dart';
@@ -24,7 +25,11 @@ class TermKey {
   final bool isControl;
   final String char;
   final Ctrl charCode; // one of [Ctrl]
-  const TermKey({required this.isControl, required this.char, this.charCode = Ctrl.none});
+  const TermKey({
+    required this.isControl,
+    required this.char,
+    this.charCode = Ctrl.none,
+  });
 }
 
 /// A single input read off the terminal: either a key or a mouse event.
@@ -137,20 +142,28 @@ class ConsoleTerminal implements Terminal {
 
     // Printable ASCII (and most UTF-8 single bytes) — pass through.
     if (b >= 0x20 && b < 0x7f) {
-      return TermKeyEvent(TermKey(isControl: false, char: String.fromCharCode(b)));
+      return TermKeyEvent(
+        TermKey(isControl: false, char: String.fromCharCode(b)),
+      );
     }
     // Control characters (Ctrl+A..Z, Enter, Tab, Esc...).
     if (b == 0x0d || b == 0x0a) {
-      return TermKeyEvent(TermKey(isControl: true, char: '', charCode: Ctrl.enter));
+      return TermKeyEvent(
+        TermKey(isControl: true, char: '', charCode: Ctrl.enter),
+      );
     }
     if (b == 0x09) {
-      return TermKeyEvent(TermKey(isControl: true, char: '', charCode: Ctrl.tab));
+      return TermKeyEvent(
+        TermKey(isControl: true, char: '', charCode: Ctrl.tab),
+      );
     }
     if (b == 0x1b) {
       return _readEscape();
     }
     if (b == 0x7f || b == 0x08) {
-      return TermKeyEvent(TermKey(isControl: true, char: '', charCode: Ctrl.backspace));
+      return TermKeyEvent(
+        TermKey(isControl: true, char: '', charCode: Ctrl.backspace),
+      );
     }
     if (b >= 0x01 && b <= 0x1a) {
       // Ctrl+A..Z.
@@ -207,7 +220,9 @@ class ConsoleTerminal implements Terminal {
   InputEvent? _readEscape() {
     final b2 = _takeByte();
     if (b2 == -1) {
-      return TermKeyEvent(TermKey(isControl: true, char: '', charCode: Ctrl.esc));
+      return TermKeyEvent(
+        TermKey(isControl: true, char: '', charCode: Ctrl.esc),
+      );
     }
     // SGR mouse: ESC [ < cb ; x ; y M|m
     if (b2 == 0x5b) {
@@ -264,7 +279,9 @@ class ConsoleTerminal implements Terminal {
     if (b2 >= 0x20 && b2 < 0x7f) {
       // Bare Esc then char: treat the char as literal (Alt semantics not
       // used in v1). Return the char key.
-      return TermKeyEvent(TermKey(isControl: false, char: String.fromCharCode(b2)));
+      return TermKeyEvent(
+        TermKey(isControl: false, char: String.fromCharCode(b2)),
+      );
     }
     return TermKeyEvent(_esc());
   }
@@ -331,7 +348,11 @@ class ConsoleTerminal implements Terminal {
       return null;
     }
     if (key.isControl) {
-      return TermKey(isControl: true, char: '', charCode: _mapControl(key.controlChar));
+      return TermKey(
+        isControl: true,
+        char: '',
+        charCode: _mapControl(key.controlChar),
+      );
     }
     return TermKey(isControl: false, char: key.char);
   }

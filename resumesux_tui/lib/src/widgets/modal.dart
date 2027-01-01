@@ -62,7 +62,12 @@ class ModalWidget {
 
     // title
     if (modal.title.isNotEmpty) {
-      buf.write(y + 1, x + 2, truncate(modal.title.toUpperCase(), w - 4), titleStyle);
+      buf.write(
+        y + 1,
+        x + 2,
+        truncate(modal.title.toUpperCase(), w - 4),
+        titleStyle,
+      );
     }
     // message (wrapped across 2 lines)
     final msg = modal.message;

@@ -98,7 +98,8 @@ class ViewState {
     ];
   }
 
-  ViewState setError(String message) => copyWith(load: LoadState.error, error: message);
+  ViewState setError(String message) =>
+      copyWith(load: LoadState.error, error: message);
 }
 
 /// Sorting descriptor.
@@ -125,7 +126,12 @@ class Modal {
   final String message;
   final List<String> buttons;
   final bool destructive;
-  const Modal(this.title, this.message, this.buttons, {this.destructive = false});
+  const Modal(
+    this.title,
+    this.message,
+    this.buttons, {
+    this.destructive = false,
+  });
 }
 
 /// App-level status dot.
@@ -388,12 +394,14 @@ AppState reduce(AppState state, Action action) {
       );
 
     case DataLoadedAction(:final screen, :final rows):
-      final vs = state.view(screen).copyWith(
-        rows: rows,
-        load: rows.isEmpty ? LoadState.empty : LoadState.loaded,
-        cursor: 0,
-        scrollTop: 0,
-      );
+      final vs = state
+          .view(screen)
+          .copyWith(
+            rows: rows,
+            load: rows.isEmpty ? LoadState.empty : LoadState.loaded,
+            cursor: 0,
+            scrollTop: 0,
+          );
       return state.copyWith(views: {...state.views, screen: vs});
 
     case DataFailedAction(:final screen, :final error):
@@ -401,7 +409,9 @@ AppState reduce(AppState state, Action action) {
       return state.copyWith(views: {...state.views, screen: vs});
 
     case SetEmptyAction(:final screen):
-      final vs = state.view(screen).copyWith(rows: const [], load: LoadState.empty);
+      final vs = state
+          .view(screen)
+          .copyWith(rows: const [], load: LoadState.empty);
       return state.copyWith(views: {...state.views, screen: vs});
 
     case MoveCursorAction(:final delta):
@@ -416,7 +426,10 @@ AppState reduce(AppState state, Action action) {
       return state.copyWith(
         views: {
           ...state.views,
-          state.current: v.copyWith(cursor: target.clamp(0, n - 1), scrollTop: 0),
+          state.current: v.copyWith(
+            cursor: target.clamp(0, n - 1),
+            scrollTop: 0,
+          ),
         },
       );
 
@@ -431,7 +444,10 @@ AppState reduce(AppState state, Action action) {
       );
 
     case OpenDetailAction():
-      return state.copyWith(paneFocus: PaneFocus.detail, statusMessage: 'detail');
+      return state.copyWith(
+        paneFocus: PaneFocus.detail,
+        statusMessage: 'detail',
+      );
 
     case ToggleDetailAction():
       return state.copyWith(detailVisible: !state.detailVisible);
@@ -445,14 +461,20 @@ AppState reduce(AppState state, Action action) {
 
     case SetFilterAction(:final query):
       return state.copyWith(
-        views: {...state.views, state.current: _withFilter(state.currentView, query)},
+        views: {
+          ...state.views,
+          state.current: _withFilter(state.currentView, query),
+        },
       );
 
     case ClearFilterAction():
       // Clearing the filter also returns focus to the pane (matches `/` Esc).
       return state.copyWith(
         focusMode: FocusMode.pane,
-        views: {...state.views, state.current: _withFilter(state.currentView, null)},
+        views: {
+          ...state.views,
+          state.current: _withFilter(state.currentView, null),
+        },
       );
 
     case ApplyCommandQueryAction(:final query):
@@ -512,7 +534,10 @@ AppState reduce(AppState state, Action action) {
 
     case SetSortAction(:final sort):
       return state.copyWith(
-        views: {...state.views, state.current: _withSort(state.currentView, sort)},
+        views: {
+          ...state.views,
+          state.current: _withSort(state.currentView, sort),
+        },
       );
 
     case ExitFilterAction():
@@ -532,7 +557,9 @@ AppState reduce(AppState state, Action action) {
     case ShowDeleteModalAction():
       final v = state.currentView;
       final frows = v.filteredRows;
-      final sel = frows.isNotEmpty ? frows[v.cursor].cells.first.text : 'selection';
+      final sel = frows.isNotEmpty
+          ? frows[v.cursor].cells.first.text
+          : 'selection';
       return state.copyWith(
         modal: Modal(
           'delete',
@@ -564,7 +591,10 @@ AppState reduce(AppState state, Action action) {
     case MovePaletteHighlightAction(:final delta):
       // Clamp against the current fuzzy match list length.
       final n = _paletteMatchCount(state);
-      final next = (state.paletteHighlight + delta).clamp(0, n - 1 < 0 ? 0 : n - 1);
+      final next = (state.paletteHighlight + delta).clamp(
+        0,
+        n - 1 < 0 ? 0 : n - 1,
+      );
       return state.copyWith(paletteHighlight: next);
 
     case MoveModalButtonAction(:final delta):
@@ -580,7 +610,10 @@ AppState reduce(AppState state, Action action) {
       final q = current + char;
       return state.copyWith(
         focusMode: FocusMode.filter,
-        views: {...state.views, state.current: _withFilter(state.currentView, q)},
+        views: {
+          ...state.views,
+          state.current: _withFilter(state.currentView, q),
+        },
       );
 
     case BackspaceFilterAction():
@@ -588,18 +621,27 @@ AppState reduce(AppState state, Action action) {
       final q = current.isEmpty ? '' : current.substring(0, current.length - 1);
       if (q.isEmpty) {
         return state.copyWith(
-          views: {...state.views, state.current: _withFilter(state.currentView, null)},
+          views: {
+            ...state.views,
+            state.current: _withFilter(state.currentView, null),
+          },
         );
       }
       return state.copyWith(
-        views: {...state.views, state.current: _withFilter(state.currentView, q)},
+        views: {
+          ...state.views,
+          state.current: _withFilter(state.currentView, q),
+        },
       );
 
     case ScrollPaneAction(:final delta, :final pane):
       final v = state.currentView;
       if (pane == PaneFocus.table) {
         // Keep the pane's selection row visible; nudge scrollTop by delta.
-        final maxScroll = (v.filteredRows.length - 10).clamp(0, v.filteredRows.length);
+        final maxScroll = (v.filteredRows.length - 10).clamp(
+          0,
+          v.filteredRows.length,
+        );
         final next = (v.scrollTop + delta).clamp(0, maxScroll);
         return state.copyWith(
           views: {
@@ -622,7 +664,10 @@ AppState reduce(AppState state, Action action) {
 
     case ClickRowAction(:final index):
       return state.copyWith(
-        views: {...state.views, state.current: state.currentView.copyWith(cursor: index)},
+        views: {
+          ...state.views,
+          state.current: state.currentView.copyWith(cursor: index),
+        },
         paneFocus: PaneFocus.table,
       );
 
@@ -679,15 +724,15 @@ ViewState _move(ViewState v, int delta) {
 /// Constructs directly because [ViewState.copyWith] treats a null `filter`
 /// argument as "keep the existing value", so clearing must not go through it.
 ViewState _withFilter(ViewState v, String? filter) => ViewState(
-      screen: v.screen,
-      rows: v.rows,
-      load: v.load,
-      error: v.error,
-      cursor: v.cursor,
-      scrollTop: v.scrollTop,
-      filter: filter,
-      sort: v.sort,
-    );
+  screen: v.screen,
+  rows: v.rows,
+  load: v.load,
+  error: v.error,
+  cursor: v.cursor,
+  scrollTop: v.scrollTop,
+  filter: filter,
+  sort: v.sort,
+);
 
 /// Sort [v.rows] by the target column (currently column 0, the spec's default
 /// sort column) and set [v.sort], navigating the cursor to the matching row
@@ -739,7 +784,9 @@ AppState _runCommand(AppState state, String name) {
     final arg = n.split(' ').length > 1 ? n.split(' ')[1] : '';
     if (arg == 'asc') return reduce(state, _sortTo(state, Sorting.asc));
     if (arg == 'desc') return reduce(state, _sortTo(state, Sorting.desc));
-    if (arg == 'none' || arg == 'off') return reduce(state, _sortTo(state, Sorting.none));
+    if (arg == 'none' || arg == 'off') {
+      return reduce(state, _sortTo(state, Sorting.none));
+    }
     return reduce(state, CycleSortAction());
   }
   switch (n) {
@@ -785,5 +832,7 @@ String _selectedName(AppState state) {
   final frows = v.filteredRows;
   if (frows.isEmpty) return 'selection';
   final idx = v.cursor.clamp(0, frows.length - 1);
-  return frows[idx].cells.isNotEmpty ? frows[idx].cells.first.text : 'selection';
+  return frows[idx].cells.isNotEmpty
+      ? frows[idx].cells.first.text
+      : 'selection';
 }

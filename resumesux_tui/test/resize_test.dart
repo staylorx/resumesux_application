@@ -42,7 +42,9 @@ class ResizableFakeTerm extends Terminal {
   TermKey? readKey() {
     if (_keys.isEmpty) return null;
     final k = _keys.removeAt(0);
-    if (k.isControl) return TermKey(isControl: true, char: '', charCode: k.code);
+    if (k.isControl) {
+      return TermKey(isControl: true, char: '', charCode: k.code);
+    }
     return TermKey(isControl: false, char: k.char);
   }
 }
