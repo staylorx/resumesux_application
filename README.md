@@ -24,39 +24,25 @@ The application layer orchestrates domain logic using functional programming pat
 - **Handle generation**: Abstract `HandleGenerator` for creating unique entity identifiers
 - **Failure hierarchy**: Structured failure types for different error scenarios
 
-## Architecture
+## Getting started
 
-- **Repositories**: Abstract data access (`ApplicantRepository`, `JobReqRepository`, etc.)
-- **Services**: Abstract external services (`AiService`, `AiServiceFactory`, `HandleGenerator`)
-- **Use Cases**: Application-specific business logic (`CreateApplicantUseCase`, `GenerateApplicationUsecase`, etc.)
-- **Failures**: Error types extending `Failure` for different failure modes
-
-## Usage
-
-```dart
-// Example: Creating an applicant with handle generation
-final handleGenerator = UuidHandleGenerator();
-final repository = ApplicantRepositoryImpl();
-final useCase = CreateApplicantUseCase(
-  repository: repository,
-  handleGenerator: handleGenerator,
-);
-
-final result = await useCase(
-  applicant: applicant,
-  digestPath: '/path/to/digest',
-).run();
-
-result.fold(
-  (failure) => print('Error: ${failure.message}'),
-  (handle) => print('Created applicant with handle: $handle'),
-);
+```sh
+dart pub get
+dart test
+dart run bin/resumesux.dart --help
 ```
+
+Providers (base URL and model list) come from `config.yaml`; each provider's
+API key is read from the environment as `RESUMESUX_<PROVIDER>_KEY` (see
+`.env.example`). This repo's local wiring is in [`AGENTS.md`](AGENTS.md); the
+doctrine the code is built to is the
+[Dart/Flutter Bible](https://github.com/taybiz/dart-flutter-bible).
 
 ## Dependencies
 
 - `fpdart`: Functional programming utilities
-- `resumesux_domain`: Domain entities and value objects
+- `resumesux_domain`: Domain entities and value objects (git dependency, pinned to a commit)
+- `args`, `dotenv`, `http`, `yaml`: CLI argument parsing, `.env` loading, HTTP inference calls, config parsing
 
 ## Testing
 
