@@ -11,10 +11,16 @@ class UpdateApplicantUseCase {
   /// Creates a new instance of [UpdateApplicantUseCase].
   UpdateApplicantUseCase({required this.applicantRepository});
 
-  /// Update the applicant
+  /// Updates the applicant identified by [applicantHandle] with [applicant].
   TaskEither<Failure, ApplicantWithHandle> call({
-    required ApplicantWithHandle applicantWithHandle,
+    required String applicantHandle,
+    required Applicant applicant,
   }) {
-    return applicantRepository.update(item: applicantWithHandle);
+    return applicantRepository.update(
+      item: ApplicantWithHandle(
+        handle: ApplicantHandle(applicantHandle),
+        applicant: applicant,
+      ),
+    );
   }
 }

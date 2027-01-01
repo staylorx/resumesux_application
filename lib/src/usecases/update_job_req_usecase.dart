@@ -11,15 +11,16 @@ class UpdateJobReqUseCase {
   /// Creates a new instance of [UpdateJobReqUseCase].
   UpdateJobReqUseCase({required this.jobReqRepository});
 
-  /// Updates the given job requirement.
-  ///
-  /// Parameters:
-  /// - [jobReqWithHandle]: The job requirement with handle to update.
-  ///
-  /// Returns: [TaskEither<Failure, JobReqWithHandle>] the updated job req with handle or a failure.
+  /// Updates the job requirement identified by [jobReqHandle] with [jobReq].
   TaskEither<Failure, JobReqWithHandle> call({
-    required JobReqWithHandle jobReqWithHandle,
+    required String jobReqHandle,
+    required JobReq jobReq,
   }) {
-    return jobReqRepository.update(item: jobReqWithHandle);
+    return jobReqRepository.update(
+      item: JobReqWithHandle(
+        handle: JobReqHandle(jobReqHandle),
+        jobReq: jobReq,
+      ),
+    );
   }
 }
