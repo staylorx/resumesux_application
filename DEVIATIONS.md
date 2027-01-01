@@ -72,3 +72,34 @@ re-enters through the barrel.
 package starting to carry failures would make the domain the cheaper home for the contracts;
 that is a breaking API change across two repos and starts with a queue item, not a drive-by
 move.
+
+## 3. The generic `BasicCrudContract<T, TH, TWH>` base takes entity and bare-handle params, and carries `deleteAll` (§4.4, §10.10, §1.5, §5.5, §10.13)
+
+**The rule.** Bible §4.4 and §10.10 make **discrete business params, never cargo/container
+objects**, the rule for a business operation's signature (the compact's PARAMS line carries the
+same wording to repository methods), and §1.5 makes a handle in business code qualified by its
+entity (`applicantHandle`, `jobReqHandle`) — never bare `handle`. §5.5/§10.13 keep repository
+contracts transaction-free and wipe-free: no `uow` parameter, no `clearAll`; the transaction
+seam sits on the operation (`UnitOfWork`) and a wipe is owned by the operation that performs it.
+
+**The divergence.** `lib/src/repositories/basic_crud_contract.dart` declares one generic
+three-parameter CRUD base (`BasicCrudContract<T, TH, TWH>`) that five contracts implement —
+`ApplicantRepository`, `ApplicationRepository`, `AssetRepository`, `GigRepository`,
+`JobReqRepository`. Its `create`/`update` take the whole entity (`{required T item}` /
+`{required TWH item}`), its `getByHandle`/`deleteByHandle` take a bare generic `handle`
+(`{required TH handle}`), and it declares a contract-level `deleteAll()` wipe. The
+`Transaction? txn` parameter it used to carry is gone (RSUX-18): the contract itself is now
+transaction-free.
+
+**Why it stands.** The param is a cohesive domain aggregate, not an anonymous container —
+§4.4's own qualifier sends a parameter list that outgrows ~4–5 business inputs to a domain
+entity (`Applicant` alone declares 10 fields) — and one generic base serves five repositories
+without five copies of the same six signatures, its type arguments keeping each entity and
+handle statically checked. The bare `handle` is what lets one base satisfy all five;
+entity-qualified handles arrive with the per-entity contract redeclaration the use-case
+parameter items (RSUX-24, RSUX-28, RSUX-29) own, not as a drive-by. `deleteAll()` has no use
+case caller and no implementation in this package.
+
+*Revisit trigger:* redeclaring the five repository contracts with entity-qualified handles and
+discrete creation params (or the item that does it) makes the generic base and its `deleteAll`
+redundant and retires this entry.
