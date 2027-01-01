@@ -114,6 +114,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `resumesux_tui/analysis_options.yaml` now carries the analyzer gate the root package has:
+  `todo: error` plus the `public_member_api_docs` lint. The 365 public members that lint then
+  flagged across `resumesux_tui/lib/src/` (`store`, `theme`, `key_model`, `terminal`, `mouse`,
+  `screen_buffer`, `ansi`, the widgets, `shell`, `demo_data`) were documented with `///` doc
+  comments, and the single-line enums (`LoadState`, `Sorting`, `PaneFocus`, `FocusMode`,
+  `StatusLevel`, `MouseButton`) were expanded so each value carries its own doc. A throwaway
+  probe confirmed both rules bite under the nested gate (`// TODO:` -> `error ... - todo`,
+  an undocumented public member -> `info ... - public_member_api_docs`, rc=2); probe deleted.
+  Fixable defect per bible §1.3/§10.15a, so no new `DEVIATIONS.md` entry. Gate:
+  `cd resumesux_tui && dart analyze --fatal-infos --fatal-warnings` -> No issues found!
+  (365 `public_member_api_docs` infos before); root `dart analyze --fatal-infos
+  --fatal-warnings` -> No issues found!; `dart test` -> 96 root + 67 TUI passed;
+  `dart format --output=none --set-exit-if-changed .` -> 0 changed. The nested package's
+  `strict-casts` / `strict-inference` / `strict-raw-types` stay off and are filed as RSUX-43
+  (50 strict diagnostics, 14 of them errors, measured with the three flags on) (RSUX-40).
 - Repo is `dart format` clean: reformatted the one root file `tool/clean_deep.dart` and the 22
   of 30 `resumesux_tui/` Dart files that failed `dart format --output=none
   --set-exit-if-changed`. Three single-line `if (...) return ...;` sites in `resumesux_tui/`
