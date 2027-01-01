@@ -6,6 +6,9 @@ title: >-
 status: To Do
 assignee: []
 created_date: '2026-12-31T16:29:38Z'
+updated_date: '2027-01-01T11:31:34Z'
+field_updated_at:
+  content: '2027-01-01T11:31:34.437Z'
 labels: []
 dependencies: []
 ordinal: 37000
@@ -34,3 +37,9 @@ Fix: either exclude `resumesux_tui/**` from the root `analysis_options.yaml` (an
 - [ ] #2 The nested `resumesux_tui/` package still has a gate of its own — excluded from the root scan, not dropped
 - [ ] #3 Repo gate green: `dart analyze --fatal-infos --fatal-warnings lib test bin tool` and `dart test` (30 passed at 8e34473)
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+RSUX-35 (commit 0312c98) made the repo a native pub workspace: root `pubspec.yaml` has `workspace: [resumesux_tui]`, the TUI has `resolution: workspace`, and root melos scripts fan out per package. Measured after: bare `dart analyze` at the repo root exits 0 `No issues found!` (was 541 issues) — AC #1 is satisfied; the nested `resumesux_tui` keeps its own analysis_options and its own gate via `dart run melos run analyze` (per-package exec) and `cd resumesux_tui && dart analyze --fatal-infos --fatal-warnings` -> No issues found! — AC #2 satisfied; repo gate green: melos analyze clean both packages, melos test 96 root + 67 TUI passed — AC #3 satisfied. No code change made for RSUX-37 itself; this card stays open for the feeder to close.
+<!-- SECTION:NOTES:END -->
