@@ -5,14 +5,13 @@ analyzer:
     - build/**
 
   language:
-    strict-casts: false
-    strict-inference: false
-    strict-raw-types: false
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
 
   errors:
     todo: error
 
 linter:
   rules:
-    strict_top_level_inference: false
     public_member_api_docs: true

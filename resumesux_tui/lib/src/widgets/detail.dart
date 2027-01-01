@@ -155,9 +155,9 @@ class Detail {
   }
 
   void _drawLine(
-    buf,
-    theme,
-    row,
+    ScreenBuffer buf,
+    Theme theme,
+    int row,
     _Line l,
     int panelX,
     int valueX,
@@ -179,7 +179,14 @@ class Detail {
     }
   }
 
-  void _drawScrollbar(buf, theme, top, bottom, totalLines, pageH) {
+  void _drawScrollbar(
+    ScreenBuffer buf,
+    Theme theme,
+    int top,
+    int bottom,
+    int totalLines,
+    int pageH,
+  ) {
     final thumbStyle = theme.id(ColorSlot.scrollbar);
     final col = rect.right - 1;
     final track = pageH;

@@ -123,7 +123,15 @@ class Table {
     ];
   }
 
-  void _renderHeader(buf, theme, row, x0, widths, colX, totalWidth) {
+  void _renderHeader(
+    ScreenBuffer buf,
+    Theme theme,
+    int row,
+    int x0,
+    List<int> widths,
+    List<int> colX,
+    int totalWidth,
+  ) {
     final style = theme.id(ColorSlot.borderTitle, bold: true);
     var x = x0;
     for (var i = 0; i < columns.length; i++) {
@@ -138,12 +146,12 @@ class Table {
   }
 
   void _renderRow(
-    buf,
-    theme,
-    row,
-    x0,
-    widths,
-    colX,
+    ScreenBuffer buf,
+    Theme theme,
+    int row,
+    int x0,
+    List<int> widths,
+    List<int> colX,
     TableViewRow r,
     bool isSel,
   ) {
@@ -173,7 +181,14 @@ class Table {
     return s;
   }
 
-  void _renderScrollbar(buf, theme, bodyTop, inner, totalRows, bodyRows) {
+  void _renderScrollbar(
+    ScreenBuffer buf,
+    Theme theme,
+    int bodyTop,
+    Rect inner,
+    int totalRows,
+    int bodyRows,
+  ) {
     final thumbStyle = theme.id(ColorSlot.scrollbar);
     final col = inner.right - 1;
     final total = totalRows;
@@ -200,7 +215,7 @@ class Table {
     return [for (var i = top; i < end; i++) i];
   }
 
-  void _renderEmpty(buf, theme, bodyTop, inner) {
+  void _renderEmpty(ScreenBuffer buf, Theme theme, int bodyTop, Rect inner) {
     final dim = theme.id(ColorSlot.fgDim);
     final faint = theme.id(ColorSlot.fgFaint);
     final cx = inner.x + inner.width ~/ 2;
@@ -226,7 +241,7 @@ class Table {
   /// `fg.dim`. The table keeps its frame + header; only the body is the load
   /// UI. The spinner is static in a headless frame (it would animate on an
   /// async heartbeat in the live shell).
-  void _renderLoading(buf, theme, bodyTop, inner) {
+  void _renderLoading(ScreenBuffer buf, Theme theme, int bodyTop, Rect inner) {
     final dim = theme.id(ColorSlot.fgDim);
     final spin = theme.id(ColorSlot.spin);
     final cx = inner.x + inner.width ~/ 2;
@@ -242,7 +257,7 @@ class Table {
     );
   }
 
-  void _renderError(buf, theme, bodyTop, inner) {
+  void _renderError(ScreenBuffer buf, Theme theme, int bodyTop, Rect inner) {
     final err = theme.id(ColorSlot.statusErr, bold: true);
     final fg = theme.id(ColorSlot.fg);
     final faint = theme.id(ColorSlot.fgFaint);
