@@ -20,13 +20,11 @@ class SaveCoverLetterAiResponseUseCase {
     final coverLetterAiResponseJson = coverLetterRepository
         ?.getLastAiResponseJson();
     if (coverLetterAiResponseJson != null && coverLetterRepository != null) {
-      return coverLetterRepository!
-          .saveAiResponse(
-            aiResponseJson: coverLetterAiResponseJson,
-            jobReqId: jobReqId,
-            content: '', // Content is in the JSON
-          )
-          .orElse((_) => TaskEither.right(unit));
+      return coverLetterRepository!.saveAiResponse(
+        aiResponseJson: coverLetterAiResponseJson,
+        jobReqId: jobReqId,
+        content: '', // Content is in the JSON
+      );
     }
     return TaskEither.right(unit);
   }

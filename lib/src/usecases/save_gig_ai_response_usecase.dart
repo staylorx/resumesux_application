@@ -19,9 +19,10 @@ class SaveGigAiResponseUseCase {
   TaskEither<Failure, Unit> call({required String jobReqId}) {
     final gigAiResponseJson = gigRepository.getLastAiResponsesJson();
     if (gigAiResponseJson != null) {
-      return gigRepository
-          .saveAiResponse(aiResponseJson: gigAiResponseJson, jobReqId: jobReqId)
-          .orElse((_) => TaskEither.right(unit));
+      return gigRepository.saveAiResponse(
+        aiResponseJson: gigAiResponseJson,
+        jobReqId: jobReqId,
+      );
     }
     return TaskEither.right(unit);
   }
