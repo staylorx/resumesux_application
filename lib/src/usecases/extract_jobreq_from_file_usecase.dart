@@ -7,7 +7,7 @@ import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for creating a new job requirement from a file.
-class ExtractJobReqFromFileUsecase {
+class ExtractJobReqFromFileUseCase {
   /// The repository used to persist the created job requirement.
   final JobReqRepository jobReqRepository;
 
@@ -20,8 +20,8 @@ class ExtractJobReqFromFileUsecase {
   /// The parser used to read the JSON object out of the AI response.
   final JsonResponseParser jsonResponseParser;
 
-  /// Creates a new instance of [ExtractJobReqFromFileUsecase].
-  ExtractJobReqFromFileUsecase({
+  /// Creates a new instance of [ExtractJobReqFromFileUseCase].
+  ExtractJobReqFromFileUseCase({
     required this.jobReqRepository,
     required this.aiService,
     required this.fileRepository,

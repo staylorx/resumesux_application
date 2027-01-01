@@ -14,7 +14,7 @@ one-shot, batch, text-to-stdout CLI. Concretely:
 | Styling / theme | None — zero ANSI color, no borders, no focus or selection highlighting |
 | Input handling | `ArgParser` parses args **once** at startup; no live keyboard, no focus model, no keymaps |
 | State management | None — plain `Future<void> main()`; no view state, no controller, no navigation stack |
-| Async UI | `GenerateApplicationUsecase` exposes a bare `void Function(String) progress` callback — a UI-effect channel threaded through the core (already flagged on the repo's `backlog/` board); nothing renders it |
+| Async UI | `GenerateApplicationUseCase` exposes a bare `void Function(String) progress` callback — a UI-effect channel threaded through the core (already flagged on the repo's `backlog/` board); nothing renders it |
 | Mouse | None |
 
 The dependency surface confirms it: `pubspec.yaml` has **no** terminal/UI
@@ -66,7 +66,7 @@ use-case layer is already a clean seam to build a TUI on.
    bold/underline/icons), no configurable keymap, no screen-reader-friendly
    focus tracking.
 10. **No loading / progress / error UI.** The only async seam —
-    `void Function(String) progress` in `GenerateApplicationUsecase` — is a
+    `void Function(String) progress` in `GenerateApplicationUseCase` — is a
     bare string callback; there is no spinner, per-step status, or error modal.
 11. **Poor async-UI seam.** That progress callback is a UI-effect channel
     threaded *through the application core*, which the repo's `backlog/` board

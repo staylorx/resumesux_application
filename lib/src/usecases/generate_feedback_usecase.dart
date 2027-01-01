@@ -12,7 +12,7 @@ import 'package:resumesux_domain/resumesux_domain.dart';
 // - length: Controls the length of feedback (0.0 = brief, 1.0 = detailed)
 
 /// Use case for generating feedback on an application.
-class GenerateFeedbackUsecase {
+class GenerateFeedbackUseCase {
   /// The AI service used to generate the feedback content.
   final AiService aiService;
 
@@ -28,8 +28,8 @@ class GenerateFeedbackUsecase {
   /// An optional repository used to persist the last AI response.
   final FeedbackRepository? feedbackRepository;
 
-  /// Creates a new instance of [GenerateFeedbackUsecase].
-  GenerateFeedbackUsecase({
+  /// Creates a new instance of [GenerateFeedbackUseCase].
+  GenerateFeedbackUseCase({
     required this.aiService,
     required this.jobReqRepository,
     required this.gigRepository,

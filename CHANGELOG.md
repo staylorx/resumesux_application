@@ -82,6 +82,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/` and `test/` — standardized the use-case suffix on
+  `UseCase` across the package (bible §1.4/§2: every use case is
+  `*UseCase`). Renamed the 22 classes spelled `*Usecase` (`GetApplicantUseCase`,
+  `GetJobReqUseCase`, `GenerateApplicationUseCase`, `GenerateCoverLetterUseCase`,
+  `GenerateFeedbackUseCase`, `GenerateResumeUseCase`, `GetAllApplicantsUseCase`,
+  `GetConfigUseCase`, `GetDefaultProviderUseCase`, `RemoveApplicantUseCase`,
+  `RemoveJobReqUseCase`, `SaveAssetAiResponseUseCase`,
+  `SaveCoverLetterAiResponseUseCase`, `SaveFeedbackAiResponseUseCase`,
+  `SaveGigAiResponseUseCase`, `SaveJobReqAiResponseUseCase`,
+  `SaveResumeAiResponseUseCase`, `UpdateApplicantUseCase`, `UpdateJobReqUseCase`,
+  `ExtractJobReqFromFileUseCase`, `ExtractAssetsFromDigestUseCase`,
+  `ExtractGigsFromDigestUseCase`) plus their camelCase constructor fields
+  (`generateResumeUseCase`, `createJobReqUseCase`, …) and the test helper locals
+  (`gigsUseCase`, `assetsUseCase`, `applicantUseCase`); the four classes already
+  spelled `UseCase` (`CreateApplicationUseCase`, `CreateJobReqUseCase`,
+  `GetApplicationUseCase`, `ExtractApplicantFromDigestUseCase`) are unchanged.
+  Zero call sites outside the package (`bin/` and `resumesux_tui/` reference no
+  use case); snake_case file names stay `_usecase.dart`. Added
+  `test/naming_test.dart`, a guard that fails if `lib/` spells the suffix
+  `Usecase`. Fixable defect per bible §1.3/§10.15a, so no `DEVIATIONS.md`
+  entry. Gate: `dart run melos run analyze` -> No issues found!;
+  `dart run melos run test` -> 51 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 69 files,
+  0 changed (RSUX-27).
 - `lib/src/usecases/get_jobreq_usercase.dart` (typo) — deleted: a second, unreachable
   `GetJobReqUsecase` definition, never exported from the barrel nor imported anywhere
   (`lib/`, `bin/`, `test/`, `resumesux_tui/` had zero references), leaving the live

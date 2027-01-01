@@ -3,12 +3,12 @@ import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/business/asset_repository.dart';
 
 /// Use case for saving AI responses for assets to the database.
-class SaveAssetAiResponseUsecase {
+class SaveAssetAiResponseUseCase {
   /// The repository used to read and save asset AI responses.
   final AssetRepository assetRepository;
 
-  /// Creates a new instance of [SaveAssetAiResponseUsecase].
-  SaveAssetAiResponseUsecase({required this.assetRepository});
+  /// Creates a new instance of [SaveAssetAiResponseUseCase].
+  SaveAssetAiResponseUseCase({required this.assetRepository});
 
   /// Saves AI responses for assets.
   ///

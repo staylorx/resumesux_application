@@ -4,12 +4,12 @@ import 'package:resumesux_application/src/repositories/business/job_req_reposito
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for updating an existing job requirement.
-class UpdateJobReqUsecase {
+class UpdateJobReqUseCase {
   /// The repository used to update the job requirement.
   final JobReqRepository jobReqRepository;
 
-  /// Creates a new instance of [UpdateJobReqUsecase].
-  UpdateJobReqUsecase({required this.jobReqRepository});
+  /// Creates a new instance of [UpdateJobReqUseCase].
+  UpdateJobReqUseCase({required this.jobReqRepository});
 
   /// Updates the given job requirement.
   ///

@@ -7,7 +7,7 @@ import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for extracting assets from digest markdown files.
-class ExtractAssetsFromDigestUsecase {
+class ExtractAssetsFromDigestUseCase {
   /// The AI service used to extract asset data from file content.
   final AiService aiService;
 
@@ -20,8 +20,8 @@ class ExtractAssetsFromDigestUsecase {
   /// Reads the markdown files of the digest directory.
   final DigestFileReader digestFileReader;
 
-  /// Creates a new instance of [ExtractAssetsFromDigestUsecase].
-  ExtractAssetsFromDigestUsecase({
+  /// Creates a new instance of [ExtractAssetsFromDigestUseCase].
+  ExtractAssetsFromDigestUseCase({
     required this.aiService,
     required this.assetRepository,
     required this.jsonResponseParser,

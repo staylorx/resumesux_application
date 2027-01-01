@@ -3,12 +3,12 @@ import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/business/job_req_repository.dart';
 
 /// Use case for saving AI responses for job requirements to the database.
-class SaveJobReqAiResponseUsecase {
+class SaveJobReqAiResponseUseCase {
   /// The repository used to read and save the job requirement AI response.
   final JobReqRepository jobReqRepository;
 
-  /// Creates a new instance of [SaveJobReqAiResponseUsecase].
-  SaveJobReqAiResponseUsecase({required this.jobReqRepository});
+  /// Creates a new instance of [SaveJobReqAiResponseUseCase].
+  SaveJobReqAiResponseUseCase({required this.jobReqRepository});
 
   /// Saves AI response for the job requirement.
   ///

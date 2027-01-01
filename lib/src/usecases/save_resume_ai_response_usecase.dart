@@ -3,12 +3,12 @@ import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/docs/resume_repository.dart';
 
 /// Use case for saving AI responses for resume to the database.
-class SaveResumeAiResponseUsecase {
+class SaveResumeAiResponseUseCase {
   /// An optional repository used to read and save the resume AI response.
   final ResumeRepository? resumeRepository;
 
-  /// Creates a new instance of [SaveResumeAiResponseUsecase].
-  SaveResumeAiResponseUsecase({this.resumeRepository});
+  /// Creates a new instance of [SaveResumeAiResponseUseCase].
+  SaveResumeAiResponseUseCase({this.resumeRepository});
 
   /// Saves AI response for resume.
   ///

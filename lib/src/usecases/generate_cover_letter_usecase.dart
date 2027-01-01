@@ -5,15 +5,15 @@ import 'package:resumesux_application/src/services/ai_service.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for generating a cover letter.
-class GenerateCoverLetterUsecase {
+class GenerateCoverLetterUseCase {
   /// The AI service used to generate the cover letter content.
   final AiService aiService;
 
   /// An optional repository used to persist the last AI response.
   final CoverLetterRepository? coverLetterRepository;
 
-  /// Creates a new instance of [GenerateCoverLetterUsecase].
-  GenerateCoverLetterUsecase({
+  /// Creates a new instance of [GenerateCoverLetterUseCase].
+  GenerateCoverLetterUseCase({
     required this.aiService,
     this.coverLetterRepository,
   });

@@ -3,12 +3,12 @@ import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/business/gig_repository.dart';
 
 /// Use case for saving AI responses for gigs to the database.
-class SaveGigAiResponseUsecase {
+class SaveGigAiResponseUseCase {
   /// The repository used to read and save gig AI responses.
   final GigRepository gigRepository;
 
-  /// Creates a new instance of [SaveGigAiResponseUsecase].
-  SaveGigAiResponseUsecase({required this.gigRepository});
+  /// Creates a new instance of [SaveGigAiResponseUseCase].
+  SaveGigAiResponseUseCase({required this.gigRepository});
 
   /// Saves AI responses for gigs.
   ///

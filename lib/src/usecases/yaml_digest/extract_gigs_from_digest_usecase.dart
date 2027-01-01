@@ -7,7 +7,7 @@ import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for extracting gigs from digest markdown files.
-class ExtractGigsFromDigestUsecase {
+class ExtractGigsFromDigestUseCase {
   /// The AI service used to extract gig data from file content.
   final AiService aiService;
 
@@ -20,8 +20,8 @@ class ExtractGigsFromDigestUsecase {
   /// Reads the markdown files of the digest directory.
   final DigestFileReader digestFileReader;
 
-  /// Creates a new instance of [ExtractGigsFromDigestUsecase].
-  ExtractGigsFromDigestUsecase({
+  /// Creates a new instance of [ExtractGigsFromDigestUseCase].
+  ExtractGigsFromDigestUseCase({
     required this.aiService,
     required this.gigRepository,
     required this.jsonResponseParser,

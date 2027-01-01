@@ -3,12 +3,12 @@ import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/docs/cover_letter_repository.dart';
 
 /// Use case for saving AI responses for cover letter to the database.
-class SaveCoverLetterAiResponseUsecase {
+class SaveCoverLetterAiResponseUseCase {
   /// An optional repository used to read and save the cover letter AI response.
   final CoverLetterRepository? coverLetterRepository;
 
-  /// Creates a new instance of [SaveCoverLetterAiResponseUsecase].
-  SaveCoverLetterAiResponseUsecase({this.coverLetterRepository});
+  /// Creates a new instance of [SaveCoverLetterAiResponseUseCase].
+  SaveCoverLetterAiResponseUseCase({this.coverLetterRepository});
 
   /// Saves AI response for cover letter.
   ///

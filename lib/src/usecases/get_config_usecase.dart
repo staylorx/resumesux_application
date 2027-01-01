@@ -4,12 +4,12 @@ import 'package:resumesux_application/src/repositories/config/config_repository.
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for loading application configuration.
-class GetConfigUsecase {
+class GetConfigUseCase {
   /// The repository used to load the configuration.
   final ConfigRepository configRepository;
 
-  /// Creates a new instance of [GetConfigUsecase].
-  GetConfigUsecase({required this.configRepository});
+  /// Creates a new instance of [GetConfigUseCase].
+  GetConfigUseCase({required this.configRepository});
 
   /// Loads the configuration from the specified path or default.
   ///

@@ -12,45 +12,45 @@ import 'package:resumesux_application/src/usecases/save_resume_ai_response_useca
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for generating a complete job application including resume, cover letter, and feedback.
-class GenerateApplicationUsecase {
+class GenerateApplicationUseCase {
   /// The use case that generates a resume for the application.
-  final GenerateResumeUsecase generateResumeUsecase;
+  final GenerateResumeUseCase generateResumeUseCase;
 
   /// The use case that generates a cover letter for the application.
-  final GenerateCoverLetterUsecase generateCoverLetterUsecase;
+  final GenerateCoverLetterUseCase generateCoverLetterUseCase;
 
   /// The use case that generates feedback for the application.
-  final GenerateFeedbackUsecase generateFeedbackUsecase;
+  final GenerateFeedbackUseCase generateFeedbackUseCase;
 
   /// Saves the job requirement AI response produced during generation.
-  final SaveJobReqAiResponseUsecase saveJobReqAiResponseUsecase;
+  final SaveJobReqAiResponseUseCase saveJobReqAiResponseUseCase;
 
   /// Saves the gig AI response produced during generation.
-  final SaveGigAiResponseUsecase saveGigAiResponseUsecase;
+  final SaveGigAiResponseUseCase saveGigAiResponseUseCase;
 
   /// Saves the asset AI response produced during generation.
-  final SaveAssetAiResponseUsecase saveAssetAiResponseUsecase;
+  final SaveAssetAiResponseUseCase saveAssetAiResponseUseCase;
 
   /// Saves the resume AI response produced during generation.
-  final SaveResumeAiResponseUsecase saveResumeAiResponseUsecase;
+  final SaveResumeAiResponseUseCase saveResumeAiResponseUseCase;
 
   /// Saves the cover letter AI response produced during generation.
-  final SaveCoverLetterAiResponseUsecase saveCoverLetterAiResponseUsecase;
+  final SaveCoverLetterAiResponseUseCase saveCoverLetterAiResponseUseCase;
 
   /// Saves the feedback AI response produced during generation.
-  final SaveFeedbackAiResponseUsecase saveFeedbackAiResponseUsecase;
+  final SaveFeedbackAiResponseUseCase saveFeedbackAiResponseUseCase;
 
-  /// Creates a new instance of [GenerateApplicationUsecase].
-  GenerateApplicationUsecase({
-    required this.generateResumeUsecase,
-    required this.generateCoverLetterUsecase,
-    required this.generateFeedbackUsecase,
-    required this.saveJobReqAiResponseUsecase,
-    required this.saveGigAiResponseUsecase,
-    required this.saveAssetAiResponseUsecase,
-    required this.saveResumeAiResponseUsecase,
-    required this.saveCoverLetterAiResponseUsecase,
-    required this.saveFeedbackAiResponseUsecase,
+  /// Creates a new instance of [GenerateApplicationUseCase].
+  GenerateApplicationUseCase({
+    required this.generateResumeUseCase,
+    required this.generateCoverLetterUseCase,
+    required this.generateFeedbackUseCase,
+    required this.saveJobReqAiResponseUseCase,
+    required this.saveGigAiResponseUseCase,
+    required this.saveAssetAiResponseUseCase,
+    required this.saveResumeAiResponseUseCase,
+    required this.saveCoverLetterAiResponseUseCase,
+    required this.saveFeedbackAiResponseUseCase,
   });
 
   /// Generates an application for the given job requirement.
@@ -89,7 +89,7 @@ class GenerateApplicationUsecase {
         )
         .flatMap((_) {
           progress('Generating resume');
-          return generateResumeUsecase(
+          return generateResumeUseCase(
             jobReq: jobReq,
             applicant: applicant,
             prompt: prompt,
@@ -102,7 +102,7 @@ class GenerateApplicationUsecase {
               ? TaskEither<Failure, Unit>.right(unit)
                     .map((_) => progress('Generating cover letter'))
                     .flatMap(
-                      (_) => generateCoverLetterUsecase(
+                      (_) => generateCoverLetterUseCase(
                         jobReq: jobReq,
                         resume: resume,
                         applicant: applicant,
@@ -122,7 +122,7 @@ class GenerateApplicationUsecase {
                 ? TaskEither<Failure, Unit>.right(unit)
                       .map((_) => progress('Generating feedback'))
                       .flatMap(
-                        (_) => generateFeedbackUsecase(
+                        (_) => generateFeedbackUseCase(
                           jobReq: jobReq,
                           resume: resume,
                           coverLetter: coverLetter,
@@ -148,25 +148,25 @@ class GenerateApplicationUsecase {
               );
 
               final jobReqId = jobReq.hashCode.toString();
-              return saveJobReqAiResponseUsecase
+              return saveJobReqAiResponseUseCase
                   .call(jobReqId: jobReqId)
                   .flatMap(
-                    (_) => saveGigAiResponseUsecase.call(jobReqId: jobReqId),
+                    (_) => saveGigAiResponseUseCase.call(jobReqId: jobReqId),
                   )
                   .flatMap(
-                    (_) => saveAssetAiResponseUsecase.call(jobReqId: jobReqId),
+                    (_) => saveAssetAiResponseUseCase.call(jobReqId: jobReqId),
                   )
                   .flatMap(
-                    (_) => saveResumeAiResponseUsecase.call(jobReqId: jobReqId),
+                    (_) => saveResumeAiResponseUseCase.call(jobReqId: jobReqId),
                   )
                   .flatMap(
-                    (_) => saveCoverLetterAiResponseUsecase.call(
+                    (_) => saveCoverLetterAiResponseUseCase.call(
                       jobReqId: jobReqId,
                     ),
                   )
                   .flatMap(
                     (_) =>
-                        saveFeedbackAiResponseUsecase.call(jobReqId: jobReqId),
+                        saveFeedbackAiResponseUseCase.call(jobReqId: jobReqId),
                   )
                   .map((_) {
                     progress('Application generated successfully');

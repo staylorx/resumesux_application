@@ -4,12 +4,12 @@ import 'package:resumesux_application/src/repositories/business/applicant_reposi
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for retrieving applicant information from database
-class GetApplicantUsecase {
+class GetApplicantUseCase {
   /// The repository used to retrieve the applicant.
   final ApplicantRepository applicantRepository;
 
-  /// Creates a new instance of [GetApplicantUsecase].
-  GetApplicantUsecase({required this.applicantRepository});
+  /// Creates a new instance of [GetApplicantUseCase].
+  GetApplicantUseCase({required this.applicantRepository});
 
   /// get the applicant record from database
   TaskEither<Failure, ApplicantWithHandle> call({

@@ -3,12 +3,12 @@ import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/docs/feedback_repository.dart';
 
 /// Use case for saving AI responses for feedback to the database.
-class SaveFeedbackAiResponseUsecase {
+class SaveFeedbackAiResponseUseCase {
   /// An optional repository used to read and save the feedback AI response.
   final FeedbackRepository? feedbackRepository;
 
-  /// Creates a new instance of [SaveFeedbackAiResponseUsecase].
-  SaveFeedbackAiResponseUsecase({this.feedbackRepository});
+  /// Creates a new instance of [SaveFeedbackAiResponseUseCase].
+  SaveFeedbackAiResponseUseCase({this.feedbackRepository});
 
   /// Saves AI response for feedback.
   ///

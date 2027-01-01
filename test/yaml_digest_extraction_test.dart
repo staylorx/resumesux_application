@@ -57,22 +57,22 @@ void main() {
     file.writeAsStringSync(content);
   }
 
-  ExtractGigsFromDigestUsecase gigsUsecase() => ExtractGigsFromDigestUsecase(
+  ExtractGigsFromDigestUseCase gigsUseCase() => ExtractGigsFromDigestUseCase(
     aiService: aiService,
     gigRepository: gigRepository,
     jsonResponseParser: const JsonResponseParserImpl(),
     digestFileReader: const DigestFileReaderImpl(),
   );
 
-  ExtractAssetsFromDigestUsecase assetsUsecase() =>
-      ExtractAssetsFromDigestUsecase(
+  ExtractAssetsFromDigestUseCase assetsUseCase() =>
+      ExtractAssetsFromDigestUseCase(
         aiService: aiService,
         assetRepository: assetRepository,
         jsonResponseParser: const JsonResponseParserImpl(),
         digestFileReader: const DigestFileReaderImpl(),
       );
 
-  ExtractApplicantFromDigestUseCase applicantUsecase() =>
+  ExtractApplicantFromDigestUseCase applicantUseCase() =>
       ExtractApplicantFromDigestUseCase(
         aiService: aiService,
         gigRepository: gigRepository,
@@ -83,7 +83,7 @@ void main() {
         digestFileReader: const DigestFileReaderImpl(),
       );
 
-  group('Given ExtractGigsFromDigestUsecase', () {
+  group('Given ExtractGigsFromDigestUseCase', () {
     group('When the AI extracts every gig file', () {
       test('Then it saves each extracted gig and answers unit', () async {
         write('gigs/a.md', 'Role A');
@@ -105,7 +105,7 @@ void main() {
           );
         });
 
-        final result = await gigsUsecase().call(digestPath: root.path).run();
+        final result = await gigsUseCase().call(digestPath: root.path).run();
 
         result.isRight().should.be(true);
         final saved = verify(
@@ -128,7 +128,7 @@ void main() {
           () => gigRepository.create(item: any(named: 'item')),
         ).thenAnswer((_) => TaskEither.left(const ServiceFailure('db down')));
 
-        final result = await gigsUsecase().call(digestPath: root.path).run();
+        final result = await gigsUseCase().call(digestPath: root.path).run();
 
         result.isRight().should.be(true);
         verify(() => gigRepository.create(item: any(named: 'item'))).called(2);
@@ -157,7 +157,7 @@ void main() {
           );
         });
 
-        final result = await gigsUsecase().call(digestPath: root.path).run();
+        final result = await gigsUseCase().call(digestPath: root.path).run();
 
         result.isRight().should.be(true);
         verify(() => gigRepository.create(item: any(named: 'item'))).called(1);
@@ -166,7 +166,7 @@ void main() {
 
     group('When the digest has no gigs directory', () {
       test('Then it answers unit and saves nothing', () async {
-        final result = await gigsUsecase().call(digestPath: root.path).run();
+        final result = await gigsUseCase().call(digestPath: root.path).run();
 
         result.isRight().should.be(true);
         verifyNever(() => gigRepository.create(item: any(named: 'item')));
@@ -174,7 +174,7 @@ void main() {
     });
   });
 
-  group('Given ExtractAssetsFromDigestUsecase', () {
+  group('Given ExtractAssetsFromDigestUseCase', () {
     group('When the AI returns no tags', () {
       test('Then the tag falls back to the relative file path', () async {
         write('assets/summary.md', '# Summary');
@@ -191,7 +191,7 @@ void main() {
           },
         );
 
-        final result = await assetsUsecase().call(digestPath: root.path).run();
+        final result = await assetsUseCase().call(digestPath: root.path).run();
 
         result.isRight().should.be(true);
         final saved = verify(
@@ -236,7 +236,7 @@ void main() {
           });
           const applicant = Applicant(name: 'Alex', email: 'alex@example.com');
 
-          final result = await applicantUsecase()
+          final result = await applicantUseCase()
               .call(applicant: applicant, digestPath: root.path)
               .run();
 

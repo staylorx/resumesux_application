@@ -4,12 +4,12 @@ import 'package:resumesux_application/src/repositories/business/applicant_reposi
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for updating an applicant
-class UpdateApplicantUsecase {
+class UpdateApplicantUseCase {
   /// The repository used to update the applicant.
   final ApplicantRepository applicantRepository;
 
-  /// Creates a new instance of [UpdateApplicantUsecase].
-  UpdateApplicantUsecase({required this.applicantRepository});
+  /// Creates a new instance of [UpdateApplicantUseCase].
+  UpdateApplicantUseCase({required this.applicantRepository});
 
   /// Update the applicant
   TaskEither<Failure, ApplicantWithHandle> call({

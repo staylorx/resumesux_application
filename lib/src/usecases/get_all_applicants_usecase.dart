@@ -4,12 +4,12 @@ import 'package:resumesux_application/src/repositories/business/applicant_reposi
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for retrieving all applicants
-class GetAllApplicantsUsecase {
+class GetAllApplicantsUseCase {
   /// The repository used to retrieve all applicants.
   final ApplicantRepository applicantRepository;
 
-  /// Creates a new instance of [GetAllApplicantsUsecase].
-  GetAllApplicantsUsecase({required this.applicantRepository});
+  /// Creates a new instance of [GetAllApplicantsUseCase].
+  GetAllApplicantsUseCase({required this.applicantRepository});
 
   /// Get all applicants
   TaskEither<Failure, List<ApplicantWithHandle>> call() {

@@ -6,20 +6,20 @@ import 'package:resumesux_application/src/usecases/extract_jobreq_from_file_usec
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for retrieving a job requirement, with preprocessing if needed.
-class GetJobReqUsecase {
+class GetJobReqUseCase {
   /// The repository used to retrieve job requirements.
   final JobReqRepository jobReqRepository;
 
   /// The use case used to create a job requirement when preprocessing is needed.
-  final ExtractJobReqFromFileUsecase createJobReqUsecase;
+  final ExtractJobReqFromFileUseCase createJobReqUseCase;
 
   /// The repository used to read job requirement files.
   final FileRepository fileRepository;
 
-  /// Creates a new instance of [GetJobReqUsecase].
-  GetJobReqUsecase({
+  /// Creates a new instance of [GetJobReqUseCase].
+  GetJobReqUseCase({
     required this.jobReqRepository,
-    required this.createJobReqUsecase,
+    required this.createJobReqUseCase,
     required this.fileRepository,
   });
 
@@ -39,7 +39,7 @@ class GetJobReqUsecase {
           .createJobReqFromContent(content: content, path: path)
           .orElse((failure) {
             if (failure is ParsingFailure) {
-              return createJobReqUsecase(
+              return createJobReqUseCase(
                 path: path,
               ).map((jobReqWithHandle) => unit).flatMap((_) {
                 return TaskEither.fromEither(

@@ -4,12 +4,12 @@ import 'package:resumesux_application/src/repositories/config/config_repository.
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for retrieving the default AI provider from configuration.
-class GetDefaultProviderUsecase {
+class GetDefaultProviderUseCase {
   /// The repository used to read the configuration.
   final ConfigRepository configRepository;
 
-  /// Creates a new instance of [GetDefaultProviderUsecase].
-  GetDefaultProviderUsecase({required this.configRepository});
+  /// Creates a new instance of [GetDefaultProviderUseCase].
+  GetDefaultProviderUseCase({required this.configRepository});
 
   /// Retrieves the default AI provider from the configuration.
   ///
