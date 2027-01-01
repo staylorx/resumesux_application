@@ -103,3 +103,29 @@ case caller and no implementation in this package.
 *Revisit trigger:* redeclaring the five repository contracts with entity-qualified handles and
 discrete creation params (or the item that does it) makes the generic base and its `deleteAll`
 redundant and retires this entry.
+
+## 4. A hand-rolled document-store port (`DatabaseService`), not a drift/sembast store (§5.3, §5.4, §5.2)
+
+**The rule.** Bible §5.3 makes `drift` the ORM for any sqlite3 persistence, §5.4 makes `sembast`
+the default pure-Dart embedded file store for a NoSQL document shape, and §5.2 gives every
+repository contract a real persistence adapter, a second in-memory adapter and a shared contract
+suite (a package that publishes no adapter is outside that rule, §3.6).
+
+**The divergence.** `lib/src/services/database_service.dart` declares a hand-rolled,
+driver-neutral document-store port — `DatabaseService`: six methods (`initialize`, `put`, `get`,
+`find`, `drop`, `delete`) over `Map<String, dynamic>` documents keyed by `storeName` / `key`, each
+taking an opaque `Object? transaction` handle (typed from `dynamic` in RSUX-17). No implementation
+exists in this package: the only references are the abstract declaration and the barrel export, with
+no call site in `lib/`, `bin/`, `test/` or `resumesux_tui`, and neither `drift`, `sembast` nor
+`sqlite3` appears in `pubspec.yaml` or the committed `pubspec.lock`.
+
+**Why it stands.** This is a contracts-only pure-Dart application-layer package — it ships
+contracts and the implementation belongs to the consumer (§3.6) — so no store is hand-rolled here
+to substitute for sembast or drift. The port is the seam a consumer's adapter implements (its doc
+comment names Sembast, Hive and SQLite as swappable implementations); the store choice of
+§5.3/§5.4 binds whichever adapter is written, not this contract. *Rejected:* a `sembast`/`drift`
+dependency in this package — a store in the application ring with no data to hold; deleting the
+port — a consumer-facing contract removal, not a defect fix. *Revisit trigger:* a concrete
+persistence adapter landing in this repo (adopt drift for sqlite-shaped data or sembast for the
+document shape, plus an in-memory adapter and a shared contract suite per §5.2), or a consumer
+needing queries or partial updates across records.
