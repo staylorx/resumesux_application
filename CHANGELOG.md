@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Decisions
 
+- `GenerateApplicationUseCase` reports step progress through a `void Function(String) progress`
+  callback threaded through the core, recorded as a stated and accepted deviation in
+  `DEVIATIONS.md` entry 5 (bible §1.1, §8.2, §4.4). The bible is silent on progress reporting;
+  the callback is a plain Dart function type (the use case imports no Flutter and does no I/O),
+  it is the only channel for per-step progress beside the final `TaskEither` outcome, and it has
+  zero call sites today. The callback calls' placement inside `.map()` stays a separate queued
+  defect (RSUX-32). Revisit when the TUI adapter ring adopts `Stream<TuiProgress>`.
 - `lib/src/services/database_service.dart`'s `DatabaseService` — a hand-rolled,
   driver-neutral document-store port (six methods over `Map<String, dynamic>`
   documents keyed by `storeName`/`key` with an opaque `Object? transaction`
@@ -82,6 +89,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/generate_application_usecase.dart` — `GenerateApplicationUseCase.call()` no
+  longer derives its saved AI-response key from `jobReq.hashCode.toString()`; it takes the
+  job requirement's business handle as `required String jobReqHandle` (bible §1.5: an id is the
+  business layer's entity-qualified handle; an `equatable.hashCode` is a VM int, not
+  run/platform-stable, and collides) and passes it as `jobReqId` to all six
+  `Save*AiResponseUseCase` calls. Zero call sites existed in `lib/`, `bin/`, `test/` or
+  `resumesux_tui`. Added `test/generate_application_usecase_test.dart` (3 tests: handle reaches
+  all six saves + Right application, cover/feedback skipped when disabled, resume `Left`
+  propagates with no save). Fixable defect per bible §1.3/§10.15a, so no `DEVIATIONS.md` entry
+  for this clause; the item's progress-callback clause is entry 5. Gate:
+  `dart run melos run analyze` -> No issues found!; `dart run melos run test` -> 83 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 73 files, 0 changed
+  (RSUX-31).
 - The six `lib/src/usecases/save_*_ai_response_usecase.dart` use cases —
   `SaveAssetAiResponseUseCase`, `SaveCoverLetterAiResponseUseCase`,
   `SaveFeedbackAiResponseUseCase`, `SaveGigAiResponseUseCase`,

@@ -130,3 +130,32 @@ port — a consumer-facing contract removal, not a defect fix. *Revisit trigger:
 persistence adapter landing in this repo (adopt drift for sqlite-shaped data or sembast for the
 document shape, plus an in-memory adapter and a shared contract suite per §5.2), or a consumer
 needing queries or partial updates across records.
+
+## 5. `GenerateApplicationUseCase` reports step progress through a `void Function(String)` callback (§1.1, §8.2, §4.4)
+
+**The rule.** Bible §1.1 places the application/use-case ring in the bulls-eye as pure
+orchestration — no I/O, no Flutter, no exceptions — with flow one way (UI → use case →
+repository → datasource); §8.2 has the state layer wrap use cases and expose derived state
+(loading / data / failure); §4.4 makes `call()` take discrete business params. The bible has no
+rule for step-level progress reporting from a multi-stage use case, and its one-way flow names no
+channel for the core to push progress back to the caller.
+
+**The divergence.** `lib/src/usecases/generate_application_usecase.dart` is the one use case that
+takes `required void Function(String) progress` on `call()` and invokes it at each stage (starting,
+resume generated, cover letter generated, feedback generated, application generated). The callback
+is a plain Dart function type: the use case itself imports no Flutter and performs no I/O — the
+effect body belongs to the caller's ring — and the return seam
+(`TaskEither<Failure, Application>`) carries only the final outcome, so there is no other channel
+for per-step progress. Zero call sites exist today in `lib/`, `bin/`, `test/` or `resumesux_tui`
+(the TUI's adapter ring is not wired to this use case).
+
+**Why it stands.** The doctrine is silent on progress reporting, and the state layer's derived
+loading/data/failure around a single call cannot express which step of a multi-stage generation is
+running; the callback is how this pure-Dart application package lets a CLI/TUI composition root
+render step progress without the core knowing about any presentation type. The callback calls'
+placement inside the lazy `.map`/`.flatMap` chain is a separate queued defect (RSUX-32), not part
+of this accepted divergence.
+
+*Revisit trigger:* the TUI adapter ring (`docs/tui-design-spec.md` §6.2) binding a long-running
+generation to this use case and adopting its `Stream<TuiProgress>` state-stream seam — replace
+the callback parameter with that stream (or a returned state object) and retire this entry.

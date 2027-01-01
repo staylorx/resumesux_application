@@ -59,6 +59,7 @@ class GenerateApplicationUseCase {
   /// and optional feedback based on the provided parameters.
   ///
   /// Parameters:
+  /// - [jobReqHandle]: The job requirement's business handle, saved as the key.
   /// - [jobReq]: The job requirement entity.
   /// - [applicant]: The applicant information.
   /// - [config]: The application configuration.
@@ -71,6 +72,7 @@ class GenerateApplicationUseCase {
   ///
   /// Returns: [TaskEither<Failure, Application>] the generated application or a failure.
   TaskEither<Failure, Application> call({
+    required String jobReqHandle,
     required JobReq jobReq,
     required Applicant applicant,
     required Config config,
@@ -147,26 +149,30 @@ class GenerateApplicationUseCase {
                 feedback: feedback,
               );
 
-              final jobReqId = jobReq.hashCode.toString();
               return saveJobReqAiResponseUseCase
-                  .call(jobReqId: jobReqId)
+                  .call(jobReqId: jobReqHandle)
                   .flatMap(
-                    (_) => saveGigAiResponseUseCase.call(jobReqId: jobReqId),
-                  )
-                  .flatMap(
-                    (_) => saveAssetAiResponseUseCase.call(jobReqId: jobReqId),
-                  )
-                  .flatMap(
-                    (_) => saveResumeAiResponseUseCase.call(jobReqId: jobReqId),
-                  )
-                  .flatMap(
-                    (_) => saveCoverLetterAiResponseUseCase.call(
-                      jobReqId: jobReqId,
-                    ),
+                    (_) =>
+                        saveGigAiResponseUseCase.call(jobReqId: jobReqHandle),
                   )
                   .flatMap(
                     (_) =>
-                        saveFeedbackAiResponseUseCase.call(jobReqId: jobReqId),
+                        saveAssetAiResponseUseCase.call(jobReqId: jobReqHandle),
+                  )
+                  .flatMap(
+                    (_) => saveResumeAiResponseUseCase.call(
+                      jobReqId: jobReqHandle,
+                    ),
+                  )
+                  .flatMap(
+                    (_) => saveCoverLetterAiResponseUseCase.call(
+                      jobReqId: jobReqHandle,
+                    ),
+                  )
+                  .flatMap(
+                    (_) => saveFeedbackAiResponseUseCase.call(
+                      jobReqId: jobReqHandle,
+                    ),
                   )
                   .map((_) {
                     progress('Application generated successfully');
