@@ -12,7 +12,9 @@ class GetApplicationUseCase {
   GetApplicationUseCase(this.repository);
 
   /// Retrieves the application with the given handle.
-  TaskEither<Failure, ApplicationWithHandle> execute(String handle) {
-    return repository.getByHandle(handle: handle);
+  TaskEither<Failure, ApplicationWithHandle> execute({
+    required String applicationHandle,
+  }) {
+    return repository.getByHandle(handle: applicationHandle);
   }
 }

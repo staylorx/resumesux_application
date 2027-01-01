@@ -12,7 +12,9 @@ class GetApplicantUsecase {
   GetApplicantUsecase({required this.applicantRepository});
 
   /// get the applicant record from database
-  TaskEither<Failure, ApplicantWithHandle> call(String handle) {
-    return applicantRepository.getByHandle(handle: handle);
+  TaskEither<Failure, ApplicantWithHandle> call({
+    required String applicantHandle,
+  }) {
+    return applicantRepository.getByHandle(handle: applicantHandle);
   }
 }

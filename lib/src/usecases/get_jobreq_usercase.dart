@@ -12,7 +12,7 @@ class GetJobReqUsecase {
   GetJobReqUsecase({required this.repository});
 
   /// Returns: [TaskEither<Failure, JobReqWithHandle>] containing the enriched job req or a failure.
-  TaskEither<Failure, JobReqWithHandle> call(String handle) {
-    return repository.getByHandle(handle: handle);
+  TaskEither<Failure, JobReqWithHandle> call({required String jobReqHandle}) {
+    return repository.getByHandle(handle: jobReqHandle);
   }
 }
