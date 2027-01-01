@@ -82,6 +82,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/get_jobreq_usercase.dart` (typo) — deleted: a second, unreachable
+  `GetJobReqUsecase` definition, never exported from the barrel nor imported anywhere
+  (`lib/`, `bin/`, `test/`, `resumesux_tui/` had zero references), leaving the live
+  file-path `GetJobReqUsecase` in `get_job_req_usecase.dart` as the single definition.
+  Fixable defect per bible §1.3/§10.15a (dead code), so no `DEVIATIONS.md` entry. Gate:
+  `dart run melos run analyze` -> No issues found!; `dart run melos run test` -> 50
+  passed; `dart format --output=none --set-exit-if-changed lib test bin` -> 68 files,
+  0 changed (RSUX-26).
 - `lib/src/usecases/get_application_usecase.dart` — `GetApplicationUseCase`'s entry
   point is now `call()` (was `execute()`), with a doc comment naming
   `[applicationHandle]`, and the file is exported from the barrel
