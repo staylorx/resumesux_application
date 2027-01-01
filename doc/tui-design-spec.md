@@ -11,7 +11,7 @@ bar with contextual hints, and a `:` command bar.
 
 **Package to build:** `resumesux_tui` (new top-level package, the presentation
 ring). Depends inward on `resumesux_application` -> `resumesux_domain`. See
-`docs/tui-gap-analysis.md` §4 for the architecture rationale. The seams this
+`doc/tui-gap-analysis.md` §4 for the architecture rationale. The seams this
 spec assumes already exist are the domain entities; the adapter/use-case wiring
 is specified inline as a contract where it matters.
 

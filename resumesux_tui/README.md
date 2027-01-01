@@ -86,7 +86,7 @@ drag/tab focus movement all work per the mouse model (§9.4 of the spec).
 Header (title, breadcrumb, counts), a horizontal table | detail split with a
 1-cell gutter, a command bar that overlays the status bar when the palette is
 open, and a status bar with the app status dot, contextual hints and the
-right-hand resource/sort cluster. See `docs/tui-design-spec.md` for the full
+right-hand resource/sort cluster. See `doc/tui-design-spec.md` for the full
 component + theme spec.
 
 ## Architecture (preview)

@@ -60,6 +60,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Top-level `docs/` renamed to `doc/` (`git mv`), clearing the last packaging warning of its
+  class: `dart pub publish --dry-run` now reports a single remaining warning (the first-party
+  `resumesux_domain` git-source dependency, RSUX-4) and no longer says to rename the top-level
+  "docs" directory to "doc". Pointers to the repo's own docs updated:
+  `doc/tui-design-spec.md` sibling link to `doc/tui-gap-analysis.md`, `resumesux_tui/README.md`
+  link to `doc/tui-design-spec.md`, and `DEVIATIONS.md` entry 5 revisit trigger. External-bible
+  `docs/` mentions (`AGENTS.md`, `test/dependency_license_test.dart`) left untouched (RSUX-39).
 - The repo is now a native pub workspace: the root `pubspec.yaml` declares
   `workspace: [resumesux_tui]` and `resumesux_tui/pubspec.yaml` declares
   `resolution: workspace`, so both packages resolve from one lockfile and one
