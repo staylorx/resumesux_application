@@ -107,6 +107,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Repo is `dart format` clean: reformatted the one root file `tool/clean_deep.dart` and the 22
+  of 30 `resumesux_tui/` Dart files that failed `dart format --output=none
+  --set-exit-if-changed`. Three single-line `if (...) return ...;` sites in `resumesux_tui/`
+  (`lib/src/app/store.dart`, `test/resize_test.dart`, `tool/smoke_test.dart`) gained braces so
+  the tall-style formatter's wrap no longer trips `curly_braces_in_flow_control_structures` —
+  behaviour unchanged. Gate: `dart format --output=none --set-exit-if-changed lib test bin tool`
+  -> 79 files, 0 changed; `dart format --output=none --set-exit-if-changed resumesux_tui` -> 30
+  files, 0 changed; `dart run melos run analyze` -> both packages No issues found!;
+  `dart run melos run test` -> 96 root + 67 TUI passed (RSUX-38).
 - Two `lib/` comments that cited the retired `BACKLOG.md` now point at the `backlog/` board:
   `lib/src/repositories/business/job_req_repository.dart` (`createJobReqFromContent`, the
   file-system-path coupling note) and `lib/src/services/database_service.dart` (`DatabaseService`,
