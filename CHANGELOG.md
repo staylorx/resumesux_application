@@ -114,6 +114,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `resumesux_tui/analysis_options.yaml` — sets `strict-casts`, `strict-inference`
+  and `strict-raw-types` true and drops the `strict_top_level_inference: false`
+  lint override, matching the root package's bible analyzer gate (RSUX-9). The
+  strict block flagged 90 diagnostics (14 errors, 36
+  `inference_failure_on_untyped_parameter` warnings, 40
+  `strict_top_level_inference` infos) on the untyped private helpers of
+  `resumesux_tui/lib/src/widgets/table.dart` and `detail.dart`; every helper
+  parameter is now explicitly typed, no behavior changed. Fixable defect per
+  bible §1.3/§10.15a, so no `DEVIATIONS.md` entry. Gate: `dart run melos run
+  analyze` -> SUCCESS; `dart run melos run test` -> 97 application + 67 tui
+  passed; `dart format --output=none --set-exit-if-changed .` -> 0 changed
+  (RSUX-43).
 - `lib/src/usecases/` — the two remove use cases no longer take a bare `handle`
   (bible §1.5 entity-qualified handles): `RemoveApplicantUseCase.call` now takes
   `{required String applicantHandle}` and `RemoveJobReqUseCase.call`
