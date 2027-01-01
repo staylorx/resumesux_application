@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Decisions
 
+- `lib/src/services/database_service.dart`'s `DatabaseService` — a hand-rolled,
+  driver-neutral document-store port (six methods over `Map<String, dynamic>`
+  documents keyed by `storeName`/`key` with an opaque `Object? transaction`
+  handle) rather than a drift or sembast store — is recorded as a stated and
+  accepted deviation in `DEVIATIONS.md` entry 4 (bible §5.3, §5.4, §5.2). This
+  is a contracts-only pure-Dart application package: no implementation or call
+  site exists (only the abstract declaration and the barrel export; no
+  `drift`/`sembast`/`sqlite3` dependency), so the port is the seam a consumer's
+  adapter implements and the store rule binds that adapter, not this contract.
+  The item's `dynamic transaction` clause was already closed in RSUX-17
+  (`Object?` on all five transaction-taking methods). No code changed (RSUX-20).
 - The generic `BasicCrudContract<T, TH, TWH>` base keeps whole-entity
   `create`/`update` params, a bare generic `handle`, and a contract-level
   `deleteAll()`, recorded as a stated and accepted deviation in
