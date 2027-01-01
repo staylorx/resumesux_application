@@ -49,6 +49,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `README.md` — removed the `## Architecture` section (it restated doctrine the
+  bible owns, D.R.Y.) and the `## Usage` snippet that referenced symbols the
+  package does not export (`UuidHandleGenerator()`, `ApplicantRepositoryImpl()`,
+  `CreateApplicantUseCase`) — example code belongs in tests or `example/`, not
+  README prose (bible §1.6, §2.8). In their place: a `## Getting started` block
+  of commands verified on the tree (`dart pub get`, `dart test`,
+  `dart run bin/resumesux.dart --help`) plus a pointer to `AGENTS.md` and the
+  bible; the `## Dependencies` list now names every runtime dependency in
+  `pubspec.yaml` (RSUX-13). Pending human paste: `AGENTS.md` (protected
+  instruction file) still says `dart run resumesux --help`, which fails with
+  `Could not find package resumesux`; the exact replacement is in the RSUX-13
+  card comment. No code changed. Gate: `dart analyze --fatal-infos
+  --fatal-warnings` -> No issues found!; `dart test` -> 30 passed; `dart format
+  --output=none --set-exit-if-changed lib test bin` -> 62 files, 0 changed.
 - `README.md` + `DEVIATIONS.md` — the error style is now declared in every home
   the bible names (RSUX-12; bible §4.9/§10.20). The README carries an
   `## Error style` section near the top quoting the barrel's declaration
