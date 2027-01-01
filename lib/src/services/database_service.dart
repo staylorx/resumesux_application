@@ -9,29 +9,29 @@ abstract class DatabaseService {
     required String storeName,
     required String key,
     required Map<String, dynamic> value,
-    dynamic transaction,
+    Object? transaction,
   });
 
   /// Retrieves a value from the specified store by key.
   Future<Map<String, dynamic>?> get({
     required String storeName,
     required String key,
-    dynamic transaction,
+    Object? transaction,
   });
 
   /// Finds all records in the specified store.
   Future<List<Map<String, dynamic>>> find({
     required String storeName,
-    dynamic transaction,
+    Object? transaction,
   });
 
   /// Drops the specified store.
-  Future<void> drop({required String storeName, dynamic transaction});
+  Future<void> drop({required String storeName, Object? transaction});
 
   /// Deletes a record from the specified store by key.
   Future<void> delete({
     required String storeName,
     required String key,
-    dynamic transaction,
+    Object? transaction,
   });
 }
