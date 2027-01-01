@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Decisions
 
+- The generic `BasicCrudContract<T, TH, TWH>` base keeps whole-entity
+  `create`/`update` params, a bare generic `handle`, and a contract-level
+  `deleteAll()`, recorded as a stated and accepted deviation in
+  `DEVIATIONS.md` entry 3 (bible §4.4, §10.10, §1.5, §5.5, §10.13). The entity
+  is a cohesive aggregate (`Applicant` alone declares 10 fields) and one base
+  serves five repository contracts; redeclaring them with entity-qualified
+  handles and discrete params belongs to the use-case parameter items
+  (RSUX-24, RSUX-28, RSUX-29). The `Transaction? txn` parameter is gone, so
+  the contract is transaction-free (RSUX-18).
 - Repository contracts stay in the application package rather than the domain
   package (`resumesux_domain`), recorded as a stated and accepted deviation in
   `DEVIATIONS.md` entry 2 (bible §5.1, §3.1). The domain package declares itself
@@ -62,6 +71,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/repositories/basic_crud_contract.dart` — `BasicCrudContract` no
+  longer takes `Transaction? txn`: the optional parameter was removed from
+  `create`, `deleteAll`, `deleteByHandle` and `update` together with the
+  now-unused `transaction.dart` import. Bible §5.5/§10.13 keep repository
+  contracts transaction-free — the transaction seam sits on the operation
+  (`UnitOfWork`), so the item's `IUnitOfWork? uow` alternative is not the
+  sanctioned shape either; no `DEVIATIONS.md` entry for this half. No use case
+  passed `txn`, so no call site changed. The item's barrel-import clause was
+  already fixed in `25b3aad` (direct `src/` imports, enforced by
+  `test/architecture_test.dart`); the remaining generic param-shape clause is
+  recorded as `DEVIATIONS.md` entry 3. Gate: `dart run melos run analyze` ->
+  No issues found!; `dart run melos run test` -> 35 passed; `dart format
+  --output=none --set-exit-if-changed lib test bin` -> 62 files, 0 changed
+  (RSUX-18).
 - `lib/src/repositories/transaction.dart` and `lib/src/services/database_service.dart`
   — the opaque driver handles are no longer `dynamic`: `Transaction.db` is now
   `Object get db` (doc says opaque, driver-specific handle) and the `transaction`
