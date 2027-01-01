@@ -41,6 +41,7 @@ export 'src/usecases/yaml_digest/extract_assets_from_digest_usecase.dart';
 export 'src/services/ai_service_factory.dart';
 export 'src/services/ai_service.dart';
 export 'src/services/database_service.dart';
+export 'src/services/digest_file_reader.dart';
 export 'src/services/handle_generator.dart';
 export 'src/services/json_response_parser.dart';
 

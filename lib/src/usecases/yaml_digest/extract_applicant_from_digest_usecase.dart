@@ -1,10 +1,10 @@
-import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/business/applicant_repository.dart';
 import 'package:resumesux_application/src/repositories/business/asset_repository.dart';
 import 'package:resumesux_application/src/repositories/business/gig_repository.dart';
 import 'package:resumesux_application/src/services/ai_service.dart';
+import 'package:resumesux_application/src/services/digest_file_reader.dart';
 import 'package:resumesux_application/src/services/handle_generator.dart';
 import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
@@ -29,6 +29,9 @@ class ExtractApplicantFromDigestUseCase {
   /// The parser used to read the JSON object out of the AI response.
   final JsonResponseParser jsonResponseParser;
 
+  /// Reads the markdown files of the digest directory.
+  final DigestFileReader digestFileReader;
+
   /// Creates an [ExtractApplicantFromDigestUseCase] with the given dependencies.
   ExtractApplicantFromDigestUseCase({
     required this.aiService,
@@ -37,6 +40,7 @@ class ExtractApplicantFromDigestUseCase {
     required this.applicantRepository,
     required this.handleGenerator,
     required this.jsonResponseParser,
+    required this.digestFileReader,
   });
 
   /// Extracts gigs and assets from the given digest path, saves them, and
@@ -46,92 +50,72 @@ class ExtractApplicantFromDigestUseCase {
     required String digestPath,
   }) {
     final handle = handleGenerator.generateApplicantHandle();
-    return TaskEither<Failure, List<Gig>>.tryCatch(
-      () => _extractGigs(digestPath),
-      _toFailure,
-    ).flatMap(
-      (gigs) =>
-          TaskEither<Failure, List<Asset>>.tryCatch(
-            () => _extractAssets(digestPath),
-            _toFailure,
-          ).flatMap(
-            (assets) => applicantRepository
-                .create(
-                  item: applicant.copyWith(gigs: gigs, assets: assets),
-                )
-                .map((_) => handle),
-          ),
-    );
-  }
-
-  Failure _toFailure(Object error, StackTrace stackTrace) => error is Failure
-      ? error
-      : ServiceFailure('Failed to extract applicant from digest: $error');
-
-  Future<List<Gig>> _extractGigs(String digestPath) async {
-    final gigs = <Gig>[];
-    final gigsDir = Directory('$digestPath/gigs');
-    if (!gigsDir.existsSync()) {
-      return gigs;
-    }
-
-    final files = gigsDir.listSync().whereType<File>().where(
-      (file) => file.path.endsWith('.md'),
-    );
-
-    for (final file in files) {
-      final content = await file.readAsString();
-      final data = await _extractGigData(content, file.path);
-      if (data != null) {
-        final gig = Gig(
-          title: data['title'] as String? ?? 'Unknown',
-          concern: data['concern'] != null
-              ? Concern(name: data['concern'] as String)
-              : null,
-          location: data['location'] as String?,
-          dates: data['dates'] as String?,
-          achievements: (data['achievements'] as List<dynamic>?)
-              ?.cast<String>(),
+    return digestFileReader
+        .readMarkdownFiles(directory: '$digestPath/gigs')
+        .flatMap(_extractGigs)
+        .flatMap(
+          (gigs) => digestFileReader
+              .readMarkdownFiles(
+                directory: '$digestPath/assets',
+                recursive: true,
+              )
+              .flatMap(_extractAssets)
+              .flatMap(
+                (assets) => applicantRepository
+                    .create(
+                      item: applicant.copyWith(gigs: gigs, assets: assets),
+                    )
+                    .map((_) => handle),
+              ),
         );
-        gigs.add(gig);
-      }
-    }
-
-    return gigs;
   }
 
-  Future<List<Asset>> _extractAssets(String digestPath) async {
-    final assets = <Asset>[];
-    final assetsDir = Directory('$digestPath/assets');
-    if (!assetsDir.existsSync()) {
-      return assets;
-    }
-
-    final files = assetsDir
-        .listSync(recursive: true)
-        .whereType<File>()
-        .where((file) => file.path.endsWith('.md'));
-
-    for (final file in files) {
-      final content = await file.readAsString();
-      final data = await _extractAssetData(content, file.path);
-      if (data != null) {
-        final tagStrings =
-            (data['tags'] as List<dynamic>?)?.cast<String>() ??
-            [_getAssetType(path: file.path)];
-        final tags = Tags.fromList(tagStrings);
-        final asset = Asset(tags: tags, content: content);
-        assets.add(asset);
-      }
-    }
-
-    return assets;
+  TaskEither<Failure, List<Gig>> _extractGigs(List<DigestMarkdownFile> files) {
+    return TaskEither.traverseListSeq<Failure, DigestMarkdownFile, Gig?>(
+      files,
+      (file) {
+        return _extractGigData(
+          file.content,
+          file.path,
+        ).map((data) => data == null ? null : _toGig(data));
+      },
+    ).map((gigs) => gigs.whereType<Gig>().toList());
   }
 
-  Future<Map<String, dynamic>?> _extractGigData(
+  Gig _toGig(Map<String, dynamic> data) => Gig(
+    title: data['title'] as String? ?? 'Unknown',
+    concern: data['concern'] != null
+        ? Concern(name: data['concern'] as String)
+        : null,
+    location: data['location'] as String?,
+    dates: data['dates'] as String?,
+    achievements: (data['achievements'] as List<dynamic>?)?.cast<String>(),
+  );
+
+  TaskEither<Failure, List<Asset>> _extractAssets(
+    List<DigestMarkdownFile> files,
+  ) {
+    return TaskEither.traverseListSeq<Failure, DigestMarkdownFile, Asset?>(
+      files,
+      (file) {
+        return _extractAssetData(file.content, file.path).map((data) {
+          if (data == null) {
+            return null;
+          }
+          final tagStrings =
+              (data['tags'] as List<dynamic>?)?.cast<String>() ??
+              [_getAssetType(relativePath: file.relativePath)];
+          final tags = Tags.fromList(tagStrings);
+          return Asset(tags: tags, content: file.content);
+        });
+      },
+    ).map((assets) => assets.whereType<Asset>().toList());
+  }
+
+  TaskEither<Failure, Map<String, dynamic>?> _extractGigData(
     String content,
     String path,
-  ) async {
+  ) {
     final prompt =
         '''
 Please analyze the following gig/work experience content and extract the following information in JSON format:
@@ -160,20 +144,23 @@ Gig content:
 $content
 ''';
 
-    final aiResult = await aiService.generateContent(prompt: prompt).run();
-    if (aiResult.isLeft()) {
-      return null;
-    }
-    final aiResponse = aiResult.getOrElse((_) => '');
-    return jsonResponseParser
-        .parseObject(aiResponse)
-        .fold((_) => null, (d) => d);
+    return aiService
+        .generateContent(prompt: prompt)
+        .flatMap((aiResponse) {
+          return jsonResponseParser
+              .parseObject(aiResponse)
+              .fold<TaskEither<Failure, Map<String, dynamic>?>>(
+                (_) => TaskEither.right(null),
+                (data) => TaskEither.right(data),
+              );
+        })
+        .orElse((_) => TaskEither.right(null));
   }
 
-  Future<Map<String, dynamic>?> _extractAssetData(
+  TaskEither<Failure, Map<String, dynamic>?> _extractAssetData(
     String content,
     String path,
-  ) async {
+  ) {
     final prompt =
         '''
 Please analyze the following asset content and extract the following information in JSON format:
@@ -194,29 +181,26 @@ Asset content:
 $content
 ''';
 
-    final aiResult = await aiService.generateContent(prompt: prompt).run();
-    if (aiResult.isLeft()) {
-      return null;
-    }
-    final aiResponse = aiResult.getOrElse((_) => '');
-    return jsonResponseParser
-        .parseObject(aiResponse)
-        .fold((_) => null, (d) => d);
+    return aiService
+        .generateContent(prompt: prompt)
+        .flatMap((aiResponse) {
+          return jsonResponseParser
+              .parseObject(aiResponse)
+              .fold<TaskEither<Failure, Map<String, dynamic>?>>(
+                (_) => TaskEither.right(null),
+                (data) => TaskEither.right(data),
+              );
+        })
+        .orElse((_) => TaskEither.right(null));
   }
 
-  String _getAssetType({required String path}) {
-    final parts = path.split(Platform.pathSeparator);
-    final assetsIndex = parts.indexWhere((part) => part == 'assets');
-    if (assetsIndex != -1 && assetsIndex + 1 < parts.length) {
-      final nextPart = parts[assetsIndex + 1];
-      if (nextPart.contains('.')) {
-        // It's a file, get the name without extension
-        return nextPart.split('.').first;
-      } else {
-        // It's a subdirectory
-        return nextPart;
-      }
+  String _getAssetType({required String relativePath}) {
+    final nextPart = relativePath.split('/').first;
+    if (nextPart.contains('.')) {
+      // It's a file, get the name without extension
+      return nextPart.split('.').first;
     }
-    return 'unknown';
+    // It's a subdirectory
+    return nextPart;
   }
 }
