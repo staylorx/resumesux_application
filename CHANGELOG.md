@@ -71,6 +71,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/repositories/unit_of_work.dart` — `UnitOfWork` is now a function
+  type (`TaskEither<Failure, T> Function<T>({required TaskEither<Failure, T>
+  Function() body})`) instead of an abstract class with `run()` plus manual
+  `commit()`/`rollback()` over a `Transaction` handle. Bible §5.5 makes the
+  transaction seam a body-taking function that answers with the body's own
+  result — rollback is a value, not an exception, and the adapter publishes
+  the open unit for the duration of the body. The manual methods and the
+  handle are gone; the now-unreferenced `lib/src/repositories/transaction.dart`
+  (`Transaction`) and its barrel export were deleted. `test/unit_of_work_test.dart`
+  pins the function-type shape (a generic function assigns to `UnitOfWork` and
+  a `Left` body failure travels as a value). Fixable defect per bible
+  §1.3/§10.15a, so no `DEVIATIONS.md` entry (RSUX-19).
 - `lib/src/repositories/basic_crud_contract.dart` — `BasicCrudContract` no
   longer takes `Transaction? txn`: the optional parameter was removed from
   `create`, `deleteAll`, `deleteByHandle` and `update` together with the
