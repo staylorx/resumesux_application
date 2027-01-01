@@ -11,14 +11,26 @@ import '../term/theme.dart';
 import 'frame.dart';
 import 'rect.dart';
 
+/// Virtualized data table widget with header, selection and scrollbar.
 class Table {
+  /// Full pane rect; the caller draws the frame border.
   final Rect rect; // the full pane rect (frame border already drawn by caller)
+  /// Pane title shown on the frame's top border.
   final String title;
+
+  /// Whether the table owns focus (border highlight).
   final bool focused;
+
+  /// View state supplying rows, cursor, scroll and load status.
   final ViewState view;
+
+  /// Column definitions in render order.
   final List<ColumnDef> columns;
+
+  /// Border colour override when the view is in an error state.
   final ColorSlot? errorColor;
 
+  /// Creates a table for [rect] over [view] and [columns].
   Table({
     required this.rect,
     required this.title,

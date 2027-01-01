@@ -36,6 +36,7 @@ LoadState demoLoadState(ScreenId screen, String? demoState) {
   return LoadState.loaded;
 }
 
+/// Error message for the 'error' demo state, else null.
 String? demoError(ScreenId screen, String? demoState) =>
     demoState == 'error' ? 'could not reach adapter (seed error)' : null;
 

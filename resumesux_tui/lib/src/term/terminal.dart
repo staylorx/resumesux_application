@@ -22,9 +22,15 @@ import '../input/mouse.dart';
 /// (widgets, keymap) decoupled from dart_console's [Key] so it is testable
 /// without a real terminal.
 class TermKey {
+  /// Whether this key is a control sequence rather than a glyph.
   final bool isControl;
+
+  /// The printable character, or empty for control keys.
   final String char;
+
+  /// The semantic control code for control keys; [Ctrl.none] otherwise.
   final Ctrl charCode; // one of [Ctrl]
+  /// Creates a normalised key.
   const TermKey({
     required this.isControl,
     required this.char,
@@ -41,26 +47,51 @@ class TermKey {
 /// [Terminal.readKey] so their key-driving loop is unchanged.
 sealed class InputEvent {}
 
+/// An input event carrying a single key.
 class TermKeyEvent extends InputEvent {
+  /// The key that was read.
   final TermKey key;
+
+  /// Creates a key event wrapping [key].
   TermKeyEvent(this.key);
 }
 
+/// An input event carrying a parsed SGR mouse event.
 class TermMouseEvent extends InputEvent {
+  /// The parsed mouse event.
   final MouseEvent event;
+
+  /// Creates a mouse event wrapping [event].
   TermMouseEvent(this.event);
 }
 
 /// Abstraction the render loop depends on; a fake can drive tests headlessly.
 abstract class Terminal {
+  /// Current terminal width in cells.
   int get width;
+
+  /// Current terminal height in rows.
   int get height;
+
+  /// Colour capability the terminal advertises.
   Capability get capability;
+
+  /// Enter raw mode, the alternate screen and mouse reporting.
   void enter();
+
+  /// Restore the terminal (screen, cursor, echo) on exit.
   void exit();
+
+  /// Flush buffered output to the terminal.
   void flush();
+
+  /// Write [s] verbatim to the terminal.
   void writeRaw(String s);
+
+  /// Read one key, or null when none is available.
   TermKey? readKey();
+
+  /// Whether a key is pending (best effort; false when unsupported).
   bool get hasKey; // whether a key is pending without blocking (best effort)
 
   /// Read the next input event (key or mouse). Default impl wraps [readKey];
@@ -73,10 +104,14 @@ abstract class Terminal {
 
 /// Concrete terminal over dart_console's [Console].
 class ConsoleTerminal implements Terminal {
+  /// The dart_console console backing this terminal.
   final Console console;
+
+  /// Theme used to resolve style sequences.
   final Theme theme;
   bool _entered = false;
 
+  /// Creates a terminal over [console].
   ConsoleTerminal(this.console, this.theme);
 
   @override

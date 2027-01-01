@@ -11,18 +11,52 @@
 library;
 
 /// Mouse button / motion code from an SGR event.
-enum MouseButton { left, middle, right, release, wheelUp, wheelDown, none }
+enum MouseButton {
+  /// Left button.
+  left,
+
+  /// Middle button.
+  middle,
+
+  /// Right button.
+  right,
+
+  /// Button release.
+  release,
+
+  /// Wheel scrolled up.
+  wheelUp,
+
+  /// Wheel scrolled down.
+  wheelDown,
+
+  /// Unknown / no button.
+  none,
+}
 
 /// A parsed SGR mouse event: [col]/[row] are 0-based table coordinates.
 class MouseEvent {
+  /// Which button (or wheel direction) the event reports.
   final MouseButton button;
+
+  /// Zero-based column.
   final int col;
+
+  /// Zero-based row.
   final int row;
+
+  /// Whether the button was held and moved (drag).
   final bool motion; // button held + moved (drag)
+  /// Whether Shift was held.
   final bool shift;
+
+  /// Whether Meta/Alt was held.
   final bool meta;
+
+  /// Whether Ctrl was held.
   final bool ctrl;
 
+  /// Creates a mouse event.
   const MouseEvent({
     required this.button,
     required this.col,

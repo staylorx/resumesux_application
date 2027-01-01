@@ -13,29 +13,41 @@ import 'theme.dart';
 /// A single cell of the buffer. [style] is a theme style id (see Theme); a
 /// value of 0 means "plain/reset".
 class Cell {
+  /// Creates a cell holding [char] in [style].
   const Cell(this.char, this.style);
+
+  /// The single glyph this cell displays.
   final String char;
+
+  /// Theme style id; 0 means plain/reset.
   final int style;
 
+  /// Whether the cell holds a space.
   bool get isBlank => char == ' ';
 }
 
 /// The off-screen canvas. [cols] x [rows], all cells initially blank in the
 /// plain style.
 class ScreenBuffer {
+  /// Buffer width in cells.
   final int cols;
+
+  /// Buffer height in rows.
   final int rows;
   final List<int> _styles;
   final List<String> _chars;
 
+  /// Creates a blank buffer of [cols] x [rows] plain cells.
   ScreenBuffer(this.cols, this.rows)
     : _styles = List.filled(cols * rows, 0),
       _chars = List.filled(cols * rows, ' ');
 
+  /// Total cell count (cols x rows).
   int get size => cols * rows;
 
   int _idx(int row, int col) => row * cols + col;
 
+  /// Set the glyph and style at [row]/[col]; out-of-bounds is a no-op.
   void set(int row, int col, String char, [int style = 0]) {
     if (row < 0 || row >= rows || col < 0 || col >= cols) return;
     final i = _idx(row, col);
@@ -43,6 +55,7 @@ class ScreenBuffer {
     _styles[i] = style;
   }
 
+  /// Change only the style of the cell at [row]/[col].
   void style(int row, int col, int style) {
     if (row < 0 || row >= rows || col < 0 || col >= cols) return;
     _styles[_idx(row, col)] = style;
@@ -71,6 +84,7 @@ class ScreenBuffer {
     }
   }
 
+  /// The cell currently at [row]/[col].
   Cell cellAt(int row, int col) =>
       Cell(_chars[_idx(row, col)], _styles[_idx(row, col)]);
 }

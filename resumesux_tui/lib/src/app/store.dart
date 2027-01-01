@@ -10,46 +10,99 @@ import '../term/theme.dart';
 
 /// Which screen collection is being examined.
 enum ScreenId {
+  /// Applicants / candidates screen.
   applicants('APPLICANTS', 'applicants'),
+
+  /// Job requisitions screen.
   jobreqs('JOB REQS', 'jobreqs'),
+
+  /// Applications screen.
   applications('APPLICATIONS', 'applications'),
+
+  /// Gigs (work history) screen.
   gigs('GIGS', 'gigs'),
+
+  /// Assets (licences, education, certifications) screen.
   assets('ASSETS', 'assets');
 
+  /// Uppercase screen title shown on the frame border and header.
   final String title;
+
+  /// Route slug for the screen (used in status messages).
   final String route;
   const ScreenId(this.title, this.route);
 }
 
 /// A single row cell: text plus the semantic color slot to paint it with.
 class ViewCell {
+  /// Cell text.
   final String text;
+
+  /// Semantic colour slot for the text; null uses the default foreground.
   final ColorSlot? color;
+
+  /// Creates a view cell with [text] and an optional [color].
   const ViewCell(this.text, {this.color});
 }
 
 /// A table column definition (header label + fixed width; flex if null).
 class ColumnDef {
+  /// Column label, drawn uppercase in the header.
   final String label;
+
+  /// Fixed display width in cells; null lets the column flex.
   final int? width; // fixed display width; null = flex (share remaining)
+  /// Creates a column definition.
   const ColumnDef(this.label, {this.width});
 }
 
 /// The load state of a view.
-enum LoadState { idle, loading, loaded, empty, error }
+enum LoadState {
+  /// Data has not been requested yet.
+  idle,
+
+  /// Data is being fetched.
+  loading,
+
+  /// Rows are loaded.
+  loaded,
+
+  /// Loaded successfully with zero rows.
+  empty,
+
+  /// The adapter reported a failure.
+  error,
+}
 
 /// Per-screen collection + view state.
 class ViewState {
+  /// Screen this view state belongs to.
   final ScreenId screen;
+
+  /// All rows for the screen, before filtering and sorting.
   final List<TableViewRow> rows;
+
+  /// Current load state.
   final LoadState load;
+
+  /// Error message when [load] is [LoadState.error].
   final String? error;
+
+  /// Selected row index into [filteredRows].
   final int cursor;
+
+  /// First visible row index (vertical scroll offset).
   final int scrollTop;
+
+  /// Detail pane scroll offset.
   final int detailScroll; // the detail pane's own scroll offset
+  /// Active filter query; null when unfiltered.
   final String? filter;
+
+  /// Active sort direction.
   final Sorting sort;
 
+  /// Creates a view state; defaults to an empty loading view.
   const ViewState({
     required this.screen,
     this.rows = const [],
@@ -62,6 +115,7 @@ class ViewState {
     this.sort = Sorting.none,
   });
 
+  /// Copy with the given fields replaced; null keeps the current value.
   ViewState copyWith({
     List<TableViewRow>? rows,
     LoadState? load,
@@ -98,34 +152,79 @@ class ViewState {
     ];
   }
 
+  /// A copy of this view switched to the error state with [message].
   ViewState setError(String message) =>
       copyWith(load: LoadState.error, error: message);
 }
 
 /// Sorting descriptor.
-enum Sorting { none, asc, desc }
+enum Sorting {
+  /// Unsorted (source order).
+  none,
+
+  /// Sorted ascending by the first column.
+  asc,
+
+  /// Sorted descending by the first column.
+  desc,
+}
 
 /// A row of a table view, plus optional per-row accent color (e.g. status).
 class TableViewRow {
+  /// Cells of the row, in column order.
   final List<ViewCell> cells;
+
+  /// Optional per-row accent colour (e.g. status).
   final ColorSlot? rowColor; // applied to the whole row (status)
+  /// Underlying entity shown in the detail pane.
   final Object? detail; // the underlying entity for the detail pane
+  /// Creates a table row from [cells].
   const TableViewRow(this.cells, {this.rowColor, this.detail});
 }
 
 /// Focus target within the shell.
-enum PaneFocus { table, detail }
+enum PaneFocus {
+  /// The table pane.
+  table,
+
+  /// The detail pane.
+  detail,
+}
 
 /// Whether focus lives in a pane, the filter box, the command palette,
 /// the modal, or the help view.
-enum FocusMode { pane, filter, command, modal, help }
+enum FocusMode {
+  /// Normal pane navigation.
+  pane,
+
+  /// Typing into the filter box.
+  filter,
+
+  /// Command palette open.
+  command,
+
+  /// A modal dialog is up.
+  modal,
+
+  /// Help view open.
+  help,
+}
 
 /// A modal dialog descriptor (confirmations / global errors).
 class Modal {
+  /// Modal title, drawn uppercase.
   final String title;
+
+  /// Modal body message.
   final String message;
+
+  /// Button labels, left to right.
   final List<String> buttons;
+
+  /// Whether the action is destructive.
   final bool destructive;
+
+  /// Creates a modal descriptor.
   const Modal(
     this.title,
     this.message,
@@ -135,35 +234,87 @@ class Modal {
 }
 
 /// App-level status dot.
-enum StatusLevel { ok, working, error, info, warning }
+enum StatusLevel {
+  /// Ready / idle.
+  ok,
+
+  /// Long-running work in progress.
+  working,
+
+  /// A failure occurred.
+  error,
+
+  /// Informational note.
+  info,
+
+  /// Non-fatal warning.
+  warning,
+}
 
 /// Command palette entry.
 class Command {
+  /// Command name as typed in the palette.
   final String name;
+
+  /// Alternate names accepted for the command.
   final List<String> aliases;
+
+  /// One-line description shown beside the name.
   final String hint;
+
+  /// Creates a command entry.
   const Command(this.name, this.aliases, this.hint);
 }
 
 /// Immutable application state.
 class AppState {
+  /// Screen currently displayed.
   final ScreenId current;
+
+  /// Per-screen collection and view state.
   final Map<ScreenId, ViewState> views;
+
+  /// Which input mode currently owns the keyboard.
   final FocusMode focusMode;
+
+  /// Which pane has focus.
   final PaneFocus paneFocus;
+
+  /// Active modal dialog, if any.
   final Modal? modal;
+
+  /// Text typed into the command palette.
   final String? commandQuery;
+
+  /// Highlighted index into the sorted command match list.
   final int paletteHighlight; // index into the *sorted* command match list
+  /// Focused modal button index.
   final int modalButton; // index of the focused modal button
+  /// Commands registered for the palette.
   final List<Command> commands;
+
+  /// Whether the help view is open.
   final bool helpOpen;
+
+  /// Active theme.
   final Theme theme;
+
+  /// App-level status level.
   final StatusLevel status;
+
+  /// Status message shown in the status bar.
   final String? statusMessage;
+
+  /// Whether the detail pane is visible.
   final bool detailVisible;
+
+  /// Name of the active theme.
   final String themeName;
+
+  /// Set when the app should quit.
   final bool quit;
 
+  /// Creates an app state; [theme] is required.
   const AppState({
     this.current = ScreenId.applicants,
     this.views = const {},
@@ -183,10 +334,13 @@ class AppState {
     this.quit = false,
   });
 
+  /// View state for [s], defaulting to a fresh loading view.
   ViewState view(ScreenId s) => views[s] ?? ViewState(screen: s);
 
+  /// View state for the current screen.
   ViewState get currentView => view(current);
 
+  /// Copy with the given fields replaced; [clearModal]/[clearCommand] reset them.
   AppState copyWith({
     ScreenId? current,
     Map<ScreenId, ViewState>? views,
@@ -231,71 +385,124 @@ class AppState {
 /// Actions dispatched by widgets / the input loop.
 sealed class Action {}
 
+/// Switch the current screen.
 class SetCurrentAction extends Action {
+  /// Screen to switch to.
   final ScreenId screen;
+
+  /// Creates the action.
   SetCurrentAction(this.screen);
 }
 
+/// Replace a screen's rows after a successful load.
 class DataLoadedAction extends Action {
+  /// Screen the rows belong to.
   final ScreenId screen;
+
+  /// The loaded rows.
   final List<TableViewRow> rows;
+
+  /// Creates the action.
   DataLoadedAction(this.screen, this.rows);
 }
 
+/// Mark a screen's load as failed.
 class DataFailedAction extends Action {
+  /// Screen that failed.
   final ScreenId screen;
+
+  /// Error message to show.
   final String error;
+
+  /// Creates the action.
   DataFailedAction(this.screen, this.error);
 }
 
+/// Mark a screen as loaded but empty.
 class SetEmptyAction extends Action {
+  /// Screen to mark empty.
   final ScreenId screen;
+
+  /// Creates the action.
   SetEmptyAction(this.screen);
 }
 
+/// Move the cursor by [delta] rows.
 class MoveCursorAction extends Action {
+  /// Row delta to apply.
   final int delta;
+
+  /// Creates the action.
   MoveCursorAction(this.delta);
 }
 
+/// Jump the cursor to the first or last row.
 class JumpCursorAction extends Action {
+  /// Jump to the last row when true, else the first.
   final bool toLast;
+
+  /// Creates the action.
   JumpCursorAction({this.toLast = false});
 }
 
+/// Move the cursor by whole pages.
 class PageCursorAction extends Action {
+  /// Page delta to apply.
   final int pageDelta;
+
+  /// Creates the action.
   PageCursorAction(this.pageDelta);
 }
 
+/// Focus the detail pane.
 class OpenDetailAction extends Action {}
 
+/// Show or hide the detail pane.
 class ToggleDetailAction extends Action {}
 
+/// Toggle focus between the table and detail panes.
 class ToggleFocusAction extends Action {}
 
+/// Set the current view's filter query.
 class SetFilterAction extends Action {
+  /// Filter query to apply.
   final String query;
+
+  /// Creates the action.
   SetFilterAction(this.query);
 }
 
+/// Clear the current view's filter.
 class ClearFilterAction extends Action {}
 
+/// Set the command palette's query text.
 class ApplyCommandQueryAction extends Action {
+  /// Query text.
   final String query;
+
+  /// Creates the action.
   ApplyCommandQueryAction(this.query);
 }
 
+/// Move the palette highlight by [delta].
 class MovePaletteHighlightAction extends Action {
+  /// Highlight delta to apply.
   final int delta;
+
+  /// Creates the action.
   MovePaletteHighlightAction(this.delta);
 }
 
+/// Run the named command.
 class RunCommandAction extends Action {
+  /// Command name to run.
   final String name;
+
+  /// Creates the action.
   RunCommandAction(this.name);
 }
 
+/// Close the command palette.
 class CloseCommandAction extends Action {}
 
 /// Open the command palette (focus mode -> command, fresh query).
@@ -315,7 +522,10 @@ class CycleSortAction extends Action {}
 
 /// Set an explicit sort direction on the current view (not a cycle).
 class SetSortAction extends Action {
+  /// Sort direction to apply.
   final Sorting sort;
+
+  /// Creates the action.
   SetSortAction(this.sort);
 }
 
@@ -325,61 +535,99 @@ class ExitFilterAction extends Action {}
 /// Run the focused modal button by index. The shell (and reducer in demo)
 /// maps index 0 to the primary/confirm action, others to cancel.
 class RunModalButtonAction extends Action {
+  /// Index of the button to run.
   final int index;
+
+  /// Creates the action.
   RunModalButtonAction(this.index);
 }
 
+/// Move the modal button focus by [delta].
 class MoveModalButtonAction extends Action {
+  /// Button delta to apply.
   final int delta;
+
+  /// Creates the action.
   MoveModalButtonAction(this.delta);
 }
 
+/// Enter filter mode.
 class BeginFilterAction extends Action {}
 
+/// Append a character to the filter query.
 class EnterFilterCharAction extends Action {
+  /// Character typed.
   final String char;
+
+  /// Creates the action.
   EnterFilterCharAction(this.char);
 }
 
+/// Delete the last character of the filter query.
 class BackspaceFilterAction extends Action {}
 
 /// Scroll a pane (wheel or h/l keys): scrollTop changes on the focused pane.
 class ScrollPaneAction extends Action {
+  /// Rows to scroll (positive scrolls down).
   final int delta; // rows to scroll (positive = down)
+  /// Pane to scroll.
   final PaneFocus pane;
+
+  /// Creates the action; defaults to the table pane.
   ScrollPaneAction(this.delta, {this.pane = PaneFocus.table});
 }
 
 /// Click a table row at [index]: sets cursor.
 class ClickRowAction extends Action {
+  /// Row index clicked.
   final int index;
+
+  /// Creates the action.
   ClickRowAction(this.index);
 }
 
 /// Click a point in [pane]: moves focus there (no row target).
 class ClickPaneAction extends Action {
+  /// Pane clicked.
   final PaneFocus pane;
+
+  /// Creates the action.
   ClickPaneAction(this.pane);
 }
 
+/// Open the help view.
 class OpenHelpAction extends Action {}
 
+/// Close the help view.
 class CloseHelpAction extends Action {}
 
+/// Open the delete-confirmation modal for the selection.
 class ShowDeleteModalAction extends Action {}
 
+/// Dismiss the active modal.
 class DismissModalAction extends Action {}
 
+/// User requested quit.
 class QuitRequestedAction extends Action {}
 
+/// Switch the active theme by name.
 class SetThemeAction extends Action {
+  /// Theme name ('k9s' or 'light').
   final String name;
+
+  /// Creates the action.
   SetThemeAction(this.name);
 }
 
+/// Set the app-level status.
 class SetStatusAction extends Action {
+  /// Status level.
   final StatusLevel level;
+
+  /// Status message text.
   final String message;
+
+  /// Creates the action.
   SetStatusAction(this.level, this.message);
 }
 

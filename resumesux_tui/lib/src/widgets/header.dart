@@ -9,11 +9,18 @@ import '../app/store.dart';
 import '../term/screen_buffer.dart';
 import '../term/theme.dart';
 
+/// Top header bar widget.
 class Header {
+  /// Full bar width in cells.
   final int width;
+
+  /// Application state the header reports on.
   final AppState state;
+
+  /// Creates a header of [width] for [state].
   Header(this.width, this.state);
 
+  /// Draw the header bar into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     final bg = theme.id(ColorSlot.headerFg, bg: ColorSlot.headerBg);
     buf.fillRect(0, 0, 0, width - 1, ' ', bg);

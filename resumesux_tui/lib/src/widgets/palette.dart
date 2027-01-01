@@ -39,17 +39,24 @@ int fuzzyScore(String query, String candidate) {
   return qi == query.length ? bonus : -1;
 }
 
+/// Command palette widget: the `:` bar plus its fuzzy match overlay.
 class CommandPalette {
+  /// The command bar rect (bottom row of the screen).
   final Rect rect; // the command bar region (bottom row)
+  /// Application state holding the query and palette highlight.
   final AppState state;
+
+  /// Creates the palette for [rect] over [state].
   CommandPalette(this.rect, this.state);
 
+  /// Width of the command bar in cells.
   int get width => rect.width;
 
   /// Commands matching the current query, best first — delegated to the
   /// store's single source of truth so widget + keymap never disagree.
   List<Command> matches() => paletteMatches(state);
 
+  /// Draw the command bar and the match overlay into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     // Command bar line (height 1 at rect.y).
     final barBg = theme.id(ColorSlot.cmdFg, bg: ColorSlot.cmdBg);

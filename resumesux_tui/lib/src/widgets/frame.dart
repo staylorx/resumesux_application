@@ -11,12 +11,21 @@ import '../term/strings.dart';
 import '../term/theme.dart';
 import 'rect.dart';
 
+/// Bordered pane frame with an optional title.
 class Frame {
+  /// Title drawn on the top border, uppercase.
   final String title;
+
+  /// Whether the frame is focused (uses the focus border colour).
   final bool focused;
+
+  /// Outer rect the frame is drawn into.
   final Rect rect;
+
+  /// Border colour override; non-null wins over focus state.
   final ColorSlot? errorColor; // when non-null the border turns this color
 
+  /// Creates a frame for [rect] with [title].
   Frame({
     required this.rect,
     required this.title,
@@ -32,6 +41,7 @@ class Frame {
     return focused ? ColorSlot.borderFocus : ColorSlot.border;
   }
 
+  /// Draw the border and title into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     final b = theme.id(_borderColor);
     final t = theme.id(ColorSlot.borderTitle, bold: true);

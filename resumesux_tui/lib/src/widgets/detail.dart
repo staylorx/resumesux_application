@@ -14,25 +14,48 @@ import 'rect.dart';
 
 /// One key/value group in the detail pane.
 class DetailSection {
+  /// Section header, drawn uppercase in the accent style.
   final String header;
+
+  /// The key/value rows under the header.
   final List<DetailEntry> entries;
+
+  /// Creates a section from a [header] and its [entries].
   const DetailSection(this.header, this.entries);
 }
 
+/// A single key/value row in the detail pane.
 class DetailEntry {
+  /// Key label, drawn in the dim key column.
   final String label;
+
+  /// Value text, wrapped to the value column.
   final String value;
+
+  /// Colour slot for the value; null uses the plain foreground.
   final ColorSlot? valueColor;
+
+  /// Creates an entry pairing a [label] with a [value].
   const DetailEntry(this.label, this.value, {this.valueColor});
 }
 
+/// Right-hand detail pane for the selected row.
 class Detail {
+  /// Pane rectangle, including its border.
   final Rect rect;
+
+  /// Whether the pane currently owns keyboard focus.
   final bool focused;
+
+  /// Key/value groups to lay out in order.
   final List<DetailSection> sections;
+
+  /// Number of lines scrolled past the top of the pane.
   final int scrollTop; // lines scrolled (scrollbar)
+  /// Message shown when [sections] is empty.
   final String? emptyMessage;
 
+  /// Creates a detail pane for [rect] showing [sections].
   Detail({
     required this.rect,
     required this.focused,
@@ -41,6 +64,7 @@ class Detail {
     this.emptyMessage,
   });
 
+  /// Draw the frame, wrapped lines and scrollbar into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     final labelW = 14;
     final valueX = rect.x + 1 + 2 + labelW; // panel.pad(1) + padding(2) + label

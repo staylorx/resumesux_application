@@ -19,58 +19,127 @@ enum Capability {
 
 /// Semantic color roles. Widgets reference these by name (never raw ANSI).
 enum ColorSlot {
+  /// Default foreground text.
   fg,
+
+  /// De-emphasised text (labels, hints).
   fgDim,
+
+  /// Barely visible text (disabled hints).
   fgFaint,
+
+  /// Accent colour for breadcrumbs, section headers and keys.
   fgAccent,
+
+  /// Title text colour.
   fgTitle,
+
+  /// Header bar background.
   headerBg,
+
+  /// Header bar foreground.
   headerFg,
+
+  /// Unfocused pane border.
   border,
+
+  /// Focused pane border.
   borderFocus,
+
+  /// Pane title on the border.
   borderTitle,
+
+  /// Selected row background.
   select,
+
+  /// Selected row foreground.
   selectFg,
+
+  /// Cursor accent.
   cursor,
+
+  /// OK status.
   statusOk,
+
+  /// Warning / working status.
   statusWarn,
+
+  /// Error status.
   statusErr,
+
+  /// Informational status.
   statusInfo,
+
+  /// Command bar background.
   cmdBg,
+
+  /// Command bar foreground.
   cmdFg,
+
+  /// Command bar prompt and hint colour.
   cmdPrompt,
+
+  /// Modal box background.
   modalBg,
+
+  /// Modal box border.
   modalBorder,
+
+  /// Help keycap background.
   helpKbd,
+
+  /// Help keycap foreground.
   helpKbdFg,
+
+  /// Tag chip background.
   tagBg,
+
+  /// Tag chip foreground.
   tagFg,
+
+  /// Progress bar filled segment.
   progressBar,
+
+  /// Progress bar track.
   progressTrack,
+
+  /// Spinner glyph.
   spin,
+
+  /// Scrollbar thumb.
   scrollbar,
+
+  /// Application background.
   appBg,
 }
 
 /// A token color: a 4-bit ANSI index (0..15, foreground numbering) plus RGB.
 class TokenColor {
+  /// 4-bit ANSI palette index (0..15) for this colour.
   final int ansiIndex;
+
+  /// Truecolor hex string, e.g. `#d8d8d8`.
   final String rgb;
 
+  /// Creates a token colour from an ANSI [ansiIndex] and RGB hex.
   const TokenColor(this.ansiIndex, this.rgb);
 
+  /// Whether the index is one of the 8 bright ANSI colours.
   bool get isBright => ansiIndex >= 8;
 
+  /// SGR foreground sequence for 16-colour terminals.
   String fgSeq() {
     if (!isBright) return '\x1b[${fgBase + ansiIndex}m';
     return '\x1b[${fgBase + 60 + (ansiIndex - 8)}m';
   }
 
+  /// SGR background sequence for 16-colour terminals.
   String bgSeq() {
     if (!isBright) return '\x1b[${bgBase + ansiIndex}m';
     return '\x1b[${bgBase + 60 + (ansiIndex - 8)}m';
   }
 
+  /// Truecolor SGR foreground sequence.
   String rgbFgSeq() {
     final r = _hex(rgb, 1);
     final g = _hex(rgb, 3);
@@ -78,6 +147,7 @@ class TokenColor {
     return '\x1b[38;2;$r;$g;${b}m';
   }
 
+  /// Truecolor SGR background sequence.
   String rgbBgSeq() {
     final r = _hex(rgb, 1);
     final g = _hex(rgb, 3);
@@ -89,10 +159,18 @@ class TokenColor {
       int.parse(s.substring(start, start + 2), radix: 16);
 }
 
+/// Foreground/background colour pair for one slot.
 class TokenColorPair {
+  /// Foreground colour.
   final TokenColor fg;
+
+  /// Background colour.
   final TokenColor bg;
+
+  /// Creates a pair from [fg] and [bg].
   const TokenColorPair(this.fg, this.bg);
+
+  /// Creates a pair with [c] as foreground on a black background.
   const TokenColorPair.mono(TokenColor c)
     : fg = c,
       bg = const TokenColor(0, '#000000');
@@ -107,13 +185,19 @@ const int _fgMul = 1 << (_attrsBits + _bgBits);
 
 /// A resolved, lazily-cached style set.
 class Theme {
+  /// Theme name ('k9s' or 'light').
   final String name;
+
+  /// Terminal colour capability the theme emits for.
   final Capability cap;
+
+  /// Resolved colour pair per semantic slot.
   final Map<ColorSlot, TokenColorPair> colors;
   final Map<int, String> _seqCache = {};
 
   Theme._(this.name, this.cap, this.colors);
 
+  /// The colour pair for [s].
   TokenColorPair pair(ColorSlot s) => colors[s]!;
 
   String _seqFor(ColorSlot fg, ColorSlot? bg, bool bold, bool dim) {
@@ -139,8 +223,10 @@ class Theme {
     return id;
   }
 
+  /// Style id for unstyled foreground text.
   int get plainId => id(ColorSlot.fg);
 
+  /// The SGR sequence for a style [id] minted by [id].
   String seqFor(int id) => _seqCache[id] ?? sgrReset;
 }
 
@@ -271,4 +357,5 @@ Theme buildTheme(String name, Capability cap) {
   });
 }
 
+/// Name of the default k9s theme.
 const k9sThemeName = 'k9s';

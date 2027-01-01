@@ -60,11 +60,19 @@ List<ColumnDef> _columns(ScreenId s) {
 
 /// Default the app shell on a [Terminal]. Runs the render loop until quit.
 class AppShell {
+  /// Terminal the shell renders to and reads input from.
   final Terminal term;
+
+  /// Whether to seed the demo data adapter.
   final bool demo;
+
+  /// Demo state override: 'empty' or 'error'.
   final String? demoState;
+
+  /// Theme name the shell starts with.
   final String? initialThemeName;
 
+  /// Creates a shell over [term].
   AppShell({
     required this.term,
     required this.demo,
@@ -75,6 +83,7 @@ class AppShell {
   late AppState _state;
   ScreenBuffer? _prev;
 
+  /// Enter the terminal, render and dispatch input until quit.
   void run() {
     _state = _initialState();
     term.enter();

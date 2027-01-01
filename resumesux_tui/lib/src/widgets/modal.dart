@@ -12,13 +12,22 @@ import '../term/strings.dart';
 import '../term/theme.dart';
 import 'rect.dart';
 
+/// Modal dialog widget drawn over a dimmed overlay.
 class ModalWidget {
+  /// Whole-screen rect, used to dim everything behind the modal.
   final Rect full; // whole screen (for overlay)
+  /// Modal descriptor: title, message and button labels.
   final Modal modal;
+
+  /// Preferred modal width in cells (clamped to the screen).
   final int width;
+
+  /// Index of the currently focused button.
   final int focusedButton; // index of the focused button (state.modalButton)
+  /// Creates a modal widget over [full] for [modal].
   ModalWidget(this.full, this.modal, this.width, {this.focusedButton = 0});
 
+  /// Draw the dim overlay, box, message and buttons into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     // Dim overlay: reduce every styled, non-space cell to fg.faint.
     final faint = theme.id(ColorSlot.fgFaint);

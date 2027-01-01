@@ -11,12 +11,19 @@ import '../term/strings.dart';
 import '../term/theme.dart';
 import 'rect.dart';
 
+/// A named group of key/action rows.
 class HelpSection {
+  /// Group heading, drawn uppercase.
   final String name;
+
+  /// Key chord to action description rows.
   final Map<String, String> keys;
+
+  /// Creates a help section with [name] and its [keys].
   const HelpSection(this.name, this.keys);
 }
 
+/// The key reference shown by the help view, grouped by section.
 const List<HelpSection> kHelpSections = [
   HelpSection('Navigation', {
     '↑/k ↓/j': 'move cursor',
@@ -47,11 +54,18 @@ const List<HelpSection> kHelpSections = [
   HelpSection('Help', {'?': 'toggle this help', 'q / Ctrl+C': 'quit'}),
 ];
 
+/// Full-screen help view widget.
 class Help {
+  /// Content rect the view is drawn into.
   final Rect rect;
+
+  /// Current application state (read only).
   final AppState state;
+
+  /// Creates the help view for [rect] over [state].
   Help(this.rect, this.state);
 
+  /// Draw the grouped key/action table into [buf].
   void render(ScreenBuffer buf, Theme theme) {
     // Full-content background.
     final bg = theme.id(ColorSlot.fg, bg: ColorSlot.appBg);
