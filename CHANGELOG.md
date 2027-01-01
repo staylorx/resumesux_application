@@ -82,6 +82,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/` — removed every hand-rolled `try`/`catch` and `throw` from
+  the four extraction use cases (bible §4.8/§4.5). AI-response JSON decoding
+  moved behind a new `JsonResponseParser` service port
+  (`lib/src/services/json_response_parser.dart`), implemented at the adapter
+  boundary by `JsonResponseParserImpl` (`lib/src/infrastructure/`), which
+  converts `dart:convert`'s `FormatException` into a `ParsingFailure` value.
+  `ExtractJobReqFromFileUsecase`, `ExtractApplicantFromDigestUseCase`,
+  `ExtractAssetsFromDigestUsecase` and `ExtractGigsFromDigestUsecase` take the
+  parser as a required dependency. `ExtractJobReqFromFileUsecase` now chains
+  `FileRepository.readFile`'s `Either` with `flatMap` instead of throwing the
+  failure inside a `TaskEither.tryCatch`, and
+  `ExtractApplicantFromDigestUseCase.call` returns a repository failure as a
+  `Left` value instead of throwing it. Fixable defect per bible
+  §1.3/§10.15a, so no `DEVIATIONS.md` entry. Added
+  `test/json_response_parser_impl_test.dart` (3 tests). Gate: `dart run melos
+  run analyze` -> No issues found!; `dart run melos run test` -> 40 passed;
+  `dart format --output=none --set-exit-if-changed` on the changed files -> 0
+  changed (root `tool/clean_deep.dart` drift is the pre-existing RSUX-38)
+  (RSUX-21).
 - `lib/src/repositories/unit_of_work.dart` — `UnitOfWork` is now a function
   type (`TaskEither<Failure, T> Function<T>({required TaskEither<Failure, T>
   Function() body})`) instead of an abstract class with `run()` plus manual
