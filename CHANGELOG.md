@@ -82,6 +82,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/update_applicant_usecase.dart` and
+  `lib/src/usecases/update_job_req_usecase.dart` — the two update use cases no
+  longer take a whole handle-wrapped entity on `call()` (bible §4.4: `call()`
+  takes discrete business params, never a container object; §1.5: handle
+  qualified by its entity). `UpdateApplicantUseCase.call` now takes
+  `{required String applicantHandle, required Applicant applicant}` and
+  `UpdateJobReqUseCase.call` takes `{required String jobReqHandle, required
+  JobReq jobReq}`, each building the `ApplicantWithHandle` / `JobReqWithHandle`
+  wrapper internally for the repository contract (whose generic whole-entity
+  `update` stays under `DEVIATIONS.md` entry 3). Zero call sites existed
+  anywhere (`lib/`, `bin/`, `test/`, `resumesux_tui/`). Added
+  `test/update_usecases_test.dart` (4 tests). Fixable defect per bible
+  §1.3/§10.15a, so no new `DEVIATIONS.md` entry. Gate: `dart run melos run
+  analyze` -> No issues found!; `dart run melos run test` -> 59 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 71 files,
+  0 changed (RSUX-29).
 - `lib/src/usecases/create_application_usecase.dart` and
   `lib/src/usecases/create_jobreq_usecase.dart` — the two create use cases no
   longer take domain cargo at construction (bible §4.4: construction takes
