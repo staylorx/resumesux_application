@@ -4,25 +4,10 @@ import 'package:resumesux_application/src/repositories/business/job_req_reposito
 import 'package:resumesux_application/src/services/handle_generator.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
-/// Use case for creating a new jobrec in the database
+/// Use case for creating a new job requirement in the repository.
 class CreateJobReqUseCase {
   /// The repository used to persist the created job requirement.
   final JobReqRepository repository;
-
-  /// The applicant associated with the job requirement.
-  final Applicant applicant;
-
-  /// The job requirement to be created.
-  final JobReq jobReq;
-
-  /// The resume associated with the job requirement.
-  final Resume resume;
-
-  /// An optional cover letter associated with the job requirement.
-  final CoverLetter? coverLetter;
-
-  /// An optional feedback associated with the job requirement.
-  final Feedback? feedback;
 
   /// Generates the handle for the new job requirement.
   final HandleGenerator handleGenerator;
@@ -30,12 +15,7 @@ class CreateJobReqUseCase {
   /// Creates a [CreateJobReqUseCase] with the given dependencies.
   CreateJobReqUseCase({
     required this.repository,
-    required this.applicant,
-    required this.jobReq,
-    required this.resume,
     required this.handleGenerator,
-    this.coverLetter,
-    this.feedback,
   });
 
   /// Creates a new job requirement from the given title and content and
