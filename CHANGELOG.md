@@ -49,6 +49,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/failure.dart` — the failure hierarchy now follows the bible's shape
+  (§4.2): `Failure` is the open `abstract base` root carrying `message` and
+  value equality (`with Equatable`, `props => [message]`), and the application
+  layer's 15 leaves are `final` classes closed under the `sealed`
+  `ApplicationFailure` set, so a `switch` over the set is exhaustive. The stale
+  doc comment citing the `dartz` package now names `fpdart`. Adds the
+  `equatable: ^2.1.0` runtime dependency (MIT, labelled in `pubspec.yaml`;
+  ^2.x because `resumesux_domain` constrains `equatable` to `^2.0.7`), and
+  `test/failure_test.dart` pins the contract (open root, 15 leaves, exhaustive
+  switch, equality by message; a probe leaf trips
+  `non_exhaustive_switch_expression`, measured then reverted). The backlog item
+  counted 17 failure classes; the file carries 16 (1 root + 15 leaves) (RSUX-14).
+  Gate: `dart analyze --fatal-infos --fatal-warnings` -> No issues found!;
+  `dart test` -> 35 passed; `dart format --output=none --set-exit-if-changed
+  lib test bin` -> 63 files, 0 changed.
 - `README.md` — removed the `## Architecture` section (it restated doctrine the
   bible owns, D.R.Y.) and the `## Usage` snippet that referenced symbols the
   package does not export (`UuidHandleGenerator()`, `ApplicantRepositoryImpl()`,

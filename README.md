@@ -41,13 +41,15 @@ doctrine the code is built to is the
 ## Dependencies
 
 - `fpdart`: Functional programming utilities
+- `equatable`: value equality for the `Failure` hierarchy and domain classes
 - `resumesux_domain`: Domain entities and value objects (git dependency, pinned to a commit)
 - `args`, `dotenv`, `http`, `yaml`: CLI argument parsing, `.env` loading, HTTP inference calls, config parsing
 
 ## Testing
 
 Run tests with `dart test`. The suite covers the architecture boundary gate
-(`test/architecture_test.dart`), the config repository implementation, the HTTP AI
+(`test/architecture_test.dart`), the failure hierarchy contract
+(`test/failure_test.dart`), the config repository implementation, the HTTP AI
 service, the fitness and grade scorers, and the dependency-licence gate
 (`test/dependency_license_test.dart`). There are no use-case or
 repository-contract tests yet.
