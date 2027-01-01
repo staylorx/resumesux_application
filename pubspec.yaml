@@ -7,6 +7,9 @@ publish_to: none
 environment:
   sdk: ">=3.12.0 <4.0.0"
 
+workspace:
+  - resumesux_tui
+
 dependencies:
   equatable: ^2.1.0  # MIT
   fpdart: ^1.2.0     # MIT
@@ -33,9 +36,14 @@ melos:
   useRootAsPackage: true
   scripts:
     analyze:
-      run: dart analyze --fatal-infos --fatal-warnings
+      exec:
+        command: dart analyze --fatal-infos --fatal-warnings
     test:
-      run: dart test
+      exec:
+        command: dart test
+        concurrency: 1
+      packageFilters:
+        dirExists: test
     clean:deep:
       description: >
         Targeted deep clean of generated artifacts — removes .dart_tool/,
@@ -43,4 +51,5 @@ melos:
         dart:io, cross-platform) rather than bare `git clean -fdx`, which would
         delete pubspec.lock (ignored via .gitignore) and .idea/. Never touches
         source, pubspec.yaml, .gitignore, or AGENTS.md.
-      run: dart run tool/clean_deep.dart
+      exec:
+        command: dart run tool/clean_deep.dart

@@ -60,6 +60,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The repo is now a native pub workspace: the root `pubspec.yaml` declares
+  `workspace: [resumesux_tui]` and `resumesux_tui/pubspec.yaml` declares
+  `resolution: workspace`, so both packages resolve from one lockfile and one
+  `dart pub get` (bible §2 Toolchain, §3.1 Topology A). The root `melos:`
+  scripts now fan out per package (`exec.command` for `analyze`, `test` with
+  `dirExists: test`, and `clean:deep`), and the nested TUI's duplicate
+  `melos:` block and `melos` dev dependency are removed — the root block is
+  the single script contract. Side effect: bare `dart analyze` at the repo
+  root exits 0 instead of scanning the nested `resumesux_tui` package with
+  unresolved imports (RSUX-37's 541 issues), because the workspace resolves
+  both packages together. Remaining "single flat package" clauses (contracts
+  + use cases + failures in one application package, no adapter package) stay
+  as recorded in `DEVIATIONS.md` entries 2 and 4. Fixable toolchain defect
+  per bible §1.3/§10.15a, so no new deviation entry. Gate:
+  `dart run melos run analyze` -> both packages No issues found!;
+  `dart run melos run test` -> 96 root + 67 TUI passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 75
+  files, 0 changed (RSUX-35).
 - SDK floor raised to the current bible baseline: `pubspec.yaml` and
   `resumesux_tui/pubspec.yaml` now declare `sdk: ">=3.12.0 <4.0.0"` (was
   `>=3.11.0 <4.0.0`) (RSUX-8). The item quoted the bible's old `>=3.10.0`
