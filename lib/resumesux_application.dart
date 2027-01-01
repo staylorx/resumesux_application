@@ -54,7 +54,6 @@ export 'src/repositories/docs/cover_letter_repository.dart';
 export 'src/repositories/docs/feedback_repository.dart';
 export 'src/repositories/file_repository.dart';
 export 'src/repositories/docs/doc_repository.dart';
-export 'src/repositories/transaction.dart';
 export 'src/repositories/unit_of_work.dart';
 
 export 'src/failure.dart';
