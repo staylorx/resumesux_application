@@ -82,6 +82,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/create_application_usecase.dart` and
+  `lib/src/usecases/create_jobreq_usecase.dart` — the two create use cases no
+  longer take domain cargo at construction (bible §4.4: construction takes
+  dependencies, `call()` takes the business inputs). Both constructors now take
+  only `{required repository, required handleGenerator}`;
+  `CreateApplicationUseCase.call` takes `{required Applicant applicant,
+  required JobReq jobReq, required Resume resume, CoverLetter? coverLetter,
+  Feedback? feedback}` and drops its unused required `outputDir` parameter, and
+  `CreateJobReqUseCase` drops its five unused constructor fields (`applicant`,
+  `jobReq`, `resume`, `coverLetter`, `feedback` — never read, it builds its own
+  `JobReq` from `title`/`content`). Zero call sites existed anywhere
+  (`lib/`, `bin/`, `test/`, `resumesux_tui/`), and neither class was in the
+  barrel before or after (barrel unchanged). Added
+  `test/create_usecases_test.dart` (4 tests). Fixable defect per bible
+  §1.3/§10.15a, so no `DEVIATIONS.md` entry. Gate: `dart run melos run analyze`
+  -> No issues found!; `dart run melos run test` -> 55 passed;
+  `dart format --output=none --set-exit-if-changed lib test bin` -> 70 files,
+  0 changed (RSUX-28).
 - `lib/src/usecases/` and `test/` — standardized the use-case suffix on
   `UseCase` across the package (bible §1.4/§2: every use case is
   `*UseCase`). Renamed the 22 classes spelled `*Usecase` (`GetApplicantUseCase`,
