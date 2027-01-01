@@ -82,6 +82,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `lib/src/usecases/yaml_digest/` — removed the last `TaskEither.tryCatch`
+  calls from use cases (bible §4.5/§4.8). `dart:io` directory traversal and
+  file reads (`Directory`, `listSync`, `readAsString`, `Platform.pathSeparator`)
+  moved out of `ExtractApplicantFromDigestUseCase`,
+  `ExtractAssetsFromDigestUsecase` and `ExtractGigsFromDigestUsecase` behind a
+  new `DigestFileReader` service port (`lib/src/services/digest_file_reader.dart`,
+  exported from the barrel) returning `TaskEither<Failure, List<DigestMarkdownFile>>`;
+  `DigestFileReaderImpl` (`lib/src/infrastructure/digest_file_reader_impl.dart`)
+  is the adapter boundary that wraps the throwing file-system calls and
+  answers `ServiceFailure` values. The three use cases inject the reader and
+  compose with `flatMap` and `TaskEither.traverseListSeq`; extraction behaviour
+  is unchanged (a parse/AI failure skips that file, the asset tag still falls
+  back to the first path segment under `assets/`, now from the reader's
+  `/`-separated `relativePath`). Zero `TaskEither.tryCatch` and zero `dart:io`
+  remain in `lib/src/usecases/`. Fixable defect per bible §1.3/§10.15a, so no
+  `DEVIATIONS.md` entry. Added `test/digest_file_reader_impl_test.dart` (4
+  tests) and `test/yaml_digest_extraction_test.dart` (6 tests). Gate: `dart run
+  melos run analyze` -> No issues found!; `dart run melos run test` -> 50
+  passed; `dart format --output=none --set-exit-if-changed lib test bin` -> 0
+  changed. (RSUX-22, RSUX-23).
 - `lib/src/usecases/` — removed every hand-rolled `try`/`catch` and `throw` from
   the four extraction use cases (bible §4.8/§4.5). AI-response JSON decoding
   moved behind a new `JsonResponseParser` service port
