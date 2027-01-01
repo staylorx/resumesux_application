@@ -82,6 +82,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The six `lib/src/usecases/save_*_ai_response_usecase.dart` use cases —
+  `SaveAssetAiResponseUseCase`, `SaveCoverLetterAiResponseUseCase`,
+  `SaveFeedbackAiResponseUseCase`, `SaveGigAiResponseUseCase`,
+  `SaveJobReqAiResponseUseCase`, `SaveResumeAiResponseUseCase` — no longer wrap
+  the repository `saveAiResponse` `TaskEither` in
+  `.orElse((_) => TaskEither.right(unit))`, which discarded a typed `Failure`
+  and reported success to the caller. Each now returns the repository
+  `TaskEither` directly, so a save failure travels as a `Left` value per the
+  declared functional error style (AGENTS.md, bible §4.6/§4.9); the
+  no-response and null-repository branches still answer `Right(unit)` as a
+  no-op. Added `test/save_ai_response_usecases_test.dart` (21 tests). Fixable
+  defect per bible §1.3/§10.15a, so no `DEVIATIONS.md` entry. Gate:
+  `dart run melos run analyze` -> No issues found!; `dart run melos run test`
+  -> 80 passed; `dart format --output=none --set-exit-if-changed lib test bin`
+  -> 72 files, 0 changed (RSUX-30).
 - `lib/src/usecases/update_applicant_usecase.dart` and
   `lib/src/usecases/update_job_req_usecase.dart` — the two update use cases no
   longer take a whole handle-wrapped entity on `call()` (bible §4.4: `call()`
