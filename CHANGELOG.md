@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Decisions
+
+- Repository contracts stay in the application package rather than the domain
+  package (`resumesux_domain`), recorded as a stated and accepted deviation in
+  `DEVIATIONS.md` entry 2 (bible §5.1, §3.1). The domain package declares itself
+  pure data with no `Failure` types and every contract returns
+  `TaskEither<Failure, T>` over this package's sealed `Failure` hierarchy, so
+  moving the contracts would drag the failure family and the
+  `Transaction`/`UnitOfWork` seam across a repo boundary and bump the pinned git
+  dependency for a layout rule with no behavior gain; the `dart_arch_test`
+  boundary gate already pins the layer direction that matters. No code changed
+  (RSUX-15).
+
 ### Added
 
 - `test/fixtures/` — the digest / jobreq / output sample data, moved here from the
