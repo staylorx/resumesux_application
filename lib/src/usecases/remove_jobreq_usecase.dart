@@ -10,8 +10,8 @@ class RemoveJobReqUseCase {
   /// Creates a new instance of [RemoveJobReqUseCase].
   RemoveJobReqUseCase({required this.jobReqRepository});
 
-  /// Remove the job req
-  TaskEither<Failure, Unit> call({required String handle}) {
-    return jobReqRepository.deleteByHandle(handle: handle);
+  /// Remove the job req identified by [jobReqHandle].
+  TaskEither<Failure, Unit> call({required String jobReqHandle}) {
+    return jobReqRepository.deleteByHandle(handle: jobReqHandle);
   }
 }

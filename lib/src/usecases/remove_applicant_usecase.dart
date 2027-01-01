@@ -10,8 +10,8 @@ class RemoveApplicantUseCase {
   /// Creates a new instance of [RemoveApplicantUseCase].
   RemoveApplicantUseCase({required this.applicantRepository});
 
-  /// Remove the applicant
-  TaskEither<Failure, Unit> call({required String handle}) {
-    return applicantRepository.deleteByHandle(handle: handle);
+  /// Remove the applicant identified by [applicantHandle].
+  TaskEither<Failure, Unit> call({required String applicantHandle}) {
+    return applicantRepository.deleteByHandle(handle: applicantHandle);
   }
 }
