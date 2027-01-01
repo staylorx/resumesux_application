@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:resumesux_application/src/failure.dart';
@@ -7,6 +6,7 @@ import 'package:resumesux_application/src/repositories/business/asset_repository
 import 'package:resumesux_application/src/repositories/business/gig_repository.dart';
 import 'package:resumesux_application/src/services/ai_service.dart';
 import 'package:resumesux_application/src/services/handle_generator.dart';
+import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for extracting an applicant from digest files
@@ -26,6 +26,9 @@ class ExtractApplicantFromDigestUseCase {
   /// Generates the handle for the new applicant.
   final HandleGenerator handleGenerator;
 
+  /// The parser used to read the JSON object out of the AI response.
+  final JsonResponseParser jsonResponseParser;
+
   /// Creates an [ExtractApplicantFromDigestUseCase] with the given dependencies.
   ExtractApplicantFromDigestUseCase({
     required this.aiService,
@@ -33,6 +36,7 @@ class ExtractApplicantFromDigestUseCase {
     required this.assetRepository,
     required this.applicantRepository,
     required this.handleGenerator,
+    required this.jsonResponseParser,
   });
 
   /// Extracts gigs and assets from the given digest path, saves them, and
@@ -41,35 +45,28 @@ class ExtractApplicantFromDigestUseCase {
     required Applicant applicant,
     required String digestPath,
   }) {
-    return TaskEither.tryCatch(
-      () async {
-        final handle = handleGenerator.generateApplicantHandle();
-
-        // Extract gigs
-        final gigs = await _extractGigs(digestPath);
-
-        // Extract assets
-        final assets = await _extractAssets(digestPath);
-
-        // Create updated applicant
-        final updatedApplicant = applicant.copyWith(gigs: gigs, assets: assets);
-
-        // Save applicant
-        final saveResult = await applicantRepository
-            .create(item: updatedApplicant)
-            .run();
-
-        if (saveResult.isLeft()) {
-          throw saveResult.getLeft().toNullable()!;
-        }
-
-        return handle;
-      },
-      (error, stackTrace) => error is Failure
-          ? error
-          : ServiceFailure('Failed to extract applicant from digest: $error'),
+    final handle = handleGenerator.generateApplicantHandle();
+    return TaskEither<Failure, List<Gig>>.tryCatch(
+      () => _extractGigs(digestPath),
+      _toFailure,
+    ).flatMap(
+      (gigs) =>
+          TaskEither<Failure, List<Asset>>.tryCatch(
+            () => _extractAssets(digestPath),
+            _toFailure,
+          ).flatMap(
+            (assets) => applicantRepository
+                .create(
+                  item: applicant.copyWith(gigs: gigs, assets: assets),
+                )
+                .map((_) => handle),
+          ),
     );
   }
+
+  Failure _toFailure(Object error, StackTrace stackTrace) => error is Failure
+      ? error
+      : ServiceFailure('Failed to extract applicant from digest: $error');
 
   Future<List<Gig>> _extractGigs(String digestPath) async {
     final gigs = <Gig>[];
@@ -168,16 +165,9 @@ $content
       return null;
     }
     final aiResponse = aiResult.getOrElse((_) => '');
-
-    try {
-      final jsonStart = aiResponse.indexOf('{');
-      final jsonEnd = aiResponse.lastIndexOf('}') + 1;
-      if (jsonStart == -1 || jsonEnd == 0) return null;
-      final jsonString = aiResponse.substring(jsonStart, jsonEnd);
-      return jsonDecode(jsonString) as Map<String, dynamic>;
-    } catch (e) {
-      return null;
-    }
+    return jsonResponseParser
+        .parseObject(aiResponse)
+        .fold((_) => null, (d) => d);
   }
 
   Future<Map<String, dynamic>?> _extractAssetData(
@@ -209,16 +199,9 @@ $content
       return null;
     }
     final aiResponse = aiResult.getOrElse((_) => '');
-
-    try {
-      final jsonStart = aiResponse.indexOf('{');
-      final jsonEnd = aiResponse.lastIndexOf('}') + 1;
-      if (jsonStart == -1 || jsonEnd == 0) return null;
-      final jsonString = aiResponse.substring(jsonStart, jsonEnd);
-      return jsonDecode(jsonString) as Map<String, dynamic>;
-    } catch (e) {
-      return null;
-    }
+    return jsonResponseParser
+        .parseObject(aiResponse)
+        .fold((_) => null, (d) => d);
   }
 
   String _getAssetType({required String path}) {

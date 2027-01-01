@@ -1,9 +1,9 @@
-import 'dart:convert';
 import 'package:fpdart/fpdart.dart';
 import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/business/job_req_repository.dart';
 import 'package:resumesux_application/src/repositories/file_repository.dart';
 import 'package:resumesux_application/src/services/ai_service.dart';
+import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for creating a new job requirement from a file.
@@ -17,11 +17,15 @@ class ExtractJobReqFromFileUsecase {
   /// The repository used to read file contents.
   final FileRepository fileRepository;
 
+  /// The parser used to read the JSON object out of the AI response.
+  final JsonResponseParser jsonResponseParser;
+
   /// Creates a new instance of [ExtractJobReqFromFileUsecase].
   ExtractJobReqFromFileUsecase({
     required this.jobReqRepository,
     required this.aiService,
     required this.fileRepository,
+    required this.jsonResponseParser,
   });
 
   /// Creates a new job requirement.
@@ -87,27 +91,18 @@ class ExtractJobReqFromFileUsecase {
   TaskEither<Failure, Map<String, dynamic>> _extractJobReqData({
     required String path,
   }) {
-    return TaskEither<Failure, String>.tryCatch(
-      () async {
-        final contentResult = fileRepository.readFile(path: path);
-        return contentResult.fold(
-          (failure) => throw failure,
-          (content) => content,
-        );
-      },
-      (error, stackTrace) => error is Failure
-          ? error
-          : ParsingFailure('Failed to read file: $error'),
-    ).flatMap((content) {
+    return fileRepository.readFile(path: path).toTaskEither().flatMap((
+      content,
+    ) {
       final prompt = _buildExtractionPrompt(content: content, path: path);
       return aiService.generateContent(prompt: prompt).flatMap((aiResponse) {
-        final extractedData = _parseAiResponse(aiResponse);
-        if (extractedData == null) {
-          return TaskEither.left(
-            const ParsingFailure('Failed to parse AI response as JSON'),
-          );
-        }
-        return TaskEither.right(extractedData);
+        return jsonResponseParser
+            .parseObject(aiResponse)
+            .mapLeft(
+              (_) =>
+                  const ParsingFailure('Failed to parse AI response as JSON'),
+            )
+            .toTaskEither();
       });
     });
   }
@@ -162,17 +157,5 @@ Do your best, but if information is absolutely not present, use 'Unknown'. Make 
 Job requirement content:
 $content
 ''';
-  }
-
-  Map<String, dynamic>? _parseAiResponse(String response) {
-    try {
-      final jsonStart = response.indexOf('{');
-      final jsonEnd = response.lastIndexOf('}') + 1;
-      if (jsonStart == -1 || jsonEnd == 0) return null;
-      final jsonString = response.substring(jsonStart, jsonEnd);
-      return jsonDecode(jsonString) as Map<String, dynamic>;
-    } catch (e) {
-      return null;
-    }
   }
 }

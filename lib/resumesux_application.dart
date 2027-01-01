@@ -42,6 +42,7 @@ export 'src/services/ai_service_factory.dart';
 export 'src/services/ai_service.dart';
 export 'src/services/database_service.dart';
 export 'src/services/handle_generator.dart';
+export 'src/services/json_response_parser.dart';
 
 export 'src/repositories/business/gig_repository.dart';
 export 'src/repositories/business/asset_repository.dart';

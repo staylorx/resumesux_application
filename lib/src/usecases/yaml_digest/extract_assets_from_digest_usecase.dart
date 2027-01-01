@@ -1,9 +1,9 @@
-import 'dart:convert';
 import 'dart:io';
 import 'package:fpdart/fpdart.dart';
 import 'package:resumesux_application/src/failure.dart';
 import 'package:resumesux_application/src/repositories/business/asset_repository.dart';
 import 'package:resumesux_application/src/services/ai_service.dart';
+import 'package:resumesux_application/src/services/json_response_parser.dart';
 import 'package:resumesux_domain/resumesux_domain.dart';
 
 /// Use case for extracting assets from digest markdown files.
@@ -14,10 +14,14 @@ class ExtractAssetsFromDigestUsecase {
   /// The repository used to save the extracted assets.
   final AssetRepository assetRepository;
 
+  /// The parser used to read the JSON object out of the AI response.
+  final JsonResponseParser jsonResponseParser;
+
   /// Creates a new instance of [ExtractAssetsFromDigestUsecase].
   ExtractAssetsFromDigestUsecase({
     required this.aiService,
     required this.assetRepository,
+    required this.jsonResponseParser,
   });
 
   /// Extracts assets from the digest path and saves them to the repository.
@@ -85,16 +89,9 @@ $content
       return null;
     }
     final aiResponse = aiResult.getOrElse((_) => '');
-
-    try {
-      final jsonStart = aiResponse.indexOf('{');
-      final jsonEnd = aiResponse.lastIndexOf('}') + 1;
-      if (jsonStart == -1 || jsonEnd == 0) return null;
-      final jsonString = aiResponse.substring(jsonStart, jsonEnd);
-      return jsonDecode(jsonString) as Map<String, dynamic>;
-    } catch (e) {
-      return null;
-    }
+    return jsonResponseParser
+        .parseObject(aiResponse)
+        .fold((_) => null, (d) => d);
   }
 
   String _getAssetType({required String path}) {
