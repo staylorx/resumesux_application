@@ -18,6 +18,7 @@ export 'src/usecases/generate_application_usecase.dart';
 export 'src/usecases/get_config_usecase.dart';
 export 'src/usecases/get_applicant_usecase.dart';
 export 'src/usecases/get_all_applicants_usecase.dart';
+export 'src/usecases/get_application_usecase.dart';
 export 'src/usecases/update_applicant_usecase.dart';
 export 'src/usecases/remove_applicant_usecase.dart';
 export 'src/usecases/get_default_provider_usecase.dart';

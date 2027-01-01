@@ -11,8 +11,8 @@ class GetApplicationUseCase {
   /// Creates a [GetApplicationUseCase] with the given repository.
   GetApplicationUseCase(this.repository);
 
-  /// Retrieves the application with the given handle.
-  TaskEither<Failure, ApplicationWithHandle> execute({
+  /// Retrieves the application with the given [applicationHandle].
+  TaskEither<Failure, ApplicationWithHandle> call({
     required String applicationHandle,
   }) {
     return repository.getByHandle(handle: applicationHandle);
